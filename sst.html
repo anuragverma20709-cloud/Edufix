@@ -420,6 +420,54 @@ button,input{font:inherit}
   .timer{padding:7px 9px;font-size:13px}
   .test-action.exit{padding:8px 10px;font-size:12px}
 }
+
+/* EDUFIX PDF VIEWER */
+.pdf-viewer-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  background:#0f172a;
+  flex-direction:column;
+}
+.pdf-viewer-overlay.active{display:flex}
+.pdf-viewer-header{
+  min-height:65px;
+  padding:12px 20px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.pdf-viewer-title{
+  color:#172554;
+  font-size:16px;
+  font-weight:800;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.pdf-viewer-actions{display:flex;gap:9px;flex-shrink:0}
+.pdf-viewer-actions a,.pdf-viewer-actions button{
+  border:0;
+  border-radius:9px;
+  padding:10px 14px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+  font-family:inherit;
+}
+.pdf-download{background:#2563eb;color:#fff}
+.pdf-close{background:#e2e8f0;color:#172554}
+.pdf-viewer-frame{width:100%;flex:1;border:0;background:#e2e8f0}
+@media(max-width:600px){
+  .pdf-viewer-header{padding:10px}
+  .pdf-viewer-title{font-size:13px}
+  .pdf-viewer-actions a,.pdf-viewer-actions button{padding:9px;font-size:11px}
+}
+
 </style>
 </head>
 
@@ -508,6 +556,19 @@ button,input{font:inherit}
 
     <div id="testContent"></div>
   </div>
+</div>
+
+
+<!-- EDUFIX PDF VIEWER -->
+<div class="pdf-viewer-overlay" id="pdfViewer" aria-label="PDF Reader">
+  <div class="pdf-viewer-header">
+    <div class="pdf-viewer-title" id="pdfViewerTitle">Edufix PDF Reader</div>
+    <div class="pdf-viewer-actions">
+      <a id="pdfDownload" class="pdf-download" href="#" target="_blank" rel="noopener noreferrer" download>⬇ Download</a>
+      <button type="button" class="pdf-close" id="pdfCloseButton">✕ Close</button>
+    </div>
+  </div>
+  <iframe id="pdfFrame" class="pdf-viewer-frame" title="Edufix PDF Reader" src="about:blank"></iframe>
 </div>
 
 <script>
@@ -746,33 +807,29 @@ function makeCard(book,chapter,index){
     <div class="resource-label">Study Resources</div>
 
     <div class="resource-buttons">
-      <a class="resource-btn ncert"
-         href="${ncertUrl}"
-         target="_blank"
-         rel="noopener">
+      <button class="resource-btn ncert" type="button"
+         data-pdf-title="${title} | NCERT"
+         data-pdf-url="${ncertUrl}">
          📖 NCERT
-      </a>
+      </button>
 
-      <a class="resource-btn notes"
-         href="notes/sst/${base}-notes.pdf"
-         target="_blank"
-         rel="noopener">
+      <button class="resource-btn notes" type="button"
+         data-pdf-title="${title} | Notes"
+         data-pdf-url="notes/sst/${base}-notes.pdf">
          📝 Notes
-      </a>
+      </button>
 
-      <a class="resource-btn questions"
-         href="sample-papers/sst/${base}-sample-paper.pdf"
-         target="_blank"
-         rel="noopener">
+      <button class="resource-btn questions" type="button"
+         data-pdf-title="${title} | Questions"
+         data-pdf-url="sample-papers/sst/${base}-sample-paper.pdf">
          ✍️ Questions
-      </a>
+      </button>
 
-      <a class="resource-btn pyq"
-         href="pyq/sst/${base}-pyq.pdf"
-         target="_blank"
-         rel="noopener">
+      <button class="resource-btn pyq" type="button"
+         data-pdf-title="${title} | PYQ"
+         data-pdf-url="pyq/sst/${base}-pyq.pdf">
          🏆 PYQ
-      </a>
+      </button>
 
       <button class="resource-btn test"
         type="button"
@@ -1193,6 +1250,48 @@ document.addEventListener("keydown",e=>{
         closeTest();
       }
     }
+  }
+});
+
+
+/* =========================
+   EDUFIX PDF VIEWER
+========================= */
+
+const pdfViewer=document.getElementById("pdfViewer");
+const pdfFrame=document.getElementById("pdfFrame");
+const pdfDownload=document.getElementById("pdfDownload");
+const pdfViewerTitle=document.getElementById("pdfViewerTitle");
+
+function openPdfViewer(title,url){
+  pdfViewerTitle.textContent=title;
+  pdfDownload.href=url;
+  pdfFrame.src=url+"#toolbar=1&navpanes=0";
+  pdfViewer.classList.add("active");
+  document.body.style.overflow="hidden";
+}
+
+function closePdfViewer(){
+  pdfViewer.classList.remove("active");
+  pdfFrame.src="about:blank";
+  document.body.style.overflow="";
+}
+
+sectionContainer.addEventListener("click",e=>{
+  const pdfButton=e.target.closest("[data-pdf-url]");
+  if(!pdfButton)return;
+  openPdfViewer(pdfButton.dataset.pdfTitle,pdfButton.dataset.pdfUrl);
+});
+
+document.getElementById("pdfCloseButton").addEventListener("click",closePdfViewer);
+
+pdfViewer.addEventListener("click",e=>{
+  if(e.target===pdfViewer)closePdfViewer();
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&pdfViewer.classList.contains("active")){
+    closePdfViewer();
   }
 });
 

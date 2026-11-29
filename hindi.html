@@ -140,6 +140,19 @@ button,input{font:inherit}
  .study-block{padding:15px}.study-navigation{padding:13px}
  .study-navigation button{padding:10px 12px;font-size:12px}
 }
+
+/* NCERT PDF VIEWER — only for NCERT buttons */
+.pdf-viewer{display:none;position:fixed;inset:0;z-index:1000;background:#fff;flex-direction:column}
+.pdf-viewer.show{display:flex}
+.pdf-viewer-header{min-height:66px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#172033;border-bottom:1px solid #e5eaf3}
+.pdf-viewer-title{font-weight:800;font-size:16px;min-width:0;overflow-wrap:anywhere}
+.pdf-viewer-actions{display:flex;gap:9px;flex-shrink:0}
+.pdf-viewer-actions a,.pdf-viewer-actions button{border:0;border-radius:11px;padding:10px 15px;font:700 14px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.pdf-download{background:#2454f4;color:#fff}
+.pdf-close{background:#e8edf5;color:#172033}
+.pdf-viewer iframe{width:100%;height:100%;border:0;background:#eee;flex:1}
+@media(max-width:600px){.pdf-viewer-header{padding:9px 10px;min-height:58px}.pdf-viewer-title{font-size:13px}.pdf-viewer-actions a,.pdf-viewer-actions button{padding:9px 10px;font-size:12px}}
+
 </style>
 </head>
 
@@ -232,6 +245,19 @@ button,input{font:inherit}
       <button id="nextStudy" type="button">Next →</button>
     </div>
   </div>
+</div>
+
+
+<!-- NCERT PDF VIEWER: Notes, Questions and PYQ keep their original study windows -->
+<div class="pdf-viewer" id="ncertPdfViewer" aria-hidden="true">
+  <div class="pdf-viewer-header">
+    <div class="pdf-viewer-title" id="ncertPdfTitle">NCERT PDF</div>
+    <div class="pdf-viewer-actions">
+      <a class="pdf-download" id="ncertPdfDownload" href="#" target="_blank" rel="noopener" download>⬇ Download</a>
+      <button class="pdf-close" id="ncertPdfClose" type="button">✕ Close</button>
+    </div>
+  </div>
+  <iframe id="ncertPdfFrame" title="NCERT PDF Viewer"></iframe>
 </div>
 
 <script>
@@ -938,11 +964,40 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.c
 function makeCard(book,chapter,index){
  const ncertUrl=getNCERTLink(book,chapter),showNCERT=!!ncertUrl;
  const searchData=(chapter.title+" "+chapter.description+" "+book.name+" "+chapter.number).toLowerCase();
- return `<article class="chapter-card" data-book="${book.id}" data-search="${safeText(searchData)}"><div class="chapter-top"><div class="chapter-icon">${chapter.icon}</div><span class="chapter-number">${chapter.number}</span></div><h3>${chapter.title}</h3><p class="chapter-description">${chapter.description}</p><div class="resource-label">Study Resources</div><div class="resource-buttons">${showNCERT?`<a class="resource-btn ncert" href="${ncertUrl}" target="_blank" rel="noopener">📖 NCERT</a>`:""}<button class="resource-btn notes study-open" type="button" data-book="${book.id}" data-chapter="${index}" data-mode="notes">📝 Notes</button><button class="resource-btn questions study-open" type="button" data-book="${book.id}" data-chapter="${index}" data-mode="questions">✍️ Questions</button><button class="resource-btn pyq study-open" type="button" data-book="${book.id}" data-chapter="${index}" data-mode="pyq">🏆 PYQ</button></div></article>`;
+ return `<article class="chapter-card" data-book="${book.id}" data-search="${safeText(searchData)}"><div class="chapter-top"><div class="chapter-icon">${chapter.icon}</div><span class="chapter-number">${chapter.number}</span></div><h3>${chapter.title}</h3><p class="chapter-description">${chapter.description}</p><div class="resource-label">Study Resources</div><div class="resource-buttons">${showNCERT?`<button class="resource-btn ncert ncert-open" type="button" data-pdf-url="${ncertUrl}" data-pdf-title="${safeText(chapter.title)} | NCERT">📖 NCERT</button>`:""}<button class="resource-btn notes study-open" type="button" data-book="${book.id}" data-chapter="${index}" data-mode="notes">📝 Notes</button><button class="resource-btn questions study-open" type="button" data-book="${book.id}" data-chapter="${index}" data-mode="questions">✍️ Questions</button><button class="resource-btn pyq study-open" type="button" data-book="${book.id}" data-chapter="${index}" data-mode="pyq">🏆 PYQ</button></div></article>`;
 }
 const sectionContainer=document.getElementById("chapterSections"),searchInput=document.getElementById("chapterSearch"),chapterCount=document.getElementById("chapterCount"),noResults=document.getElementById("noResults");
 let activeFilter="all";
 function renderChapters(){sectionContainer.innerHTML="";books.forEach(book=>{const section=document.createElement("section");section.className="book-section";section.dataset.book=book.id;section.innerHTML=`<h2 class="book-heading">${book.icon} ${book.name}<span>(${book.chapters.length} विषय)</span></h2><p class="section-description">${book.description}</p><div class="chapter-grid">${book.chapters.map((ch,i)=>makeCard(book,ch,i)).join("")}</div>`;sectionContainer.appendChild(section);});updateSearch();}
+
+// NCERT buttons alone use the embedded PDF viewer.
+const ncertPdfViewer=document.getElementById("ncertPdfViewer");
+const ncertPdfFrame=document.getElementById("ncertPdfFrame");
+const ncertPdfTitle=document.getElementById("ncertPdfTitle");
+const ncertPdfDownload=document.getElementById("ncertPdfDownload");
+function openNCERTViewer(title,url){
+ if(!url)return;
+ ncertPdfTitle.textContent=title||"NCERT PDF";
+ ncertPdfFrame.src=url;
+ ncertPdfDownload.href=url;
+ ncertPdfViewer.classList.add("show");
+ ncertPdfViewer.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
+}
+function closeNCERTViewer(){
+ ncertPdfViewer.classList.remove("show");
+ ncertPdfViewer.setAttribute("aria-hidden","true");
+ ncertPdfFrame.src="about:blank";
+ document.body.style.overflow="";
+}
+document.getElementById("ncertPdfClose").addEventListener("click",closeNCERTViewer);
+sectionContainer.addEventListener("click",e=>{
+ const ncertButton=e.target.closest(".ncert-open");
+ if(!ncertButton)return;
+ openNCERTViewer(ncertButton.dataset.pdfTitle,ncertButton.dataset.pdfUrl);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ncertPdfViewer.classList.contains("show"))closeNCERTViewer();});
+
 sectionContainer.addEventListener("click",e=>{const button=e.target.closest(".study-open");if(!button)return;const book=books.find(x=>x.id===button.dataset.book);if(!book)return;const chapter=book.chapters[Number(button.dataset.chapter)];if(!chapter)return;openStudy(book,chapter,button.dataset.mode);});
 function updateSearch(){const text=searchInput.value.toLowerCase().trim();let total=0;document.querySelectorAll(".chapter-card").forEach(card=>{const show=card.dataset.search.includes(text)&&(activeFilter==="all"||card.dataset.book===activeFilter);card.style.display=show?"":"none";if(show)total++;});document.querySelectorAll(".book-section").forEach(section=>{section.style.display=[...section.querySelectorAll(".chapter-card")].some(c=>c.style.display!=="none")?"":"none";});chapterCount.textContent=total;noResults.style.display=total===0?"block":"none";}
 searchInput.addEventListener("input",updateSearch);

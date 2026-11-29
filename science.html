@@ -61,6 +61,96 @@ footer{background:#102448;color:#cbd5e1;padding:30px 20px;text-align:center}foot
 .main{padding:32px 15px 45px}.section-heading{align-items:flex-start;flex-direction:column;gap:12px}.section-heading h2{font-size:24px}.chapter-grid{grid-template-columns:1fr;gap:15px}.chapter-card{padding:20px}.chapter-card h3{min-height:auto}.study-tip{padding:18px;align-items:flex-start}
 .quiz-box{padding:18px;border-radius:17px}.quiz-header h2{font-size:18px}.quiz-question{font-size:17px}.quiz-option{padding:12px;font-size:14px}.quiz-navigation{justify-content:stretch}.quiz-nav-btn{flex:1;padding:12px 10px}.quiz-score{font-size:38px}}
 @media(max-width:380px){.hero-visual{display:none}.resource-btn{font-size:11px}}
+
+/* =========================================
+   EDUFIX PDF READER - NEW FEATURE
+   Existing Science page design remains unchanged
+========================================= */
+
+.pdf-viewer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #0f172a;
+    padding: 0;
+}
+
+.pdf-viewer-overlay.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.pdf-viewer-header {
+    min-height: 65px;
+    padding: 12px 20px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pdf-viewer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #172554;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pdf-viewer-actions {
+    display: flex;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.pdf-viewer-actions a,
+.pdf-viewer-actions button {
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+}
+
+.pdf-download {
+    background: #2563eb;
+    color: white;
+}
+
+.pdf-close {
+    background: #e2e8f0;
+    color: #172554;
+}
+
+.pdf-viewer-frame {
+    width: 100%;
+    flex: 1;
+    border: 0;
+    background: #e2e8f0;
+}
+
+@media (max-width: 600px) {
+    .pdf-viewer-header {
+        padding: 10px;
+    }
+
+    .pdf-viewer-title {
+        font-size: 13px;
+    }
+
+    .pdf-viewer-actions a,
+    .pdf-viewer-actions button {
+        padding: 9px;
+        font-size: 11px;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -91,6 +181,55 @@ footer{background:#102448;color:#cbd5e1;padding:30px 20px;text-align:center}foot
 <section class="study-tip"><div class="tip-icon">💡</div><div><h3>Study Smart with Edufix</h3><p>Read the NCERT chapter carefully, make short notes, practise important questions and revise regularly.</p></div></section>
 </main>
 <footer><div class="footer-logo">Edufix</div><p>Learn Better. Revise Smarter. Achieve More.</p><p>Class 10 Science Study Hub</p></footer>
+
+<!-- =========================================
+     EDUFIX PDF READER
+     New feature - Existing content unchanged
+========================================= -->
+
+<div class="pdf-viewer-overlay" id="pdfViewer">
+
+    <div class="pdf-viewer-header">
+
+        <div class="pdf-viewer-title" id="pdfViewerTitle">
+            Edufix PDF Reader
+        </div>
+
+        <div class="pdf-viewer-actions">
+
+            <a
+                id="pdfDownload"
+                class="pdf-download"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+            >
+                ⬇ Download
+            </a>
+
+            <button
+                type="button"
+                class="pdf-close"
+                onclick="closePdfViewer()"
+            >
+                ✕ Close
+            </button>
+
+        </div>
+
+    </div>
+
+    <iframe
+        id="pdfFrame"
+        class="pdf-viewer-frame"
+        title="Edufix PDF Reader"
+        src="about:blank"
+    ></iframe>
+
+</div>
+
+<!-- END EDUFIX PDF READER -->
 
 <!-- QUIZ WINDOW: Back to Chapters is always available during the test -->
 <div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-label="Chapter test">
@@ -221,25 +360,97 @@ const emptyMessage=document.getElementById("emptyMessage");
 const chapterCount=document.getElementById("chapterCount");
 
 function createChapterCard(chapter){
-const card=document.createElement("article");card.className="chapter-card";
-const top=document.createElement("div");top.className="card-top";
-const number=document.createElement("span");number.className="chapter-number";number.textContent="CHAPTER "+chapter.number;
-const icon=document.createElement("span");icon.className="chapter-icon";icon.textContent=chapter.icon;
-top.append(number,icon);
-const title=document.createElement("h3");title.textContent=chapter.title;
-const description=document.createElement("p");description.className="chapter-description";description.textContent=chapter.description;
-const label=document.createElement("p");label.className="resource-label";label.textContent="STUDY RESOURCES";
-const buttons=document.createElement("div");buttons.className="resource-buttons";
 
-const pdf=document.createElement("a");pdf.className="resource-btn pdf-btn";pdf.textContent="📘 NCERT PDF";pdf.href=chapter.pdf;pdf.target="_blank";pdf.rel="noopener noreferrer";
-const notes=document.createElement("a");notes.className="resource-btn notes-btn";notes.textContent="📝 View Notes";notes.href="notes/science/chapter-"+chapter.number+"-notes.pdf.pdf";notes.target="_blank";notes.rel="noopener noreferrer";
-const questions=document.createElement("a");questions.className="resource-btn questions-btn";questions.textContent="✍️ Questions";questions.href="sample-papers/science/chapter-"+chapter.number+"-sample-paper.pdf";questions.target="_blank";questions.rel="noopener noreferrer";
-const pyq=document.createElement("a");pyq.className="resource-btn questions-btn";pyq.textContent="📄 PYQs";pyq.href="pyq/science/chapter-"+chapter.number+"-pyq.pdf";pyq.target="_blank";pyq.rel="noopener noreferrer";
-const test=document.createElement("button");test.className="resource-btn test-btn";test.textContent="🎯 Chapter Test";test.addEventListener("click",()=>startChapterTest(chapter));
-buttons.append(pdf,notes,questions,pyq,test);
-card.append(top,title,description,label,buttons);
-return card;
+    const card = document.createElement("article");
+    card.className = "chapter-card";
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+
+    const number = document.createElement("span");
+    number.className = "chapter-number";
+    number.textContent = "CHAPTER " + chapter.number;
+
+    const icon = document.createElement("span");
+    icon.className = "chapter-icon";
+    icon.textContent = chapter.icon;
+
+    top.append(number, icon);
+
+    const title = document.createElement("h3");
+    title.textContent = chapter.title;
+
+    const description = document.createElement("p");
+    description.className = "chapter-description";
+    description.textContent = chapter.description;
+
+    const label = document.createElement("p");
+    label.className = "resource-label";
+    label.textContent = "STUDY RESOURCES";
+
+    const buttons = document.createElement("div");
+    buttons.className = "resource-buttons";
+
+
+    function makePdfButton(text, className, pdfTitle, url) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "resource-btn " + className;
+        button.textContent = text;
+
+        button.addEventListener("click", function(){
+            openPdfViewer(pdfTitle, url);
+        });
+
+        return button;
+    }
+
+
+    const pdf = makePdfButton(
+        "📘 NCERT PDF",
+        "pdf-btn",
+        "Chapter " + chapter.number + " - " + chapter.title + " | NCERT",
+        chapter.pdf
+    );
+
+    const notes = makePdfButton(
+        "📝 View Notes",
+        "notes-btn",
+        "Chapter " + chapter.number + " - " + chapter.title + " | Notes",
+        "notes/science/chapter-" + chapter.number + "-notes.pdf.pdf"
+    );
+
+    const questions = makePdfButton(
+        "✍️ Questions",
+        "questions-btn",
+        "Chapter " + chapter.number + " - " + chapter.title + " | Questions",
+        "sample-papers/science/chapter-" + chapter.number + "-sample-paper.pdf"
+    );
+
+    const pyq = makePdfButton(
+        "📄 PYQs",
+        "questions-btn",
+        "Chapter " + chapter.number + " - " + chapter.title + " | PYQs",
+        "pyq/science/chapter-" + chapter.number + "-pyq.pdf"
+    );
+
+    const test = document.createElement("button");
+    test.className = "resource-btn test-btn";
+    test.textContent = "🎯 Chapter Test";
+
+    test.addEventListener("click", function(){
+        startChapterTest(chapter);
+    });
+
+    buttons.append(pdf, notes, questions, pyq, test);
+
+    card.append(top, title, description, label, buttons);
+
+    return card;
 }
+
 function createChapterCards(list){
 chapterGrid.innerHTML="";
 list.forEach(ch=>chapterGrid.appendChild(createChapterCard(ch)));
@@ -342,6 +553,57 @@ if(!quizFinished&&!confirm("Leave this test? Your current answers will not be sa
 closeChapterTest();
 }
 });
+
+/* =========================================
+   EDUFIX PDF READER JAVASCRIPT
+========================================= */
+
+function openPdfViewer(title, url) {
+
+    const viewer = document.getElementById("pdfViewer");
+    const frame = document.getElementById("pdfFrame");
+    const download = document.getElementById("pdfDownload");
+
+    document.getElementById("pdfViewerTitle").textContent = title;
+
+    download.href = url;
+
+    frame.src = url + "#toolbar=1&navpanes=0";
+
+    viewer.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+function closePdfViewer() {
+
+    const viewer = document.getElementById("pdfViewer");
+
+    viewer.classList.remove("active");
+
+    document.getElementById("pdfFrame").src = "about:blank";
+
+    document.body.style.overflow = "";
+}
+
+/* Close PDF Reader using Escape key */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        const viewer = document.getElementById("pdfViewer");
+
+        if (viewer && viewer.classList.contains("active")) {
+            closePdfViewer();
+        }
+
+    }
+
+});
+
+/* END EDUFIX PDF READER */
+
 document.addEventListener("keydown",event=>{
 if(event.key==="Escape"&&quizOverlay.classList.contains("active")){
 if(!quizFinished&&!confirm("Leave this test? Your current answers will not be saved."))return;
