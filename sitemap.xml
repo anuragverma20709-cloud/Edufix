@@ -1,10 +1,27 @@
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://anuragverma20709-cloud.github.io/Edufix/</loc></url>
-  <url><loc>https://anuragverma20709-cloud.github.io/Edufix/science.html</loc></url>
-  <url><loc>https://anuragverma20709-cloud.github.io/Edufix/math.html</loc></url>
-  <url><loc>https://anuragverma20709-cloud.github.io/Edufix/sst.html</loc></url>
-  <url><loc>https://anuragverma20709-cloud.github.io/Edufix/english.html</loc></url>
-  <url><loc>https://anuragverma20709-cloud.github.io/Edufix/hindi.html</loc></url>
-  <url><loc>https://anuragverma20709-cloud.github.io/Edufix/it.html</loc></url>
+  <url>
+    <loc>https://anuragverma20709-cloud.github.io/Edufix/</loc>
+  </url>
+  <url>
+    <loc>https://anuragverma20709-cloud.github.io/Edufix/science.html</loc>
+  </url>
+  <url>
+    <loc>https://anuragverma20709-cloud.github.io/Edufix/math.html</loc>
+  </url>
+  <url>
+    <loc>https://anuragverma20709-cloud.github.io/Edufix/sst.html</loc>
+  </url>
+  <url>
+    <loc>https://anuragverma20709-cloud.github.io/Edufix/english.html</loc>
+  </url>
+  <url>
+    <loc>https://anuragverma20709-cloud.github.io/Edufix/hindi.html</loc>
+  </url>
+  <url>
+    <loc>https://anuragverma20709-cloud.github.io/Edufix/it.html</loc>
+  </url>
+  <url>
+    <loc>https://anuragverma20709-cloud.github.io/Edufix/ai-tutor.html</loc>
+  </url>
 </urlset>
