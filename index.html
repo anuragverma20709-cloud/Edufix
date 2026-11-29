@@ -5,8 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f6f8fc">
-<meta name="description" content="Edufix — Class 10 NCERT notes, books, PYQs and practice resources.">
-<title>Edufix | Learn with confidence</title>
+<meta name="description" content="Edufix is a student-created CBSE Class 10 study platform with NCERT books, chapter-wise notes, PYQs, practice questions, sample papers and study support for all major subjects.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anuragverma20709-cloud.github.io/Edufix/">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+<link rel="apple-touch-icon" href="edufix-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Edufix">
+<meta property="og:title" content="Edufix | Class 10 CBSE Study Resources">
+<meta property="og:description" content="NCERT books, chapter-wise notes, PYQs, practice questions and sample papers for CBSE Class 10.">
+<meta property="og:url" content="https://anuragverma20709-cloud.github.io/Edufix/">
+<meta property="og:image" content="https://anuragverma20709-cloud.github.io/Edufix/edufix-logo.png">
+<title>Edufix | Class 10 CBSE NCERT Notes, PYQs &amp; Study Resources</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,10 +100,19 @@ img{max-width:100%}
 .brand{
  display:flex;
  align-items:center;
+ gap:10px;
  font-family:'Plus Jakarta Sans',sans-serif;
  font-size:29px;
  font-weight:900;
  letter-spacing:-1.8px;
+}
+
+.brand-logo{
+ width:48px;
+ height:48px;
+ flex:0 0 48px;
+ object-fit:contain;
+ border-radius:12px;
 }
 
 .brand .edu{
@@ -1216,7 +1235,8 @@ footer{
  .container{width:calc(100% - 30px)}
 
  .nav{height:65px}
- .brand{font-size:26px}
+ .brand{font-size:25px;gap:8px}
+ .brand-logo{width:42px;height:42px;flex-basis:42px}
 
  .nav-links{
   display:none;
@@ -1343,8 +1363,9 @@ footer{
 <header class="nav">
  <div class="container nav-inner">
 
-  <a class="brand" href="#top" aria-label="Edufix home">
-   <span class="edu">Edu</span><span class="fix">fix</span>
+  <a class="brand" href="#top" aria-label="Edufix Class 10 home">
+   <img class="brand-logo" src="edufix-logo.png" alt="Edufix Class 10 logo">
+   <span><span class="edu">Edu</span><span class="fix">fix</span></span>
   </a>
 
   <nav class="nav-links" id="navLinks">
@@ -1677,7 +1698,8 @@ footer{
 
    <div>
 
-    <div class="footer-brand">
+    <div class="footer-brand" style="display:flex;align-items:center;gap:12px">
+     <img src="edufix-logo.png" alt="Edufix Class 10 logo" style="width:66px;height:66px;object-fit:contain;border-radius:13px">
      <span style="color:#8ba4ff">Edufix</span>
     </div>
 
