@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f8fc">
+<meta name="description" content="Edufix Class 10 Social Science — NCERT, notes, questions, PYQs and chapter tests.">
+<title>Class 10 Social Science | Edufix</title>
+
+<style>
+:root{
+  --bg:#f6f8fc;
+  --card:#fff;
+  --text:#172033;
+  --muted:#64748b;
+  --primary:#2454f4;
+  --border:#e5eaf3;
+  --soft:#eef3ff;
+  --shadow:0 12px 35px rgba(25,45,90,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6
+}
+body.dark{
+  --bg:#101522;
+  --card:#1a2232;
+  --text:#edf2ff;
+  --muted:#aab5c8;
+  --border:#2d374b;
+  --soft:#222e48;
+  --shadow:0 12px 35px rgba(0,0,0,.22)
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:13px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px
+}
+.logo{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:-1px;
+  color:var(--primary)
+}
+.logo span{color:#ffb52e}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.nav-btn{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  border-radius:12px;
+  padding:9px 14px;
+  cursor:pointer;
+  font-weight:700
+}
+.nav-btn:hover{background:var(--soft)}
+
+.hero{
+  margin:28px auto;
+  width:90%;
+  max-width:1200px;
+  padding:48px 35px;
+  border-radius:28px;
+  color:white;
+  background:linear-gradient(135deg,#2454f4,#7048e8);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  box-shadow:var(--shadow)
+}
+.hero-content{max-width:720px}
+.hero-badge{
+  display:inline-block;
+  background:#ffffff25;
+  border:1px solid #ffffff40;
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:16px
+}
+.hero h1{
+  font-size:clamp(30px,5vw,52px);
+  line-height:1.15;
+  margin-bottom:15px
+}
+.hero p{font-size:16px;opacity:.93;max-width:650px}
+.hero-visual{
+  font-size:100px;
+  min-width:140px;
+  text-align:center;
+  filter:drop-shadow(0 10px 10px #0002)
+}
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.hero-tags span{
+  background:#ffffff26;
+  border:1px solid #ffffff35;
+  padding:7px 12px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:700
+}
+
+.container{width:90%;max-width:1200px;margin:0 auto 45px}
+.section-heading{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:20px
+}
+.section-heading h2{font-size:27px;line-height:1.3}
+.section-heading p{color:var(--muted);margin-top:5px;font-size:14px}
+.count{
+  background:var(--soft);
+  color:var(--primary);
+  padding:8px 13px;
+  border-radius:12px;
+  font-weight:800;
+  white-space:nowrap
+}
+.search-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:13px 17px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow)
+}
+.search-box input{
+  border:none;
+  outline:none;
+  background:transparent;
+  color:var(--text);
+  width:100%;
+  font-size:15px
+}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:25px}
+.filter-btn{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  padding:9px 15px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:13px
+}
+.filter-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+.book-heading{margin:28px 0 15px;font-size:22px}
+.book-heading span{color:var(--muted);font-size:13px;font-weight:normal}
+.chapter-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px
+}
+.chapter-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:21px;
+  box-shadow:var(--shadow);
+  transition:transform .2s,border-color .2s;
+  min-width:0
+}
+.chapter-card:hover{transform:translateY(-4px);border-color:#b8c8ff}
+.chapter-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px
+}
+.chapter-icon{
+  width:47px;
+  height:47px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:var(--soft);
+  font-size:24px
+}
+.chapter-number{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:800;
+  background:var(--bg);
+  padding:6px 10px;
+  border-radius:9px
+}
+.chapter-card h3{font-size:18px;line-height:1.4;margin-bottom:8px}
+.chapter-description{
+  font-size:13px;
+  color:var(--muted);
+  min-height:42px;
+  margin-bottom:17px
+}
+.resource-label{
+  font-size:12px;
+  font-weight:800;
+  color:var(--muted);
+  margin-bottom:9px;
+  text-transform:uppercase;
+  letter-spacing:.5px
+}
+.resource-buttons{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px
+}
+.resource-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:5px;
+  padding:10px 7px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:800;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  cursor:pointer;
+  transition:transform .2s
+}
+.resource-btn:hover{background:var(--soft);transform:translateY(-2px)}
+.resource-btn.ncert{background:#eaf1ff;color:#2454f4;border-color:#d5e2ff}
+.resource-btn.notes{background:#e9f9ef;color:#16834b;border-color:#c9efd8}
+.resource-btn.questions{background:#fff4df;color:#a96800;border-color:#ffe4b2}
+.resource-btn.pyq{background:#f2eaff;color:#7541c8;border-color:#e2d3ff}
+.resource-btn.test{background:#ffe9ed;color:#c02b51;border-color:#ffcbd6}
+.dark .resource-btn.ncert{background:#202f55;color:#a9c2ff;border-color:#35466f}
+.dark .resource-btn.notes{background:#1d3a2d;color:#a5e6bd;border-color:#315c45}
+.dark .resource-btn.questions{background:#45351f;color:#ffd18a;border-color:#6a4d26}
+.dark .resource-btn.pyq{background:#34264e;color:#d0b3ff;border-color:#503b77}
+.dark .resource-btn.test{background:#482431;color:#ffb8c9;border-color:#71364b}
+
+.study-tip{
+  margin-top:30px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  display:flex;
+  gap:15px;
+  box-shadow:var(--shadow)
+}
+.tip-icon{font-size:28px}
+.study-tip h3{font-size:17px;margin-bottom:5px}
+.study-tip p{font-size:14px;color:var(--muted)}
+.no-results{
+  display:none;
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  background:var(--card);
+  border:1px dashed var(--border);
+  border-radius:18px;
+  margin-top:15px
+}
+.footer{
+  text-align:center;
+  padding:27px 5%;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px
+}
+.footer strong{color:var(--primary)}
+
+/* TEST MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999;
+  background:#071020b8;
+  align-items:center;
+  justify-content:center;
+  padding:15px
+}
+.modal.show{display:flex}
+.test-box{
+  background:var(--card);
+  color:var(--text);
+  width:100%;
+  max-width:760px;
+  max-height:92vh;
+  overflow:auto;
+  border-radius:22px;
+  padding:25px;
+  box-shadow:0 20px 70px #0004
+}
+.test-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:15px;
+  margin-bottom:18px
+}
+.test-header h2{font-size:22px}
+.test-header-actions{display:flex;align-items:center;gap:8px}
+.timer{
+  background:#fff0f2;
+  color:#c02b51;
+  padding:8px 13px;
+  border-radius:12px;
+  font-weight:900;
+  white-space:nowrap
+}
+.dark .timer{background:#482431;color:#ffb8c9}
+.test-info{font-size:13px;color:var(--muted);margin-bottom:18px}
+.question-number{color:var(--primary);font-weight:800;font-size:13px;margin-bottom:8px}
+.question-text{font-size:18px;font-weight:700;margin-bottom:17px;line-height:1.5}
+.options{display:grid;gap:10px}
+.option{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  cursor:pointer;
+  background:var(--bg)
+}
+.option:hover{background:var(--soft)}
+.option input{margin-top:5px;accent-color:var(--primary)}
+.test-controls{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:22px
+}
+.test-action{
+  border:0;
+  border-radius:11px;
+  padding:11px 17px;
+  font-weight:800;
+  cursor:pointer;
+  background:var(--primary);
+  color:white
+}
+.test-action.secondary{
+  background:var(--soft);
+  color:var(--text);
+  border:1px solid var(--border)
+}
+.test-action.exit{
+  background:#fff0f2;
+  color:#c02b51;
+  border:1px solid #ffcbd6
+}
+.dark .test-action.exit{background:#482431;color:#ffb8c9;border-color:#71364b}
+.test-action:disabled{opacity:.45;cursor:not-allowed}
+.question-dots{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.question-dot{
+  width:34px;
+  height:34px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--bg);
+  color:var(--text);
+  cursor:pointer;
+  font-weight:700
+}
+.question-dot.current{border:2px solid var(--primary);color:var(--primary)}
+.question-dot.answered{background:#e2f7eb;color:#16834b;border-color:#bce8ce}
+.dark .question-dot.answered{background:#1d3a2d;color:#a5e6bd}
+.result{text-align:center;padding:20px 5px}
+.result-score{font-size:46px;font-weight:900;color:var(--primary);margin:12px 0}
+.result p{color:var(--muted);margin-bottom:15px}
+.review{margin-top:20px;text-align:left;display:grid;gap:12px}
+.review-item{padding:13px;border:1px solid var(--border);border-radius:12px;font-size:14px}
+.review-item.correct{border-left:4px solid #20a464}
+.review-item.wrong{border-left:4px solid #e04b68}
+
+@media(max-width:950px){
+  .chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-visual{font-size:75px;min-width:100px}
+}
+@media(max-width:600px){
+  .navbar{padding:12px 4%}
+  .logo{font-size:24px}
+  .nav-btn{padding:8px 10px;font-size:12px}
+  .hero{width:92%;margin:18px auto;padding:30px 22px;border-radius:22px}
+  .hero-visual{display:none}
+  .hero h1{font-size:34px}
+  .hero p{font-size:14px}
+  .container{width:92%}
+  .section-heading h2{font-size:22px}
+  .count{font-size:12px;padding:7px 10px}
+  .chapter-grid{grid-template-columns:1fr;gap:15px}
+  .chapter-card{padding:18px}
+  .chapter-description{min-height:0}
+  .study-tip{padding:17px}
+  .test-box{padding:18px}
+  .test-header h2{font-size:18px}
+  .question-text{font-size:16px}
+  .test-header-actions{gap:5px}
+  .timer{padding:7px 9px;font-size:13px}
+  .test-action.exit{padding:8px 10px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">Edu<span>fix</span></a>
+  <div class="nav-actions">
+    <a href="index.html" class="nav-btn">← Home</a>
+    <button class="nav-btn" id="themeButton" type="button">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">📚 CBSE CLASS 10 • SOCIAL SCIENCE</span>
+    <h1>Social Science</h1>
+    <p>Explore History, Geography, Political Science and Economics with chapter-wise NCERT books, notes, practice questions, PYQs and timed tests.</p>
+    <div class="hero-tags">
+      <span>📖 NCERT</span>
+      <span>📝 Notes</span>
+      <span>✍️ Practice</span>
+      <span>🏆 PYQs</span>
+      <span>⏱️ Chapter Tests</span>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">🌍</div>
+</section>
+
+<main class="container">
+  <div class="section-heading">
+    <div>
+      <h2>Explore SST Chapters</h2>
+      <p>Select a book and open the study material you need.</p>
+    </div>
+    <div class="count"><span id="chapterCount">22</span> Chapters</div>
+  </div>
+
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="search" id="chapterSearch" placeholder="Search chapters..." aria-label="Search SST chapters">
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">All Books</button>
+    <button class="filter-btn" data-filter="history">📜 History</button>
+    <button class="filter-btn" data-filter="geography">🌏 Geography</button>
+    <button class="filter-btn" data-filter="civics">🏛️ Political Science</button>
+    <button class="filter-btn" data-filter="economics">💰 Economics</button>
+  </div>
+
+  <div id="chapterSections"></div>
+
+  <div class="no-results" id="noResults">
+    <h3>No chapter found 🔍</h3>
+    <p>Try a different chapter name or book.</p>
+  </div>
+
+  <div class="study-tip">
+    <div class="tip-icon">💡</div>
+    <div>
+      <h3>Edufix Study Tip</h3>
+      <p>Read the NCERT chapter carefully, learn important terms, practise map work where required and then solve questions and PYQs. Take the chapter test after revising the topic.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Made with ❤️ for students by <strong>Edufix</strong></p>
+  <p>Class 10 Social Science • Learn with confidence</p>
+</footer>
+
+<!-- CHAPTER TEST MODAL -->
+<div class="modal" id="testModal" role="dialog" aria-modal="true" aria-label="Chapter test">
+  <div class="test-box">
+    <div class="test-header">
+      <h2 id="testTitle">Chapter Test</h2>
+
+      <div class="test-header-actions">
+        <div class="timer" id="timer">10:00</div>
+        <button class="test-action exit" id="exitTestButton" type="button">
+          ✕ Exit
+        </button>
+      </div>
+    </div>
+
+    <div id="testContent"></div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   SST CHAPTER DATA
+   Correct NCERT book codes
+========================= */
+
+const books = [
+{
+ id:"history",
+ name:"History",
+ icon:"📜",
+ folder:"history",
+ ncert:"jess3",
+ chapters:[
+  ["The Rise of Nationalism in Europe","Nationalism, liberalism and the making of nation-states.","🏰"],
+  ["Nationalism in India","The national movement, Satyagraha and different forms of protest.","🇮🇳"],
+  ["The Making of a Global World","Trade, migration and the changing global economy.","🌐"],
+  ["The Age of Industrialisation","Factories, industrial growth and the lives of workers.","🏭"],
+  ["Print Culture and the Modern World","The spread of print and its impact on society.","📰"]
+ ]
+},
+{
+ id:"geography",
+ name:"Geography",
+ icon:"🌏",
+ folder:"geography",
+ ncert:"jess1",
+ chapters:[
+  ["Resources and Development","Types of resources, resource planning and soil conservation.","🌱"],
+  ["Forest and Wildlife Resources","Biodiversity, conservation and protection of forests.","🌳"],
+  ["Water Resources","Water scarcity, dams and rainwater harvesting.","💧"],
+  ["Agriculture","Farming types, major crops and agricultural challenges.","🌾"],
+  ["Minerals and Energy Resources","Minerals, conventional and non-conventional energy.","⛏️"],
+  ["Manufacturing Industries","Industrial location, production and environmental impact.","🏗️"],
+  ["Lifelines of National Economy","Transport, communication, trade and tourism.","🚆"]
+ ]
+},
+{
+ id:"civics",
+ name:"Political Science",
+ icon:"🏛️",
+ folder:"civics",
+ ncert:"jess4",
+ chapters:[
+  ["Power Sharing","Forms of power sharing and the importance of democracy.","⚖️"],
+  ["Federalism","Division of power between different levels of government.","🏛️"],
+  ["Gender, Religion and Caste","Social differences, equality and political expression.","🤝"],
+  ["Political Parties","Functions, challenges and reforms of political parties.","🗳️"],
+  ["Outcomes of Democracy","Accountability, equality and the results of democracy.","📊"]
+ ]
+},
+{
+ id:"economics",
+ name:"Economics",
+ icon:"💰",
+ folder:"economics",
+ ncert:"jess2",
+ chapters:[
+  ["Development","Development goals, income and other development indicators.","📈"],
+  ["Sectors of the Indian Economy","Primary, secondary and tertiary sectors.","🏢"],
+  ["Money and Credit","Money, banks, loans and formal credit sources.","💵"],
+  ["Globalisation and the Indian Economy","MNCs, foreign trade and globalisation.","🌍"],
+  ["Consumer Rights","Consumer protection, rights and responsibilities.","🛒"]
+ ]
+}
+];
+
+/* =========================
+   CHAPTER TEST QUESTION BANK
+========================= */
+
+const quizBank = {
+history:[
+[
+["What was the main aim of the Treaty of Vienna (1815)?",["To restore conservative order in Europe","To establish the United Nations","To end all monarchies","To create the European Union"],0],
+["Which idea was closely associated with liberal nationalism?",["Absolute monarchy","Freedom and equality before law","Colonial expansion only","Rule by the church"],1],
+["Who hosted the Congress of Vienna?",["Napoleon","Metternich","Garibaldi","Bismarck"],1]
+],
+[
+["Who led the Salt March in 1930?",["Jawaharlal Nehru","Mahatma Gandhi","Subhas Chandra Bose","Sardar Patel"],1],
+["The Non-Cooperation Movement was launched in:",["1919","1920","1927","1935"],1],
+["The Dandi March was related to which issue?",["Forest laws","Salt law","Land tax","Factory wages"],1]
+],
+[
+["The Silk Routes connected:",["Only India and China","Different parts of Asia, Europe and Africa","Only Europe","Only Africa and America"],1],
+["Which disease spread to the Americas after European contact?",["Smallpox","Malaria only","Tuberculosis only","Cholera only"],0],
+["Indentured labourers were generally:",["Paid government officers","Contract workers sent overseas","Factory owners","Landlords"],1]
+],
+[
+["The first Industrial Revolution began in:",["Britain","India","Japan","Russia"],0],
+["The term 'jobber' in Indian factories referred to a person who:",["Recruited workers","Owned all factories","Made machines","Collected exports"],0],
+["Early industrialisation in Britain was strongly linked with:",["Cotton textiles","Computer technology","Petroleum cars","Air travel"],0]
+],
+[
+["Who invented the printing press in Europe?",["James Watt","Johann Gutenberg","Marco Polo","Isaac Newton"],1],
+["Print helped spread:",["Only handwritten manuscripts","Ideas and public debate","Only royal orders","No new ideas"],1],
+["The first printed books in Europe were produced using:",["A printing press","A telephone","A typewriter","A camera"],0]
+]
+],
+
+geography:[
+[
+["Which resource is developed by human skill and technology?",["Potential resource","Actual resource","Human-made resource","All natural resources"],2],
+["The first step in resource planning is:",["Exporting resources","Identification and inventory of resources","Mining all resources","Building factories"],1],
+["Which soil is suitable for cotton cultivation?",["Black soil","Laterite soil only","Mountain soil","Desert soil"],0]
+],
+[
+["Biodiversity means:",["Variety of living organisms","Only forest trees","Only wild animals","Types of minerals"],0],
+["Which is a major cause of loss of forests?",["Afforestation","Habitat protection","Agricultural expansion","Wildlife conservation"],2],
+["A protected area for wildlife is called a:",["Wildlife sanctuary","Factory zone","Market area","Port"],0]
+],
+[
+["Which activity uses the largest amount of water in India?",["Agriculture","Air transport","Tourism","Banking"],0],
+["Rainwater harvesting helps to:",["Increase water scarcity","Recharge groundwater","Pollute rivers","Stop all rainfall"],1],
+["A dam is also called a:",["Multipurpose river project","Natural desert","Coal mine","Transport corridor"],0]
+],
+[
+["Which of these is a kharif crop?",["Wheat","Gram","Rice","Mustard"],2],
+["Which crop requires high temperature and heavy rainfall?",["Rice","Barley","Gram","Peas"],0],
+["Which is a rabi crop?",["Cotton","Wheat","Jute","Rice"],1]
+],
+[
+["Which mineral is the basic raw material for the iron and steel industry?",["Iron ore","Mica","Limestone only","Copper"],0],
+["Which is a non-conventional source of energy?",["Coal","Petroleum","Solar energy","Natural gas"],2],
+["Bauxite is the ore of:",["Aluminium","Iron","Copper","Manganese"],0]
+],
+[
+["Which industry is considered a basic industry?",["Iron and steel","Toy making","Food delivery","Handicrafts only"],0],
+["Industries cause air pollution mainly through:",["Smoke and harmful gases","Tree planting","Rainwater harvesting","Recycling"],0],
+["The textile industry is an example of:",["Manufacturing industry","Primary activity only","Mining","Banking"],0]
+],
+[
+["Which is the cheapest means of transport for bulky goods over long distances?",["Waterways","Airways","Roadways","Helicopters"],0],
+["Golden Quadrilateral connects:",["Delhi, Mumbai, Chennai and Kolkata","Only hill stations","Only ports","Only villages"],0],
+["Tourism can help by:",["Creating employment","Stopping trade","Reducing communication","Closing transport"],0]
+]
+],
+
+civics:[
+[
+["Which country is an example of successful power sharing?",["Belgium","Sri Lanka under majoritarianism","A dictatorship","A military regime"],0],
+["Power sharing is desirable because it:",["Reduces conflict among social groups","Removes elections","Creates one-party rule","Ends public participation"],0],
+["Majoritarianism means:",["Giving equal rights to all","Rule by the majority community ignoring others","Sharing power equally","Independent judiciary"],1]
+],
+[
+["Which is a key feature of federalism?",["Two or more levels of government","Only one level of government","No constitution","No division of powers"],0],
+["India has which type of government system?",["Federal system with a strong Centre","Only unitary system","No state governments","Confederation of independent states"],0],
+["The third tier of government in India includes:",["Local government","Only Parliament","Supreme Court","President's office"],0]
+],
+[
+["Gender division is often based on:",["Social expectations and roles","Only natural ability","Weather","Language alone"],0],
+["Communalism is based on the idea that:",["Religion is the principal basis of community","All religions are identical","Politics should have no citizens","Caste does not exist"],0],
+["The Constitution of India guarantees:",["Equality before law","Only one religion","Unequal voting rights","No fundamental rights"],0]
+],
+[
+["A political party is a group that:",["Seeks to contest elections and hold power","Only runs private businesses","Works without public support","Has no political programme"],0],
+["Which is an important function of political parties?",["Forming and running governments","Replacing courts","Ending elections","Writing every law alone"],0],
+["A recognised opposition party helps to:",["Question and check the government","Stop all legislation","Cancel elections","Control the judiciary"],0]
+],
+[
+["Democracy is expected to produce a government that is:",["Accountable and responsive","Always free from disagreement","Without elections","Controlled by one family"],0],
+["Democracy promotes the dignity of:",["All citizens","Only wealthy citizens","Only one community","Only elected leaders"],0],
+["Which is a common challenge to democracy?",["Economic and social inequality","Public participation","Free elections","Accountability"],0]
+]
+],
+
+economics:[
+[
+["Per capita income is calculated by:",["Total income divided by total population","Population divided by area","Total exports divided by imports","Total savings divided by banks"],0],
+["Which indicator is used along with income to compare development?",["Literacy rate","Number of cars only","Size of houses only","Amount of rainfall"],0],
+["Sustainable development means:",["Meeting present needs without harming future generations","Using all resources immediately","Stopping all development","Only increasing income"],0]
+],
+[
+["Which sector uses natural resources directly?",["Primary sector","Secondary sector","Tertiary sector","Information sector only"],0],
+["Manufacturing belongs to the:",["Secondary sector","Primary sector","Tertiary sector","Public service only"],0],
+["Which is an example of the tertiary sector?",["Banking","Mining","Farming","Fishing"],0]
+],
+[
+["Money acts as a:",["Medium of exchange","Natural resource","Crop","Machine"],0],
+["Which institution supervises formal sources of credit in India?",["Reserve Bank of India","Village shop only","Private household","School board"],0],
+["Self-help groups often help members by:",["Saving together and providing small loans","Stopping all savings","Only importing goods","Printing currency"],0]
+],
+[
+["A multinational corporation operates in:",["More than one country","Only one village","Only one state","Only one market"],0],
+["Globalisation has been encouraged by:",["Improved transport and communication","Stopping foreign trade","Closing all markets","Ending technology"],0],
+["Foreign trade can help connect:",["Markets of different countries","Only local households","Only one factory","Only government offices"],0]
+],
+[
+["A consumer has the right to:",["Seek redressal for unfair practices","Be forced to buy goods","Receive no information","Pay any hidden charge"],0],
+["The consumer right to know product details is the right to:",["Information","Exploitation","Restriction","Silence"],0],
+["A quality certification mark for many Indian products is:",["ISI mark","Only a shop logo","A price sticker","A handwritten label"],0]
+]
+]
+};
+
+/* =========================
+   RENDER CHAPTER CARDS
+========================= */
+
+const sectionContainer=document.getElementById("chapterSections");
+const searchInput=document.getElementById("chapterSearch");
+const chapterCount=document.getElementById("chapterCount");
+const noResults=document.getElementById("noResults");
+
+let activeFilter="all";
+
+function makeCard(book,chapter,index){
+  const [title,description,icon]=chapter;
+  const n=index+1;
+
+  const base=`${book.folder}/chapter-${n}`;
+
+  /* Correct book-wise NCERT PDF mapping */
+  const ncertUrl=
+    `https://ncert.nic.in/textbook/pdf/${book.ncert}${String(n).padStart(2,"0")}.pdf`;
+
+  const searchData=(title+" "+description+" "+book.name).toLowerCase();
+
+  return `
+  <article class="chapter-card"
+    data-book="${book.id}"
+    data-search="${searchData}">
+
+    <div class="chapter-top">
+      <div class="chapter-icon">${icon}</div>
+      <span class="chapter-number">
+        CHAPTER ${String(n).padStart(2,"0")}
+      </span>
+    </div>
+
+    <h3>${title}</h3>
+    <p class="chapter-description">${description}</p>
+
+    <div class="resource-label">Study Resources</div>
+
+    <div class="resource-buttons">
+      <a class="resource-btn ncert"
+         href="${ncertUrl}"
+         target="_blank"
+         rel="noopener">
+         📖 NCERT
+      </a>
+
+      <a class="resource-btn notes"
+         href="notes/sst/${base}-notes.pdf"
+         target="_blank"
+         rel="noopener">
+         📝 Notes
+      </a>
+
+      <a class="resource-btn questions"
+         href="sample-papers/sst/${base}-sample-paper.pdf"
+         target="_blank"
+         rel="noopener">
+         ✍️ Questions
+      </a>
+
+      <a class="resource-btn pyq"
+         href="pyq/sst/${base}-pyq.pdf"
+         target="_blank"
+         rel="noopener">
+         🏆 PYQ
+      </a>
+
+      <button class="resource-btn test"
+        type="button"
+        data-test-book="${book.id}"
+        data-test-index="${index}">
+        ⏱️ Chapter Test
+      </button>
+    </div>
+  </article>`;
+}
+
+function renderChapters(){
+  sectionContainer.innerHTML="";
+
+  books.forEach(book=>{
+    const section=document.createElement("section");
+    section.className="book-section";
+    section.dataset.book=book.id;
+
+    section.innerHTML=`
+      <h2 class="book-heading">
+        ${book.icon} ${book.name}
+        <span>(${book.chapters.length} chapters)</span>
+      </h2>
+
+      <div class="chapter-grid">
+        ${book.chapters.map((ch,i)=>makeCard(book,ch,i)).join("")}
+      </div>
+    `;
+
+    sectionContainer.appendChild(section);
+  });
+
+  updateSearch();
+}
+
+function updateSearch(){
+  const text=searchInput.value.toLowerCase().trim();
+  let total=0;
+
+  document.querySelectorAll(".chapter-card").forEach(card=>{
+    const matchesText=card.dataset.search.includes(text);
+    const matchesBook=
+      activeFilter==="all"||card.dataset.book===activeFilter;
+
+    const show=matchesText&&matchesBook;
+
+    card.style.display=show?"":"none";
+
+    if(show)total++;
+  });
+
+  document.querySelectorAll(".book-section").forEach(section=>{
+    const hasVisible=[
+      ...section.querySelectorAll(".chapter-card")
+    ].some(c=>c.style.display!=="none");
+
+    section.style.display=hasVisible?"":"none";
+  });
+
+  chapterCount.textContent=total;
+  noResults.style.display=total===0?"block":"none";
+}
+
+searchInput.addEventListener("input",updateSearch);
+
+document.getElementById("filters").addEventListener("click",e=>{
+  const button=e.target.closest(".filter-btn");
+  if(!button)return;
+
+  activeFilter=button.dataset.filter;
+
+  document.querySelectorAll(".filter-btn").forEach(b=>{
+    b.classList.toggle("active",b===button);
+  });
+
+  updateSearch();
+});
+
+/* =========================
+   DARK MODE
+========================= */
+
+const themeButton=document.getElementById("themeButton");
+
+function applyTheme(theme){
+  document.body.classList.toggle("dark",theme==="dark");
+  themeButton.textContent=theme==="dark"?"☀️":"🌙";
+}
+
+let savedTheme="light";
+
+try{
+  savedTheme=localStorage.getItem("edufix-theme")||"light";
+}catch(e){}
+
+applyTheme(savedTheme);
+
+themeButton.addEventListener("click",()=>{
+  const theme=document.body.classList.contains("dark")
+    ?"light"
+    :"dark";
+
+  applyTheme(theme);
+
+  try{
+    localStorage.setItem("edufix-theme",theme);
+  }catch(e){}
+});
+
+/* =========================
+   TIMED CHAPTER TEST
+========================= */
+
+const modal=document.getElementById("testModal");
+const testTitle=document.getElementById("testTitle");
+const testContent=document.getElementById("testContent");
+const timerDisplay=document.getElementById("timer");
+const exitTestButton=document.getElementById("exitTestButton");
+
+let currentQuestions=[];
+let answers=[];
+let currentQuestion=0;
+let timeLeft=600;
+let timerInterval=null;
+let testFinished=false;
+let currentChapterTitle="";
+
+function formatTime(seconds){
+  const mins=Math.floor(seconds/60);
+  const secs=seconds%60;
+
+  return `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
+}
+
+function startTest(bookId,index){
+  const book=books.find(b=>b.id===bookId);
+  if(!book)return;
+
+  const chapter=book.chapters[index];
+  const questions=quizBank[bookId][index];
+
+  if(!questions||!questions.length){
+    alert("Test questions are not available for this chapter yet.");
+    return;
+  }
+
+  currentQuestions=questions.map(q=>({
+    question:q[0],
+    options:q[1],
+    answer:q[2]
+  }));
+
+  answers=Array(currentQuestions.length).fill(null);
+  currentQuestion=0;
+  timeLeft=600;
+  testFinished=false;
+  currentChapterTitle=chapter[0];
+
+  testTitle.textContent="Chapter Test";
+  timerDisplay.textContent=formatTime(timeLeft);
+
+  modal.classList.add("show");
+  document.body.style.overflow="hidden";
+
+  renderQuestion();
+
+  clearInterval(timerInterval);
+
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+
+    timerDisplay.textContent=formatTime(timeLeft);
+
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      finishTest(true);
+    }
+  },1000);
+}
+
+function renderQuestion(){
+  const q=currentQuestions[currentQuestion];
+
+  testContent.innerHTML=`
+    <div class="test-info">
+      ${currentChapterTitle} • Question
+      ${currentQuestion+1} of ${currentQuestions.length}
+    </div>
+
+    <div class="question-number">
+      QUESTION ${currentQuestion+1}
+    </div>
+
+    <div class="question-text">${q.question}</div>
+
+    <div class="options">
+      ${q.options.map((option,i)=>`
+        <label class="option">
+          <input type="radio"
+            name="answer"
+            value="${i}"
+            ${answers[currentQuestion]===i?"checked":""}>
+          <span>${String.fromCharCode(65+i)}. ${option}</span>
+        </label>
+      `).join("")}
+    </div>
+
+    <div class="test-controls">
+      <button class="test-action secondary"
+        id="previousQuestion"
+        ${currentQuestion===0?"disabled":""}>
+        ← Previous
+      </button>
+
+      <button class="test-action secondary" id="nextQuestion">
+        ${currentQuestion===currentQuestions.length-1?"Review":"Next →"}
+      </button>
+
+      <button class="test-action" id="submitTest">
+        Submit Test
+      </button>
+    </div>
+
+    <div class="question-dots">
+      ${currentQuestions.map((_,i)=>`
+        <button class="question-dot
+          ${i===currentQuestion?"current":""}
+          ${answers[i]!==null?"answered":""}"
+          data-question="${i}">
+          ${i+1}
+        </button>
+      `).join("")}
+    </div>
+
+    <p class="test-info" style="margin-top:12px">
+      Answered: ${answers.filter(a=>a!==null).length}/${currentQuestions.length}
+    </p>
+  `;
+
+  testContent.querySelectorAll('input[name="answer"]').forEach(input=>{
+    input.addEventListener("change",()=>{
+      answers[currentQuestion]=Number(input.value);
+      renderQuestion();
+    });
+  });
+
+  document.getElementById("previousQuestion").addEventListener("click",()=>{
+    if(currentQuestion>0){
+      currentQuestion--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById("nextQuestion").addEventListener("click",()=>{
+    if(currentQuestion<currentQuestions.length-1){
+      currentQuestion++;
+      renderQuestion();
+    }else{
+      alert("You have reached the last question. Review your answers or submit the test.");
+    }
+  });
+
+  document.getElementById("submitTest").addEventListener("click",()=>{
+    const unanswered=answers.filter(a=>a===null).length;
+
+    if(unanswered>0&&!confirm(
+      `You have ${unanswered} unanswered question(s). Submit anyway?`
+    )){
+      return;
+    }
+
+    finishTest(false);
+  });
+
+  testContent.querySelectorAll(".question-dot").forEach(dot=>{
+    dot.addEventListener("click",()=>{
+      currentQuestion=Number(dot.dataset.question);
+      renderQuestion();
+    });
+  });
+}
+
+/* =========================
+   TEST RESULT
+========================= */
+
+function finishTest(autoSubmit){
+  if(testFinished)return;
+
+  testFinished=true;
+  clearInterval(timerInterval);
+
+  let score=0;
+
+  currentQuestions.forEach((q,i)=>{
+    if(answers[i]===q.answer)score++;
+  });
+
+  const percent=Math.round(score/currentQuestions.length*100);
+
+  testTitle.textContent="Test Result";
+  timerDisplay.textContent=autoSubmit?"Time Up!":formatTime(timeLeft);
+
+  testContent.innerHTML=`
+    <div class="result">
+      <div style="font-size:42px">
+        ${percent>=80?"🏆":percent>=50?"👏":"📚"}
+      </div>
+
+      <h2>${autoSubmit?"Time is up!":"Test completed!"}</h2>
+
+      <div class="result-score">
+        ${score}/${currentQuestions.length}
+      </div>
+
+      <p>
+        You scored ${percent}%.
+        Review the answers below and revise the chapter.
+      </p>
+
+      <button class="test-action" id="closeResult">
+        ← Back to Chapters
+      </button>
+    </div>
+
+    <div class="review">
+      ${currentQuestions.map((q,i)=>{
+        const correct=answers[i]===q.answer;
+
+        return `
+          <div class="review-item ${correct?"correct":"wrong"}">
+            <strong>${i+1}. ${q.question}</strong><br>
+            Your answer:
+            ${answers[i]===null?"Not answered":q.options[answers[i]]}
+            <br>
+            Correct answer:
+            ${q.options[q.answer]}
+            ${correct?"✓":""}
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+
+  document.getElementById("closeResult").addEventListener("click",closeTest);
+}
+
+/* =========================
+   EXIT / BACK FROM TEST
+========================= */
+
+function closeTest(){
+  clearInterval(timerInterval);
+
+  modal.classList.remove("show");
+  document.body.style.overflow="";
+
+  testFinished=false;
+}
+
+/* Exit button in the test header */
+exitTestButton.addEventListener("click",()=>{
+  if(testFinished){
+    closeTest();
+    return;
+  }
+
+  const leave=confirm(
+    "Are you sure you want to exit the test? Your current answers will not be saved."
+  );
+
+  if(leave){
+    closeTest();
+  }
+});
+
+/* Start test when chapter test button is clicked */
+document.addEventListener("click",e=>{
+  const testButton=e.target.closest("[data-test-book]");
+
+  if(testButton){
+    startTest(
+      testButton.dataset.testBook,
+      Number(testButton.dataset.testIndex)
+    );
+  }
+});
+
+/* Click outside test box to exit */
+modal.addEventListener("click",e=>{
+  if(e.target===modal){
+    if(testFinished){
+      closeTest();
+    }else{
+      const leave=confirm(
+        "Your test is in progress. Exit without submitting?"
+      );
+
+      if(leave){
+        closeTest();
+      }
+    }
+  }
+});
+
+/* Escape key also works as back/exit */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&modal.classList.contains("show")){
+    if(testFinished){
+      closeTest();
+    }else{
+      const leave=confirm(
+        "Your test is in progress. Exit without submitting?"
+      );
+
+      if(leave){
+        closeTest();
+      }
+    }
+  }
+});
+
+/* Load all chapters */
+renderChapters();
+
+</script>
+</body>
+</html>

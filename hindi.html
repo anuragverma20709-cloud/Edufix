@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f8fc">
+<meta name="description" content="Edufix Class 10 Hindi Course A — NCERT, detailed notes, important questions, PYQ practice, grammar and writing skills.">
+<title>Class 10 Hindi A | Edufix</title>
+
+<style>
+:root{
+  --bg:#f6f8fc;--card:#fff;--text:#172033;--muted:#64748b;
+  --primary:#2454f4;--border:#e5eaf3;--soft:#eef3ff;
+  --shadow:0 12px 35px rgba(25,45,90,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+body.dark{--bg:#101522;--card:#1a2232;--text:#edf2ff;--muted:#aab5c8;--border:#2d374b;--soft:#222e48;--shadow:0 12px 35px rgba(0,0,0,.22)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:1px solid var(--border);padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px;color:var(--primary)}
+.logo span{color:#ffb52e}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.nav-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:700}
+.nav-btn:hover{background:var(--soft)}
+
+/* HERO */
+.hero{margin:28px auto;width:90%;max-width:1200px;padding:48px 35px;border-radius:28px;color:white;background:linear-gradient(135deg,#2454f4,#7048e8);display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:var(--shadow)}
+.hero-content{max-width:720px}
+.hero-badge{display:inline-block;background:#ffffff25;border:1px solid #ffffff40;padding:7px 14px;border-radius:30px;font-size:13px;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin-bottom:15px}
+.hero p{font-size:16px;opacity:.93;max-width:650px}
+.hero-visual{font-size:100px;min-width:140px;text-align:center}
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.hero-tags span{background:#ffffff26;border:1px solid #ffffff35;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+
+/* MAIN */
+.container{width:90%;max-width:1200px;margin:0 auto 45px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:20px}
+.section-heading h2{font-size:27px;line-height:1.3}
+.section-heading p{color:var(--muted);margin-top:5px;font-size:14px}
+.count{background:var(--soft);color:var(--primary);padding:8px 13px;border-radius:12px;font-weight:800;white-space:nowrap}
+
+/* SEARCH AND FILTERS */
+.search-box{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px 17px;margin-bottom:20px;box-shadow:var(--shadow)}
+.search-box input{border:none;outline:none;background:transparent;color:var(--text);width:100%;font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+.filter-btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:9px 15px;border-radius:12px;cursor:pointer;font-weight:700;font-size:13px}
+.filter-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+
+/* SECTIONS AND CARDS */
+.book-section{margin-bottom:36px}
+.book-heading{margin:28px 0 15px;font-size:23px;display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.book-heading span{color:var(--muted);font-size:13px;font-weight:normal}
+.section-description{color:var(--muted);font-size:13px;margin-top:-10px;margin-bottom:17px}
+.chapter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.chapter-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:21px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s;min-width:0}
+.chapter-card:hover{transform:translateY(-4px);border-color:#b8c8ff}
+.chapter-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.chapter-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:14px;background:var(--soft);font-size:24px}
+.chapter-number{font-size:12px;color:var(--muted);font-weight:800;background:var(--bg);padding:6px 10px;border-radius:9px}
+.chapter-card h3{font-size:18px;line-height:1.4;margin-bottom:8px}
+.chapter-description{font-size:13px;color:var(--muted);min-height:42px;margin-bottom:17px}
+.resource-label{font-size:12px;font-weight:800;color:var(--muted);margin-bottom:9px;text-transform:uppercase;letter-spacing:.5px}
+.resource-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resource-btn{display:flex;align-items:center;justify-content:center;text-align:center;gap:5px;padding:10px 7px;border-radius:11px;font-size:12px;font-weight:800;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;transition:transform .2s}
+.resource-btn:hover{background:var(--soft);transform:translateY(-2px)}
+.resource-btn.ncert{background:#eaf1ff;color:#2454f4;border-color:#d5e2ff}
+.resource-btn.notes{background:#e9f9ef;color:#16834b;border-color:#c9efd8}
+.resource-btn.questions{background:#fff4df;color:#a96800;border-color:#ffe4b2}
+.resource-btn.pyq{background:#f2eaff;color:#7541c8;border-color:#e2d3ff}
+.dark .resource-btn.ncert{background:#202f55;color:#a9c2ff;border-color:#35466f}
+.dark .resource-btn.notes{background:#1d3a2d;color:#a5e6bd;border-color:#315c45}
+.dark .resource-btn.questions{background:#45351f;color:#ffd18a;border-color:#6a4d26}
+.dark .resource-btn.pyq{background:#34264e;color:#d0b3ff;border-color:#503b77}
+
+/* STUDY TIP */
+.study-tip{margin-top:30px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;display:flex;gap:15px;box-shadow:var(--shadow)}
+.tip-icon{font-size:28px}
+.study-tip h3{font-size:17px;margin-bottom:5px}
+.study-tip p{font-size:14px;color:var(--muted)}
+.no-results{display:none;text-align:center;padding:35px 15px;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:18px;margin-top:15px}
+
+/* COMMON OVERLAY */
+.study-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(8,15,30,.75);padding:20px;overflow-y:auto;align-items:center;justify-content:center}
+.study-overlay.show{display:flex}
+.study-window{width:100%;max-width:900px;max-height:94vh;overflow-y:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:22px;box-shadow:0 25px 80px #0005}
+.study-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 22px;background:var(--card);border-bottom:1px solid var(--border)}
+.study-header small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.study-header h2{font-size:19px;line-height:1.35}
+.close-study{border:1px solid var(--border);background:var(--soft);color:var(--text);width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:20px;flex-shrink:0}
+.study-content{padding:25px 28px}
+.part-label{display:inline-block;background:var(--soft);color:var(--primary);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;margin-bottom:13px}
+.study-content h1{font-size:27px;line-height:1.25;margin-bottom:12px}
+.study-intro{color:var(--muted);font-size:14px;margin-bottom:20px}
+.study-block{margin:18px 0;padding:19px;border:1px solid var(--border);border-radius:15px;background:var(--bg)}
+.study-block h3{font-size:17px;margin-bottom:10px;color:var(--primary)}
+.study-block p{font-size:14px;line-height:1.8}
+.study-block ul{padding-left:21px}
+.example-block{background:linear-gradient(135deg,var(--soft),var(--bg));border-color:#cbd8ff}
+.strategy-block{background:linear-gradient(135deg,#fff8e8,var(--bg));border-color:#f2dfb6}
+.dark .example-block{border-color:#35466f}
+.dark .strategy-block{background:linear-gradient(135deg,#3a3020,var(--bg));border-color:#66502c}
+.study-block li{font-size:14px;line-height:1.75;margin:7px 0}
+.question-item{margin:12px 0;padding:16px;border:1px solid var(--border);border-radius:13px;background:var(--bg)}
+.question-item p{font-size:14px;line-height:1.7}
+.question-number{display:inline-block;color:var(--primary);font-weight:900;margin-right:6px}
+.question-tag{display:inline-block;font-size:10px;font-weight:800;background:var(--soft);color:var(--primary);padding:4px 8px;border-radius:20px;margin-bottom:8px}
+.answer-space{margin-top:10px;border-bottom:1px dashed var(--border);height:24px}
+.study-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 22px;border-top:1px solid var(--border)}
+.study-navigation button{border:none;background:var(--primary);color:white;padding:11px 18px;border-radius:11px;cursor:pointer;font-weight:800}
+.study-navigation button:disabled{opacity:.4;cursor:not-allowed}
+.study-progress{color:var(--muted);font-size:13px;font-weight:700;text-align:center}
+.question-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.question-tab{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer}
+.question-tab.active{background:var(--primary);color:white;border-color:var(--primary)}
+.info-note{padding:13px 15px;background:var(--soft);border-radius:12px;color:var(--muted);font-size:12px;margin-bottom:18px}
+
+/* FOOTER */
+.footer{text-align:center;padding:27px 5%;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.footer strong{color:var(--primary)}
+
+/* RESPONSIVE */
+@media(max-width:950px){.chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-visual{font-size:75px;min-width:100px}}
+@media(max-width:600px){
+ .navbar{padding:12px 4%}.logo{font-size:24px}.nav-btn{padding:8px 10px;font-size:12px}
+ .hero{width:92%;margin:18px auto;padding:30px 22px;border-radius:22px}
+ .hero-visual{display:none}.hero h1{font-size:34px}.hero p{font-size:14px}
+ .container{width:92%}.section-heading h2{font-size:22px}
+ .count{font-size:12px;padding:7px 10px}
+ .chapter-grid{grid-template-columns:1fr;gap:15px}
+ .chapter-card{padding:18px}.chapter-description{min-height:0}
+ .study-tip{padding:17px}.study-overlay{padding:8px}
+ .study-window{max-height:97vh;border-radius:16px}
+ .study-header{padding:14px 16px}.study-header h2{font-size:16px}
+ .study-content{padding:19px 16px}.study-content h1{font-size:23px}
+ .study-block{padding:15px}.study-navigation{padding:13px}
+ .study-navigation button{padding:10px 12px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">Edu<span>fix</span></a>
+  <div class="nav-actions">
+    <a href="index.html" class="nav-btn">← Home</a>
+    <button class="nav-btn" id="themeButton" type="button">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">📚 CBSE CLASS 10 • HINDI A</span>
+    <h1>हिंदी – पाठ्यक्रम अ</h1>
+    <p>क्षितिज भाग–2, कृतिका भाग–2, व्यावहारिक व्याकरण, रचनात्मक लेखन और अपठित बोध के लिए अध्यायवार NCERT सामग्री, विस्तृत नोट्स, महत्वपूर्ण प्रश्न और PYQ अभ्यास।</p>
+    <div class="hero-tags">
+      <span>📖 क्षितिज भाग–2</span>
+      <span>📘 कृतिका भाग–2</span>
+      <span>✍️ व्याकरण</span>
+      <span>📝 रचनात्मक लेखन</span>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">📚</div>
+</section>
+
+<main class="container">
+
+  <div class="section-heading">
+    <div>
+      <h2>हिंदी के सभी अध्याय और विषय</h2>
+      <p>किसी भी पाठ को खोजें और उसके नोट्स, प्रश्न तथा अभ्यास खोलें।</p>
+    </div>
+    <div class="count"><span id="chapterCount">27</span> Topics</div>
+  </div>
+
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="search" id="chapterSearch" placeholder="पाठ, कविता, व्याकरण या लेखन खोजें..." aria-label="हिंदी विषय खोजें">
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">सभी विषय</button>
+    <button class="filter-btn" data-filter="poetry">📖 काव्य खंड</button>
+    <button class="filter-btn" data-filter="prose">📘 गद्य खंड</button>
+    <button class="filter-btn" data-filter="kritika">📚 कृतिका</button>
+    <button class="filter-btn" data-filter="grammar">✍️ व्याकरण</button>
+    <button class="filter-btn" data-filter="writing">📝 लेखन</button>
+    <button class="filter-btn" data-filter="comprehension">📄 अपठित बोध</button>
+  </div>
+
+  <div id="chapterSections"></div>
+
+  <div class="no-results" id="noResults">
+    <h3>कोई विषय नहीं मिला 🔍</h3>
+    <p>किसी दूसरे पाठ का नाम या श्रेणी खोजें।</p>
+  </div>
+
+  <div class="study-tip">
+    <div class="tip-icon">💡</div>
+    <div>
+      <h3>Edufix अध्ययन मंत्र</h3>
+      <p>पाठ को ध्यानपूर्वक पढ़ें, लेखक/कवि का उद्देश्य समझें, उत्तर अपने शब्दों में लिखने का अभ्यास करें और व्याकरण के नियमों को उदाहरणों के साथ दोहराएँ। नियमित अभ्यास से भाषा और उत्तर-लेखन दोनों बेहतर होंगे।</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <p>Made with ❤️ for students by <strong>Edufix</strong></p>
+  <p>कक्षा 10 हिंदी पाठ्यक्रम–अ • Learn with confidence</p>
+</footer>
+
+<!-- COMMON STUDY SLIDE -->
+<div class="study-overlay" id="studyOverlay" aria-hidden="true">
+  <div class="study-window" role="dialog" aria-modal="true" aria-labelledby="studyTitle">
+    <div class="study-header">
+      <div>
+        <small id="studyBook">EDUFIX STUDY MATERIAL</small>
+        <h2 id="studyTitle">Chapter</h2>
+      </div>
+      <button class="close-study" id="closeStudy" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="study-content" id="studyContent"></div>
+    <div class="study-navigation" id="studyNavigation">
+      <button id="previousStudy" type="button">← Previous</button>
+      <div class="study-progress" id="studyProgress">1 / 1</div>
+      <button id="nextStudy" type="button">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Edufix Hindi A — CBSE Course 002, session 2026-27.
+   Literature list follows Kshitij Part 2 and Kritika Part 2.
+   Practice questions are revision prompts, not guaranteed board predictions. */
+
+const books = [
+{
+ id:"poetry",name:"क्षितिज भाग–2 • काव्य खंड",icon:"📖",
+ description:"काव्य खंड के सभी 6 निर्धारित पाठ — कवि, भावार्थ, काव्य-सौंदर्य और प्रश्न-अभ्यास।",
+ chapters:[
+  {id:"soordas",title:"सूरदास के पद",description:"गोपियों का विरह, उद्धव का ज्ञान और कृष्ण-भक्ति।",icon:"🪈",number:"काव्य 01",ncert:1,
+   notes:[{title:"सूरदास के पद — भावार्थ एवं व्याख्या",summary:"इस पाठ में सूरदास के पदों के माध्यम से गोपियों के कृष्ण-प्रेम और विरह-वेदना का चित्रण हुआ है। कृष्ण के मथुरा चले जाने के बाद गोपियाँ उनकी याद में व्याकुल हैं। उद्धव उन्हें योग और ज्ञान का संदेश देते हैं, लेकिन गोपियाँ प्रेम को ज्ञान से अधिक महत्त्वपूर्ण मानती हैं। वे उद्धव के तर्कों का व्यंग्यपूर्ण उत्तर देती हैं। उनके लिए कृष्ण केवल आराध्य नहीं, बल्कि जीवन का आधार हैं। पदों में ब्रजभाषा की मधुरता, संवाद शैली, व्यंग्य और विरह-भाव प्रमुख हैं।",points:["गोपियों का प्रेम अनन्य और एकनिष्ठ है।","उद्धव का ज्ञानोपदेश गोपियों के विरह को कम नहीं कर पाता।","गोपियाँ प्रेम और भक्ति को शुष्क ज्ञान से श्रेष्ठ मानती हैं।","भ्रमर के माध्यम से गोपियों की भावनाएँ व्यक्त होती हैं।","भाषा ब्रजभाषा है और शैली संवादात्मक तथा व्यंग्यपूर्ण है।"],strategy:"उत्तर में गोपियों के कथन के साथ उसका भाव भी लिखें। उद्धव के ज्ञान और गोपियों के प्रेम का अंतर स्पष्ट करें। पद से जुड़े भाव—विरह, अनन्य प्रेम, व्यंग्य और भक्ति—को उदाहरण सहित समझाएँ।"}],
+   questions:{short:["गोपियाँ उद्धव को भाग्यवान क्यों कहती हैं?","गोपियों के अनुसार कृष्ण के प्रति उनका प्रेम कैसा है?","उद्धव के योग-संदेश का गोपियों पर क्या प्रभाव पड़ा?","गोपियाँ उद्धव के व्यवहार पर व्यंग्य क्यों करती हैं?","सूरदास के पदों में विरह-भाव किस प्रकार व्यक्त हुआ है?"],long:["गोपियों और उद्धव के संवाद के आधार पर प्रेम तथा ज्ञान के अंतर को स्पष्ट कीजिए।","गोपियों की कृष्ण-भक्ति की विशेषताओं का वर्णन कीजिए।","सूरदास ने गोपियों के माध्यम से विरह-वेदना और अनन्य प्रेम का चित्रण कैसे किया है?"],case:["यदि कोई व्यक्ति केवल तर्क को महत्त्व दे और भावनाओं को न समझे, तो गोपियों के दृष्टिकोण से उसे क्या समझाया जा सकता है?","गोपियों का प्रेम स्वार्थरहित दिखाई देता है। पाठ के आधार पर इस कथन का समर्थन कीजिए।"]}},
+  {id:"ramlakshman",title:"राम-लक्ष्मण-परशुराम संवाद",description:"धनुष-भंग के बाद राम, लक्ष्मण और परशुराम के बीच संवाद।",icon:"🏹",number:"काव्य 02",ncert:2,
+   notes:[{title:"राम-लक्ष्मण-परशुराम संवाद — प्रसंग और भाव",summary:"सीता-स्वयंवर में श्रीराम द्वारा शिवधनुष टूटने पर परशुराम क्रोधित होकर सभा में आते हैं। वे धनुष टूटने को अपना अपमान मानते हैं और दोषी को सामने लाने की माँग करते हैं। लक्ष्मण अपने व्यंग्यपूर्ण और निर्भीक उत्तरों से परशुराम के क्रोध को और बढ़ाते हैं। श्रीराम विनम्रता और संयम से स्थिति को सँभालने का प्रयास करते हैं। संवाद में लक्ष्मण का वीर स्वभाव, परशुराम का क्रोध और राम की विनम्रता उभरकर सामने आती है। तुलसीदास ने हास्य, व्यंग्य, वीर रस और संवाद-कौशल का सुंदर प्रयोग किया है।",points:["परशुराम शिवधनुष टूटने से अत्यंत क्रोधित होते हैं।","लक्ष्मण निर्भीक होकर व्यंग्यपूर्ण उत्तर देते हैं।","श्रीराम विनम्रता और धैर्य का परिचय देते हैं।","संवाद में वीर रस के साथ हास्य और व्यंग्य भी है।","राम और लक्ष्मण के स्वभाव का अंतर स्पष्ट होता है।"],strategy:"तीनों पात्रों के स्वभाव अलग-अलग लिखें—राम: विनम्र, लक्ष्मण: तेजस्वी/व्यंग्यपूर्ण, परशुराम: क्रोधी/पराक्रमी। प्रसंग के क्रम को सही रखें।"}],
+   questions:{short:["परशुराम जनक सभा में क्रोधित होकर क्यों आए?","लक्ष्मण ने धनुष के टूटने पर क्या तर्क दिया?","श्रीराम ने परशुराम के सामने कैसा व्यवहार किया?","लक्ष्मण के स्वभाव की दो विशेषताएँ लिखिए।","संवाद में हास्य और व्यंग्य कैसे उत्पन्न होता है?"],long:["राम, लक्ष्मण और परशुराम के स्वभाव की तुलना कीजिए।","लक्ष्मण के उत्तरों से उनके व्यक्तित्व की कौन-सी विशेषताएँ सामने आती हैं?","श्रीराम की विनम्रता ने विवाद को शांत करने में किस प्रकार भूमिका निभाई?"],case:["किसी विवाद में क्रोध के स्थान पर धैर्य उपयोगी होता है। श्रीराम के व्यवहार से यह कैसे सिद्ध होता है?","लक्ष्मण की निर्भीकता और परशुराम के क्रोध की तुलना कीजिए।"]}},
+  {id:"aatmakathya",title:"आत्मकथ्य",description:"जयशंकर प्रसाद की कविता में कवि की निजी पीड़ा और आत्मकथा लिखने की दुविधा।",icon:"✒️",number:"काव्य 03",ncert:3,
+   notes:[{title:"आत्मकथ्य — केंद्रीय भाव",summary:"जयशंकर प्रसाद की कविता ‘आत्मकथ्य’ में कवि अपनी निजी अनुभूतियों और जीवन की पीड़ाओं को सार्वजनिक करने से हिचकता है। वह मानता है कि उसके जीवन में ऐसी कोई असाधारण उपलब्धि नहीं है जिसे आत्मकथा के रूप में प्रस्तुत किया जाए। उसके मन में बीते हुए सुखद क्षणों की स्मृतियाँ भी हैं और अधूरी इच्छाओं का दर्द भी। कवि अपने निजी दुखों को सबके सामने खोलना उचित नहीं समझता। कविता में आत्मसंकोच, स्मृति, पीड़ा और विनम्रता का भाव है।",points:["कवि आत्मकथा लिखने को लेकर संकोच में है।","वह अपने निजी दुखों का सार्वजनिक प्रदर्शन नहीं करना चाहता।","अतीत की मधुर स्मृतियाँ उसके मन में जीवित हैं।","कविता में आत्मचिंतन और संवेदनशीलता प्रमुख हैं।","कवि अपनी उपलब्धियों का बढ़ा-चढ़ाकर वर्णन नहीं करता।"],strategy:"कविता का भावार्थ लिखते समय कवि की मनःस्थिति बताइए। ‘आत्मकथ्य’ को केवल जीवन-वृत्त न मानें; इसमें निजी अनुभवों को व्यक्त करने की दुविधा मुख्य है।"}],
+   questions:{short:["कवि आत्मकथा लिखने से क्यों बचना चाहता है?","कवि के मन में अतीत की कौन-सी अनुभूतियाँ हैं?","कविता में आत्मसंकोच का भाव कैसे व्यक्त हुआ है?","कवि अपनी उपलब्धियों के बारे में क्या सोचता है?","‘आत्मकथ्य’ शीर्षक की सार्थकता बताइए।"],long:["‘आत्मकथ्य’ कविता के केंद्रीय भाव को अपने शब्दों में स्पष्ट कीजिए।","कवि के मन में स्मृतियों और पीड़ा का द्वंद्व किस प्रकार दिखाई देता है?","कवि की विनम्रता और आत्मसंकोच को कविता के आधार पर समझाइए।"],case:["क्या हर निजी अनुभव को सार्वजनिक करना आवश्यक है? कविता के भाव के आधार पर अपना विचार लिखिए।","किसी व्यक्ति की चुप्पी के पीछे संवेदनशीलता भी हो सकती है—कविता के आधार पर स्पष्ट कीजिए।"]}},
+  {id:"utsah",title:"उत्साह",description:"निराला की कविता में बादलों के माध्यम से नवजीवन और ऊर्जा का आह्वान।",icon:"☁️",number:"काव्य 04",ncert:4,
+   notes:[{title:"उत्साह — भावार्थ एवं प्रतीक",summary:"‘उत्साह’ कविता में सूर्यकांत त्रिपाठी ‘निराला’ बादलों को संबोधित करके उन्हें गरजने और बरसने का आह्वान करते हैं। बादल यहाँ केवल प्राकृतिक दृश्य नहीं, बल्कि नई चेतना, शक्ति और परिवर्तन के प्रतीक हैं। कवि चाहता है कि बादल अपनी गर्जना और वर्षा से धरती की तपन दूर करें तथा जन-जीवन में नई ऊर्जा भरें। कविता में क्रांति, नवजीवन और आशा का स्वर है। बादलों की गर्जना सोई हुई चेतना को जगाने का प्रतीक बनती है।",points:["बादल परिवर्तन और नवचेतना के प्रतीक हैं।","कवि बादलों से गरजने और बरसने का आह्वान करता है।","वर्षा से धरती की गर्मी और पीड़ा दूर होती है।","कविता में ओज, ऊर्जा और क्रांति का भाव है।","कवि प्रकृति के माध्यम से समाज में जागरण चाहता है।"],strategy:"बादल के प्रतीकात्मक अर्थ अवश्य लिखें। उत्तर में प्रकृति-वर्णन के साथ सामाजिक परिवर्तन और नवचेतना का संबंध स्पष्ट करें।"}],
+   questions:{short:["कवि बादलों से क्या आह्वान करता है?","कविता में बादल किसके प्रतीक हैं?","बादलों की गर्जना का क्या महत्त्व है?","कवि समाज में किस प्रकार का परिवर्तन चाहता है?","‘उत्साह’ शीर्षक क्यों उपयुक्त है?"],long:["‘उत्साह’ कविता में बादलों के प्रतीकात्मक महत्त्व को स्पष्ट कीजिए।","कविता में प्रकृति और सामाजिक चेतना का संबंध समझाइए।","निराला की कविता में नवजीवन और क्रांति का स्वर किस प्रकार उभरता है?"],case:["समाज में बदलाव के लिए नई ऊर्जा आवश्यक है। ‘उत्साह’ कविता के आधार पर इस विचार को स्पष्ट कीजिए।","प्रकृति मनुष्य को प्रेरणा दे सकती है—कविता के संदर्भ में लिखिए।"]}},
+  {id:"atnahirahi",title:"अट नहीं रही है",description:"फागुन की सुंदरता और प्रकृति के उल्लास का चित्रण।",icon:"🌸",number:"काव्य 04 (भाग 2)",ncert:4,
+   notes:[{title:"अट नहीं रही है — केंद्रीय भाव",summary:"‘अट नहीं रही है’ कविता में निराला ने फागुन के महीने में प्रकृति की सुंदरता और उल्लास का चित्र खींचा है। पेड़-पौधे, फूल, सुगंध और हवा चारों ओर आनंद का वातावरण बना देते हैं। प्रकृति की सुंदरता इतनी अधिक है कि वह मानो समा नहीं पा रही। कवि को लगता है कि फागुन की उमंग हर दिशा में फैल रही है। कविता में दृश्य और गंध संबंधी बिंबों के माध्यम से प्रकृति की जीवंतता व्यक्त हुई है।",points:["फागुन प्रकृति के सौंदर्य और उल्लास का प्रतीक है।","चारों ओर फूलों, सुगंध और हरियाली का वातावरण है।","प्रकृति की सुंदरता सीमा से बाहर फैलती हुई प्रतीत होती है।","कविता में दृश्य और गंध बिंबों का प्रयोग है।","कवि प्रकृति के आनंद को संवेदनशीलता से अनुभव करता है।"],strategy:"फागुन के वातावरण का वर्णन करते समय प्रकृति के अलग-अलग रूपों का उल्लेख करें। बिंब और मानवीकरण जैसे काव्य-तत्त्वों को संदर्भ सहित पहचानें।"}],
+   questions:{short:["कविता में फागुन का वातावरण कैसा है?","‘अट नहीं रही है’ कथन से कवि का क्या आशय है?","प्रकृति की सुंदरता किन रूपों में दिखाई देती है?","कविता में सुगंध और दृश्य बिंबों का क्या योगदान है?","कवि फागुन से इतना प्रभावित क्यों है?"],long:["‘अट नहीं रही है’ कविता में फागुन के सौंदर्य का वर्णन कीजिए।","कविता में प्रकृति के उल्लास और विस्तार को कैसे व्यक्त किया गया है?","निराला की भाषा और बिंब-योजना की विशेषताएँ लिखिए।"],case:["प्रकृति का सौंदर्य मनुष्य के मन को प्रसन्न कर सकता है। कविता के आधार पर समझाइए।","कविता में प्रकृति को जीवंत रूप में प्रस्तुत करने के लिए किन काव्य-तत्त्वों का प्रयोग हुआ है?"]}},
+  {id:"danturit",title:"यह दंतुरित मुसकान",description:"शिशु की मुसकान से जीवन में जागती आशा और आनंद।",icon:"😊",number:"काव्य 05 (भाग 1)",ncert:5,
+   notes:[{title:"यह दंतुरित मुसकान — भावार्थ",summary:"नागार्जुन की कविता में छोटे बच्चे की नई-नई निकली दाँतों वाली मुसकान का प्रभाव दिखाया गया है। शिशु की निश्छल मुसकान कठोर और उदास मन को भी कोमल बना देती है। कवि अनुभव करता है कि बच्चे की मुसकान में जीवन की सहजता, पवित्रता और आशा छिपी है। बच्चे की उपस्थिति से आसपास का वातावरण बदल जाता है। कविता में वात्सल्य रस और मानवीय संवेदना प्रमुख हैं।",points:["‘दंतुरित मुसकान’ शिशु की निश्छल मुसकान है।","बच्चे की मुसकान मनुष्य के मन को कोमल बनाती है।","कविता में वात्सल्य और जीवन के प्रति आशा का भाव है।","शिशु की सहजता वयस्कों के तनाव को कम करती है।","कवि ने सरल और चित्रात्मक भाषा का प्रयोग किया है।"],strategy:"कविता में बच्चे की मुसकान के प्रभाव पर ध्यान दें। उत्तर में वात्सल्य, निश्छलता और जीवन-ऊर्जा जैसे भावों को स्पष्ट करें।"}],
+   questions:{short:["‘दंतुरित मुसकान’ से क्या आशय है?","शिशु की मुसकान का कवि पर क्या प्रभाव पड़ता है?","कविता में वात्सल्य भाव कैसे प्रकट हुआ है?","बच्चे की मुसकान को निश्छल क्यों कहा जा सकता है?","कविता का मुख्य संदेश क्या है?"],long:["‘यह दंतुरित मुसकान’ कविता में शिशु की मुसकान के प्रभाव का वर्णन कीजिए।","कविता में वात्सल्य और मानवीय संवेदना को स्पष्ट कीजिए।","नागार्जुन ने बच्चे के माध्यम से जीवन के प्रति आशा कैसे व्यक्त की है?"],case:["एक छोटे बच्चे की सहज मुसकान किसी उदास व्यक्ति का मन बदल सकती है। कविता के आधार पर समझाइए।","बच्चों की निश्छलता से वयस्क क्या सीख सकते हैं?"]}},
+  {id:"fasal",title:"फसल",description:"किसान, प्रकृति और अनेक तत्वों के सहयोग से तैयार होती फसल।",icon:"🌾",number:"काव्य 05 (भाग 2)",ncert:5,
+   notes:[{title:"फसल — केंद्रीय भाव",summary:"नागार्जुन की कविता ‘फसल’ में बताया गया है कि फसल केवल किसान के श्रम का परिणाम नहीं, बल्कि प्रकृति और अनेक जीव-जंतुओं के सहयोग से तैयार होती है। मिट्टी, पानी, सूर्य का प्रकाश, हवा, बीज और किसान का परिश्रम मिलकर फसल को जन्म देते हैं। कविता कृषि-जीवन की सामूहिकता और प्रकृति के प्रति कृतज्ञता का भाव जगाती है। फसल में अनेक प्राकृतिक तत्वों का योगदान है, इसलिए उसे सामूहिक सृजन का प्रतीक माना गया है।",points:["फसल अनेक प्राकृतिक तत्वों और मानवीय श्रम का संयुक्त परिणाम है।","मिट्टी, पानी, धूप और हवा फसल के विकास में सहायक हैं।","किसान का परिश्रम अत्यंत महत्त्वपूर्ण है।","कविता प्रकृति और मनुष्य के परस्पर संबंध को दिखाती है।","फसल सामूहिक सहयोग और सृजन का प्रतीक है।"],strategy:"उत्तर में फसल के निर्माण में योगदान देने वाले प्राकृतिक और मानवीय तत्व अलग-अलग लिखें। किसान के श्रम को प्रकृति के सहयोग से जोड़कर समझाएँ।"}],
+   questions:{short:["कविता के अनुसार फसल किन-किन तत्वों से बनती है?","किसान का फसल के निर्माण में क्या योगदान है?","फसल को सामूहिक सृजन क्यों कहा गया है?","कविता प्रकृति के प्रति कैसा भाव जगाती है?","‘फसल’ कविता का मुख्य संदेश लिखिए।"],long:["‘फसल’ कविता में प्रकृति और किसान के सहयोग को स्पष्ट कीजिए।","फसल को अनेक तत्वों का परिणाम बताने के पीछे कवि का क्या उद्देश्य है?","कविता में श्रम और प्रकृति के संबंध का वर्णन कीजिए।"],case:["भोजन की थाली तक पहुँचने में किसान और प्रकृति दोनों का योगदान है। कविता के आधार पर इस बात को समझाइए।","किसी भी बड़ी उपलब्धि में सामूहिक सहयोग का महत्त्व ‘फसल’ कविता से स्पष्ट कीजिए।"]}},
+  {id:"sangatkar",title:"संगतकार",description:"मुख्य कलाकार के पीछे रहकर सहयोग देने वाले संगतकार का महत्त्व।",icon:"🎼",number:"काव्य 06",ncert:6,
+   notes:[{title:"संगतकार — भावार्थ और संदेश",summary:"मंगलेश डबराल की कविता ‘संगतकार’ उन कलाकारों के महत्त्व को सामने लाती है जो मुख्य गायक या कलाकार के साथ रहकर उसका सहयोग करते हैं। वे स्वयं केंद्र में नहीं आते, लेकिन प्रस्तुति को सफल बनाने में उनकी महत्त्वपूर्ण भूमिका होती है। संगतकार मुख्य कलाकार की आवाज़, लय और ताल को सहारा देता है। कविता के माध्यम से कवि समाज के उन लोगों की ओर ध्यान दिलाता है जिनका योगदान बड़ा होता है, पर उन्हें पर्याप्त पहचान नहीं मिलती।",points:["संगतकार मुख्य कलाकार का सहयोगी होता है।","वह अपनी आवाज़ और भूमिका को मुख्य कलाकार के अनुरूप रखता है।","उसका योगदान प्रस्तुति को संतुलित और प्रभावशाली बनाता है।","कविता गुमनाम सहयोगियों के महत्त्व को रेखांकित करती है।","कवि विनम्रता और सामूहिकता का सम्मान करने का संदेश देता है।"],strategy:"संगतकार को केवल संगीत का सहायक न बताकर व्यापक सामाजिक प्रतीक के रूप में समझाएँ। मुख्य कलाकार और संगतकार की भूमिकाओं का अंतर लिखें।"}],
+   questions:{short:["संगतकार किसे कहा जाता है?","संगतकार मुख्य गायक की किस प्रकार सहायता करता है?","संगतकार अपनी आवाज़ को धीमा क्यों रखता है?","कविता किन गुमनाम लोगों के योगदान की ओर ध्यान दिलाती है?","‘संगतकार’ कविता का संदेश क्या है?"],long:["‘संगतकार’ कविता के माध्यम से कवि ने समाज के किन लोगों का महत्त्व बताया है?","मुख्य कलाकार और संगतकार के संबंध को स्पष्ट कीजिए।","कविता में विनम्रता और सामूहिक सहयोग का भाव कैसे व्यक्त हुआ है?"],case:["किसी संस्था की सफलता में पर्दे के पीछे काम करने वाले लोगों का भी योगदान होता है। कविता के आधार पर समझाइए।","क्या प्रसिद्धि न मिलने से किसी व्यक्ति का योगदान कम हो जाता है? ‘संगतकार’ के संदर्भ में लिखिए।"]}}
+ ]
+},
+{
+ id:"prose",name:"क्षितिज भाग–2 • गद्य खंड",icon:"📘",description:"गद्य खंड के सभी 6 निर्धारित पाठ — लेखक, प्रसंग, पात्र, विचार और परीक्षा-अभ्यास।",
+ chapters:[
+  {id:"netaji",title:"नेताजी का चश्मा",description:"देशभक्ति, मूर्तियों के प्रतीक और कैप्टन की सच्ची श्रद्धा।",icon:"👓",number:"गद्य 01",ncert:7,
+   notes:[{title:"नेताजी का चश्मा — सारांश",summary:"स्वयं प्रकाश की कहानी में कस्बे के चौराहे पर लगी नेताजी की मूर्ति और उस पर बार-बार बदलता चश्मा देशभक्ति की भावना का प्रतीक है। हालदार साहब जब कस्बे से गुजरते हैं तो मूर्ति पर कभी असली तो कभी साधारण चश्मा देखते हैं। पानवाला बताता है कि कैप्टन नाम का एक गरीब व्यक्ति नेताजी की मूर्ति पर चश्मा लगाता था। कैप्टन की मृत्यु के बाद मूर्ति पर चश्मा नहीं रहता, जिससे हालदार साहब उदास हो जाते हैं। अंत में बच्चों द्वारा मूर्ति पर सरकंडे का चश्मा लगाया जाना आशा जगाता है कि नई पीढ़ी में देशप्रेम जीवित है।",points:["नेताजी की मूर्ति पर चश्मा सम्मान और देशभक्ति का प्रतीक है।","कैप्टन आर्थिक रूप से साधारण था, पर उसके मन में गहरी श्रद्धा थी।","कैप्टन का कार्य निस्वार्थ देशप्रेम को दर्शाता है।","कैप्टन की मृत्यु के बाद हालदार साहब को खाली मूर्ति देखकर दुख होता है।","बच्चों का सरकंडे का चश्मा भविष्य की आशा का प्रतीक है।"],strategy:"कैप्टन के चरित्र, हालदार साहब की संवेदना और सरकंडे के चश्मे के प्रतीकात्मक अर्थ को अलग-अलग समझें। कहानी का अंत आशावादी है।"}],
+   questions:{short:["हालदार साहब बार-बार कस्बे से क्यों गुजरते थे?","कैप्टन कौन था और वह क्या करता था?","नेताजी की मूर्ति पर चश्मा लगाने का क्या महत्त्व था?","कैप्टन की मृत्यु का हालदार साहब पर क्या प्रभाव पड़ा?","बच्चों द्वारा लगाया गया सरकंडे का चश्मा क्या संकेत देता है?"],long:["कैप्टन के चरित्र की विशेषताओं का वर्णन कीजिए।","‘नेताजी का चश्मा’ कहानी में देशभक्ति की भावना किस प्रकार व्यक्त हुई है?","कहानी के अंत में बच्चों का कार्य आशा का संचार कैसे करता है?"],case:["देशप्रेम केवल बड़े भाषणों से नहीं, छोटे कार्यों से भी प्रकट होता है। कैप्टन के उदाहरण से समझाइए।","नई पीढ़ी में देशभक्ति की भावना बनाए रखने के लिए क्या आवश्यक है? कहानी के आधार पर लिखिए।"]}},
+  {id:"balgobin",title:"बालगोबिन भगत",description:"सादगी, कबीरपंथी विचार, संगीत और जीवन-दृष्टि।",icon:"🎶",number:"गद्य 02",ncert:8,
+   notes:[{title:"बालगोबिन भगत — सारांश और चरित्र",summary:"रामवृक्ष बेनीपुरी ने बालगोबिन भगत को एक सरल, संत-स्वभाव और कबीर के विचारों से प्रभावित व्यक्ति के रूप में प्रस्तुत किया है। वे गृहस्थ होते हुए भी सांसारिक मोह से दूर रहते हैं। उनका जीवन सादगी, श्रम, भक्ति और मानवीय समानता पर आधारित है। वे मधुर स्वर में कबीर के पद गाते हैं और खेती-बाड़ी का काम स्वयं करते हैं। बेटे की मृत्यु पर वे शोक को जीवन का अंतिम सत्य नहीं मानते और बहू को उसके भविष्य के लिए स्वतंत्र निर्णय लेने की प्रेरणा देते हैं। उनके व्यवहार में रूढ़ियों के विरोध और मानवीय संवेदना का सुंदर मेल है।",points:["बालगोबिन भगत कबीर के विचारों से प्रभावित थे।","वे गृहस्थ जीवन जीते हुए भी साधु जैसी सादगी रखते थे।","वे मेहनत, ईमानदारी और भक्ति को महत्त्व देते थे।","बेटे की मृत्यु पर उन्होंने आत्मा की अमरता का विचार व्यक्त किया।","उन्होंने बहू के पुनर्विवाह के पक्ष में उदार दृष्टिकोण दिखाया।"],strategy:"चरित्र-चित्रण में सादगी, कबीरपंथ, श्रम, संगीत, रूढ़ि-विरोध और मानवीयता को उदाहरण सहित लिखें। बहू के प्रति उनका व्यवहार विशेष रूप से याद रखें।"}],
+   questions:{short:["बालगोबिन भगत किस संत के विचारों से प्रभावित थे?","बालगोबिन भगत का जीवन कैसा था?","वे खेती का काम किस प्रकार करते थे?","बेटे की मृत्यु पर भगत ने किस प्रकार की प्रतिक्रिया दी?","बहू के भविष्य के प्रति उनका दृष्टिकोण कैसा था?"],long:["बालगोबिन भगत के व्यक्तित्व की प्रमुख विशेषताओं का वर्णन कीजिए।","बालगोबिन भगत के जीवन में कबीर के विचारों का प्रभाव स्पष्ट कीजिए।","बेटे की मृत्यु और बहू के प्रति व्यवहार से भगत की जीवन-दृष्टि कैसे प्रकट होती है?"],case:["सच्ची आध्यात्मिकता मनुष्य को उदार बनाती है। बालगोबिन भगत के जीवन से इस कथन को स्पष्ट कीजिए।","रूढ़ियों से ऊपर उठकर मानवीयता को महत्त्व देना क्यों आवश्यक है? पाठ के आधार पर लिखिए।"]}},
+  {id:"lakhnavi",title:"लखनवी अंदाज़",description:"नवाबी दिखावे, बनावटी शिष्टाचार और वास्तविकता पर व्यंग्य।",icon:"🚆",number:"गद्य 03",ncert:9,
+   notes:[{title:"लखनवी अंदाज़ — सारांश",summary:"यशपाल की व्यंग्यात्मक रचना में लेखक रेल के डिब्बे में एक नवाब साहब से मिलता है। नवाब साहब खीरे खरीदते हैं, उन्हें बहुत नफासत से धोते और काटते हैं, फिर सूँघकर बिना खाए खिड़की से बाहर फेंक देते हैं। वे ऐसा दिखाते हैं मानो खाने की इच्छा ही न हो। लेखक इस व्यवहार में बनावटी शान और दिखावे को पहचानता है। रचना लखनवी तहज़ीब के नाम पर दिखाए जाने वाले खोखले आडंबर पर व्यंग्य करती है।",points:["नवाब साहब अपने व्यवहार से विशेष शान दिखाना चाहते हैं।","खीरे काटकर सूँघना और फेंक देना दिखावे का उदाहरण है।","लेखक इस घटना को व्यंग्यात्मक दृष्टि से देखता है।","रचना में वास्तविकता और बनावटी प्रतिष्ठा का अंतर दिखाया गया है।","लेखक का उद्देश्य किसी संस्कृति का अपमान नहीं, बल्कि खोखले आडंबर पर चोट करना है।"],strategy:"उत्तर में घटना का क्रम संक्षेप में लिखकर उसके पीछे छिपे व्यंग्य को स्पष्ट करें। ‘लखनवी तहज़ीब’ और ‘बनावटी नवाबी’ को एक न मानें।"}],
+   questions:{short:["नवाब साहब ने खीरे के साथ क्या किया?","लेखक ने नवाब साहब के व्यवहार को किस रूप में देखा?","नवाब साहब खीरा खाने के बजाय उसे फेंक क्यों देते हैं?","रचना में किस प्रकार के दिखावे पर व्यंग्य किया गया है?","‘लखनवी अंदाज़’ शीर्षक की सार्थकता बताइए।"],long:["‘लखनवी अंदाज़’ रचना में नवाबी दिखावे पर किस प्रकार व्यंग्य किया गया है?","नवाब साहब के चरित्र की विशेषताओं का वर्णन कीजिए।","लेखक ने छोटी-सी घटना के माध्यम से सामाजिक आडंबर को कैसे उजागर किया है?"],case:["दिखावा व्यक्ति की वास्तविकता को छिपा सकता है। नवाब साहब के व्यवहार के आधार पर समझाइए।","क्या शिष्टाचार और बनावटीपन में अंतर होता है? पाठ के संदर्भ में लिखिए।"]}},
+  {id:"ekkahani",title:"एक कहानी यह भी",description:"मन्नू भंडारी का आत्मकथात्मक लेख — परिवार, व्यक्तित्व और लेखकीय विकास।",icon:"📚",number:"गद्य 04",ncert:10,
+   notes:[{title:"एक कहानी यह भी — सारांश",summary:"मन्नू भंडारी इस आत्मकथात्मक लेख में अपने बचपन, परिवार और व्यक्तित्व के निर्माण की परिस्थितियों को याद करती हैं। उनके पिता का व्यक्तित्व प्रभावशाली था और वे सामाजिक प्रतिष्ठा तथा विचारों को महत्त्व देते थे। घर के वातावरण और पिता की अपेक्षाओं का लेखिका पर गहरा प्रभाव पड़ा। माँ का शांत और सहनशील स्वभाव परिवार में अलग स्थान रखता था। लेखिका के भीतर आत्मसम्मान, स्वतंत्र सोच और लेखन की रुचि विकसित हुई। यह पाठ बताता है कि पारिवारिक वातावरण और सामाजिक परिस्थितियाँ व्यक्ति के व्यक्तित्व तथा रचनात्मकता को प्रभावित करती हैं।",points:["यह रचना आत्मकथात्मक शैली में लिखी गई है।","पिता के व्यक्तित्व का लेखिका पर गहरा प्रभाव था।","माँ का स्वभाव शांत, सहनशील और त्यागपूर्ण था।","लेखिका में स्वतंत्र सोच और आत्मसम्मान की भावना विकसित हुई।","पाठ में परिवार, समाज और लेखकीय व्यक्तित्व के संबंध को दिखाया गया है।"],strategy:"उत्तर में पिता और माँ के स्वभाव की तुलना सावधानी से करें। लेखिका के व्यक्तित्व पर पारिवारिक वातावरण के प्रभाव को उदाहरण सहित लिखें।"}],
+   questions:{short:["‘एक कहानी यह भी’ किस प्रकार की रचना है?","लेखिका के पिता के व्यक्तित्व की दो विशेषताएँ लिखिए।","लेखिका की माँ का स्वभाव कैसा था?","लेखिका के व्यक्तित्व के निर्माण में परिवार की क्या भूमिका रही?","लेखिका में कौन-से गुण विकसित हुए?"],long:["‘एक कहानी यह भी’ के आधार पर लेखिका के पिता के व्यक्तित्व का चित्रण कीजिए।","लेखिका की माँ और पिता के स्वभाव की तुलना कीजिए।","पारिवारिक वातावरण ने मन्नू भंडारी के व्यक्तित्व और लेखन को किस प्रकार प्रभावित किया?"],case:["बच्चों के व्यक्तित्व के निर्माण में परिवार का वातावरण महत्त्वपूर्ण होता है। पाठ के आधार पर स्पष्ट कीजिए।","आत्मसम्मान और स्वतंत्र सोच के विकास में अनुभवों की क्या भूमिका होती है?"]}},
+  {id:"naubat",title:"नौबतखाने में इबादत",description:"उस्ताद बिस्मिल्लाह खाँ का संगीत, साधना और सांस्कृतिक एकता।",icon:"🎺",number:"गद्य 05",ncert:11,
+   notes:[{title:"नौबतखाने में इबादत — सारांश",summary:"यतींद्र मिश्र का यह पाठ शहनाई के महान कलाकार उस्ताद बिस्मिल्लाह खाँ के जीवन और संगीत-साधना पर आधारित है। वे शहनाई को केवल वाद्य नहीं, बल्कि इबादत का माध्यम मानते थे। उनका बनारस, गंगा और बालाजी मंदिर से गहरा लगाव था। वे धार्मिक सीमाओं से ऊपर उठकर संगीत को साधना और मानवता का मार्ग मानते थे। कठिन अभ्यास, विनम्रता और समर्पण ने उन्हें विश्व-प्रसिद्ध बनाया। पाठ भारतीय सांस्कृतिक एकता और संगीत की शक्ति को उजागर करता है।",points:["उस्ताद बिस्मिल्लाह खाँ शहनाई के महान साधक थे।","वे संगीत को इबादत और साधना मानते थे।","बनारस और गंगा से उनका गहरा भावनात्मक संबंध था।","उनका जीवन सांप्रदायिक सद्भाव और सांस्कृतिक एकता का उदाहरण है।","सफलता के पीछे निरंतर अभ्यास और समर्पण था।"],strategy:"बिस्मिल्लाह खाँ के जीवन के प्रसंगों को संगीत-साधना, विनम्रता, बनारस-प्रेम और सांस्कृतिक एकता से जोड़ें।"}],
+   questions:{short:["बिस्मिल्लाह खाँ किस वाद्य के प्रसिद्ध कलाकार थे?","वे शहनाई को किस रूप में देखते थे?","बनारस और गंगा से उनका कैसा संबंध था?","उनकी सफलता का मुख्य आधार क्या था?","पाठ सांस्कृतिक एकता का संदेश कैसे देता है?"],long:["उस्ताद बिस्मिल्लाह खाँ के व्यक्तित्व और संगीत-साधना का वर्णन कीजिए।","बिस्मिल्लाह खाँ के जीवन में बनारस और गंगा का क्या महत्त्व था?","‘नौबतखाने में इबादत’ पाठ भारतीय सांस्कृतिक एकता को किस प्रकार प्रस्तुत करता है?"],case:["कला धर्म और भाषा की सीमाओं से ऊपर उठकर लोगों को जोड़ सकती है। पाठ के आधार पर स्पष्ट कीजिए।","लगातार अभ्यास और विनम्रता सफलता के लिए क्यों आवश्यक हैं?"]}},
+  {id:"sanskriti",title:"संस्कृति",description:"संस्कृति और सभ्यता का अंतर, मानवीय मूल्यों और विवेक का महत्त्व।",icon:"🏛️",number:"गद्य 06",ncert:12,
+   notes:[{title:"संस्कृति — सारांश और विचार",summary:"भदंत आनंद कौसल्यायन का निबंध संस्कृति और सभ्यता के अंतर को समझाता है। मनुष्य की सृजनात्मक क्षमता, विवेक, उदारता और नए ज्ञान की खोज संस्कृति से जुड़ी है। सभ्यता बाहरी साधनों और सुविधाओं के विकास को दर्शाती है, जबकि संस्कृति मनुष्य के भीतर के गुणों और मूल्यों से संबंधित है। विज्ञान और तकनीक का उपयोग तभी सार्थक है जब उसके साथ मानवीय संवेदना और नैतिक विवेक भी हो। लेखक संस्कृति को मानवता के कल्याण और रचनात्मक विकास से जोड़ते हैं।",points:["संस्कृति मनुष्य की आंतरिक चेतना और सृजनात्मकता से जुड़ी है।","सभ्यता बाहरी साधनों और जीवन-सुविधाओं के विकास को दर्शाती है।","विवेक और मानवीय मूल्य संस्कृति के महत्त्वपूर्ण आधार हैं।","ज्ञान और शक्ति का उपयोग मानव-कल्याण के लिए होना चाहिए।","लेखक अंधानुकरण के बजाय विचारशीलता पर बल देते हैं।"],strategy:"संस्कृति और सभ्यता का अंतर स्पष्ट रूप से लिखें। उत्तर में बाहरी विकास बनाम आंतरिक मूल्य, विवेक और मानव-कल्याण जैसे बिंदु अवश्य शामिल करें।"}],
+   questions:{short:["लेखक के अनुसार संस्कृति का संबंध किससे है?","सभ्यता और संस्कृति में मुख्य अंतर क्या है?","विवेक का संस्कृति में क्या महत्त्व है?","ज्ञान और शक्ति का उपयोग किस उद्देश्य से होना चाहिए?","लेखक अंधानुकरण के स्थान पर किस बात पर बल देते हैं?"],long:["संस्कृति और सभ्यता के अंतर को उदाहरण सहित स्पष्ट कीजिए।","लेखक के अनुसार मानवीय मूल्यों और विवेक का क्या महत्त्व है?","‘संस्कृति’ निबंध का केंद्रीय विचार अपने शब्दों में लिखिए।"],case:["तकनीकी विकास तभी उपयोगी है जब वह मानव-कल्याण में सहायक हो। पाठ के विचारों से स्पष्ट कीजिए।","किसी समाज की उन्नति केवल भौतिक सुविधाओं से नहीं मापी जा सकती। समझाइए।"]}}
+ ]
+},
+{
+ id:"kritika",name:"कृतिका भाग–2 • पूरक पाठ्यपुस्तक",icon:"📚",description:"कृतिका भाग–2 के वर्तमान निर्धारित तीनों पाठ।",
+ chapters:[
+  {id:"mata",title:"माता का अँचल",description:"बाल्यकाल, माँ का स्नेह, ग्रामीण जीवन और पिता-पुत्र का संबंध।",icon:"👩‍👦",number:"कृतिका 01",ncert:1,
+   notes:[{title:"माता का अँचल — विस्तृत सारांश",summary:"शिवपूजन सहाय का यह पाठ लेखक के बचपन और ग्रामीण जीवन की स्मृतियों पर आधारित है। लेखक अपने पिता के साथ बिताए समय, खेल-कूद और गाँव के वातावरण का वर्णन करता है। पिता उसे बहुत प्यार करते हैं और उसके साथ मित्र की तरह रहते हैं। जब बालक कठिनाई या भय में पड़ता है, तब माँ का आँचल उसे सुरक्षा और अपनापन देता है। पाठ में माँ की ममता, पिता का स्नेह, बच्चों की दुनिया और गाँव की सामूहिक जीवन-शैली का चित्रण है। अंततः माँ का आँचल बच्चे के लिए सबसे सुरक्षित आश्रय बनकर सामने आता है।",points:["पाठ आत्मकथात्मक शैली में बचपन की स्मृतियाँ प्रस्तुत करता है।","पिता बालक के साथ स्नेहपूर्ण और मित्रवत व्यवहार करते हैं।","माँ का आँचल सुरक्षा, ममता और अपनत्व का प्रतीक है।","ग्रामीण जीवन में परिवार और समुदाय का महत्त्व दिखाई देता है।","पाठ में बाल-मनोविज्ञान और वात्सल्य भाव प्रमुख हैं।"],strategy:"पिता और माँ के स्नेह में अंतर बताते हुए दोनों के योगदान को सम्मान दें। ‘माता का अँचल’ को सुरक्षा और ममता के प्रतीक के रूप में समझाएँ।"}],
+   questions:{short:["लेखक को अपने बचपन की कौन-सी बातें याद आती हैं?","पिता बालक के साथ कैसा व्यवहार करते थे?","माँ का आँचल बालक के लिए क्या अर्थ रखता है?","पाठ में ग्रामीण जीवन की कौन-सी झलकियाँ मिलती हैं?","पाठ में बाल-मनोविज्ञान कैसे व्यक्त हुआ है?"],long:["‘माता का अँचल’ पाठ में माँ और पिता के स्नेह का तुलनात्मक वर्णन कीजिए।","माँ का आँचल बालक के लिए सुरक्षा और अपनत्व का प्रतीक कैसे बनता है?","पाठ के आधार पर ग्रामीण जीवन और पारिवारिक संबंधों का चित्रण कीजिए।"],case:["बच्चे को भावनात्मक सुरक्षा देने में परिवार की भूमिका महत्त्वपूर्ण होती है। पाठ के आधार पर स्पष्ट कीजिए।","बचपन की स्मृतियाँ व्यक्ति के जीवन में विशेष स्थान रखती हैं। समझाइए।"]}},
+  {id:"sana",title:"साना-साना हाथ जोड़ि…",description:"सिक्किम की यात्रा, प्राकृतिक सौंदर्य, संस्कृति और स्थानीय जीवन।",icon:"🏔️",number:"कृतिका 02",ncert:2,
+   notes:[{title:"साना-साना हाथ जोड़ि… — सारांश",summary:"मधु कांकरिया का यात्रा-वृत्तांत सिक्किम की प्राकृतिक सुंदरता, पहाड़ी जीवन और वहाँ की संस्कृति से परिचित कराता है। लेखिका यात्रा के दौरान हिमालय, बादलों, झरनों, हरियाली और कठिन पहाड़ी रास्तों का अनुभव करती हैं। वे स्थानीय लोगों के सरल जीवन, श्रम और प्रकृति के प्रति सम्मान को देखती हैं। यात्रा केवल मनोरंजन नहीं, बल्कि नए समाज और जीवन-दृष्टि को समझने का माध्यम बनती है। पाठ में पर्यावरण-संरक्षण, मानवीय संवेदना और प्रकृति के प्रति विनम्रता का संदेश है।",points:["यह पाठ यात्रा-वृत्तांत की शैली में लिखा गया है।","सिक्किम का प्राकृतिक सौंदर्य पाठ का प्रमुख आकर्षण है।","स्थानीय लोगों का जीवन परिश्रम और सरलता से जुड़ा है।","प्रकृति और मनुष्य का संबंध परस्पर निर्भरता का है।","यात्रा से लेखिका की दृष्टि व्यापक और संवेदनशील बनती है।"],strategy:"यात्रा के दृश्य, स्थानीय जीवन और लेखिका के अनुभवों को अलग-अलग बिंदुओं में लिखें। प्रकृति-सौंदर्य के साथ पर्यावरण-संरक्षण का संदेश भी जोड़ें।"}],
+   questions:{short:["‘साना-साना हाथ जोड़ि’ किस प्रकार की रचना है?","सिक्किम के प्राकृतिक सौंदर्य की दो विशेषताएँ लिखिए।","लेखिका स्थानीय लोगों से क्या सीखती हैं?","यात्रा के दौरान लेखिका पर किसका गहरा प्रभाव पड़ता है?","पाठ में पर्यावरण के प्रति कौन-सा संदेश दिया गया है?"],long:["‘साना-साना हाथ जोड़ि…’ पाठ में सिक्किम की प्राकृतिक सुंदरता का वर्णन कीजिए।","यात्रा-वृत्तांत के आधार पर स्थानीय लोगों के जीवन और संस्कृति की विशेषताएँ लिखिए।","यह यात्रा लेखिका की सोच और संवेदना को किस प्रकार व्यापक बनाती है?"],case:["पर्यटन के साथ पर्यावरण की रक्षा भी आवश्यक है। पाठ के आधार पर अपने विचार लिखिए।","प्रकृति के निकट रहने वाले लोगों से आधुनिक समाज क्या सीख सकता है?"]}},
+  {id:"mainkyon",title:"मैं क्यों लिखता हूँ?",description:"अज्ञेय का लेख — लेखन की प्रेरणा, आत्म-अनुभूति और अभिव्यक्ति।",icon:"🖋️",number:"कृतिका 03",ncert:3,
+   notes:[{title:"मैं क्यों लिखता हूँ? — केंद्रीय विचार",summary:"अज्ञेय इस निबंध में लेखन की प्रेरणा और उसकी आवश्यकता पर विचार करते हैं। लेखक के अनुसार लिखना केवल बाहरी दबाव या प्रसिद्धि पाने का साधन नहीं है। कई बार मनुष्य अपने अनुभवों, विचारों और संवेदनाओं को समझने तथा व्यक्त करने के लिए लिखता है। लेखन आत्म-अन्वेषण की प्रक्रिया भी है, जिसमें लेखक अपने भीतर के प्रश्नों और अनुभवों को स्पष्ट करता है। सच्चा लेखन भीतर की अनुभूति और अभिव्यक्ति की आवश्यकता से जन्म लेता है।",points:["लेखन की प्रेरणा भीतर के अनुभवों और संवेदनाओं से आती है।","लेखन आत्म-अन्वेषण और आत्म-अभिव्यक्ति का माध्यम है।","केवल प्रसिद्धि या बाहरी दबाव लेखन का पर्याप्त आधार नहीं है।","अनुभव को समझना और उसे भाषा देना लेखक की प्रक्रिया है।","लेखक लिखने के कारणों पर स्वयं विचार करता है।"],strategy:"उत्तर में लेखन को आत्म-अभिव्यक्ति, अनुभव की स्पष्टता और आत्म-अन्वेषण से जोड़ें। लेखक के विचारों को अपने शब्दों में क्रमबद्ध लिखें।"}],
+   questions:{short:["लेखक लेखन को किस प्रक्रिया से जोड़ता है?","क्या प्रसिद्धि पाना ही लिखने का मुख्य उद्देश्य है?","आत्म-अन्वेषण से क्या आशय है?","अनुभव और लेखन का क्या संबंध है?","निबंध का शीर्षक किस प्रश्न को उठाता है?"],long:["‘मैं क्यों लिखता हूँ?’ निबंध में लेखक ने लेखन की प्रेरणा के कौन-से कारण बताए हैं?","लेखन को आत्म-अभिव्यक्ति और आत्म-अन्वेषण का माध्यम कैसे कहा जा सकता है?","लेखक के विचार में सच्चा लेखन बाहरी दबाव से अलग कैसे है?"],case:["डायरी लिखना व्यक्ति को अपने विचार समझने में मदद कर सकता है। निबंध के विचारों के आधार पर स्पष्ट कीजिए।","क्या हर लेखन के पीछे कोई निजी अनुभव या उद्देश्य होता है? अपने विचार लिखिए।"]}}
+ ]
+},
+{
+ id:"grammar",name:"व्यावहारिक व्याकरण",icon:"✍️",description:"CBSE Hindi A में निर्धारित चार व्याकरण विषय — नियम, उदाहरण, सामान्य गलतियाँ और अभ्यास-रणनीति।",
+ chapters:[
+  {id:"vakya",title:"रचना के आधार पर वाक्य भेद",description:"सरल, संयुक्त और मिश्र वाक्य की पहचान तथा रूपांतरण।",icon:"🧩",number:"व्याकरण 01",
+   notes:[{title:"रचना के आधार पर वाक्य भेद",summary:"रचना के आधार पर वाक्य तीन प्रकार के होते हैं—सरल, संयुक्त और मिश्र। सरल वाक्य में एक ही मुख्य उपवाक्य होता है और एक ही मुख्य क्रिया-भाव व्यक्त होता है। संयुक्त वाक्य में दो या अधिक स्वतंत्र उपवाक्य योजक शब्दों जैसे और, लेकिन, अथवा आदि से जुड़े होते हैं। मिश्र वाक्य में एक प्रधान उपवाक्य और एक या अधिक आश्रित उपवाक्य होते हैं। आश्रित उपवाक्य प्रधान उपवाक्य पर निर्भर रहता है और जो, क्योंकि, यदि, जब, जहाँ आदि शब्दों से जुड़ सकता है।",points:["सरल: एक मुख्य उपवाक्य — ‘मेहनती विद्यार्थी सफल होता है।’","संयुक्त: स्वतंत्र उपवाक्य — ‘वह पढ़ता है और बहन लिखती है।’","मिश्र: प्रधान + आश्रित उपवाक्य — ‘जो मेहनत करता है, वह सफल होता है।’","‘और, लेकिन, अथवा’ प्रायः संयुक्त वाक्य में आते हैं।","‘जो, क्योंकि, यदि, जब’ प्रायः आश्रित उपवाक्य का संकेत देते हैं।"],examples:["सरल: वर्षा होने पर बच्चे घर लौट आए।","संयुक्त: वर्षा हुई और बच्चे घर लौट आए।","मिश्र: जब वर्षा हुई, तब बच्चे घर लौट आए।","मिश्र: मुझे पता है कि वह आज आएगा।"],strategy:"पहले वाक्य की क्रियाएँ और उपवाक्य पहचानें। फिर देखें कि दोनों भाग स्वतंत्र हैं या एक दूसरे पर निर्भर। केवल ‘और’ या ‘कि’ देखकर निर्णय न लें; पूरा अर्थ पढ़ें।"}]},
+  {id:"vachya",title:"वाच्य",description:"कर्तृवाच्य, कर्मवाच्य और भाववाच्य — पहचान और परिवर्तन।",icon:"🔄",number:"व्याकरण 02",
+   notes:[{title:"वाच्य — प्रकार और नियम",summary:"वाच्य से पता चलता है कि वाक्य में क्रिया का मुख्य संबंध कर्ता, कर्म या भाव में से किससे है। कर्तृवाच्य में कर्ता प्रधान होता है—‘राम पत्र लिखता है।’ कर्मवाच्य में कर्म प्रधान होता है—‘राम द्वारा पत्र लिखा जाता है।’ भाववाच्य में क्रिया के भाव या कार्य की प्रधानता होती है—‘अब चला नहीं जाता।’ वाच्य बदलते समय वाक्य का मूल अर्थ बनाए रखना आवश्यक है। कर्मवाच्य में प्रायः ‘द्वारा’ और ‘जाता है/गया’ जैसे रूप आते हैं।",points:["कर्तृवाच्य: कर्ता प्रधान — सीता गीत गाती है।","कर्मवाच्य: कर्म प्रधान — सीता द्वारा गीत गाया जाता है।","भाववाच्य: क्रिया का भाव प्रधान — मुझसे दौड़ा नहीं जाता।","कर्मवाच्य में क्रिया का रूप कर्म के लिंग और वचन के अनुसार बदल सकता है।","हर अकर्मक क्रिया का कर्मवाच्य सामान्य रूप से नहीं बनता।"],examples:["कर्तृवाच्य: शिक्षक पाठ पढ़ाते हैं। → कर्मवाच्य: शिक्षक द्वारा पाठ पढ़ाया जाता है।","कर्तृवाच्य: पुलिस ने चोर पकड़ा। → कर्मवाच्य: पुलिस द्वारा चोर पकड़ा गया।","भाववाच्य: बच्चा हँसता है। → भाववाच्य प्रयोग: बच्चे से हँसा नहीं जाता।"],strategy:"पहले कर्ता, कर्म और क्रिया पहचानें। फिर देखें कि वाक्य में किसकी प्रधानता है। परिवर्तन के बाद काल, लिंग, वचन और अर्थ की संगति अवश्य जाँचें।"}]},
+  {id:"padparichay",title:"पद परिचय",description:"रेखांकित शब्द का व्याकरणिक परिचय — संज्ञा, सर्वनाम, विशेषण, क्रिया आदि।",icon:"🔎",number:"व्याकरण 03",
+   notes:[{title:"पद परिचय — कैसे लिखें",summary:"वाक्य में प्रयुक्त शब्द जब व्याकरणिक भूमिका निभाता है, तो उसे पद कहा जाता है। पद परिचय में दिए गए रेखांकित पद का भेद, उपभेद और वाक्य में उसका कार्य बताया जाता है। संज्ञा के लिए व्यक्तिवाचक/जातिवाचक आदि, लिंग, वचन और कारक; सर्वनाम के लिए उसका प्रकार, पुरुष, वचन और कारक; विशेषण के लिए विशेष्य तथा उसका प्रकार; क्रिया के लिए काल, पुरुष, वचन और सकर्मक/अकर्मक होने की जानकारी दी जा सकती है। सही परिचय के लिए शब्द को अलग नहीं, पूरे वाक्य के संदर्भ में समझना चाहिए।",points:["संज्ञा: व्यक्ति, वस्तु, स्थान या भाव का नाम।","सर्वनाम: संज्ञा के स्थान पर आने वाला शब्द।","विशेषण: संज्ञा/सर्वनाम की विशेषता बताने वाला शब्द।","क्रिया: कार्य या अवस्था बताने वाला शब्द।","क्रिया-विशेषण: क्रिया की विशेषता बताने वाला शब्द।","पद परिचय में संदर्भ, लिंग, वचन, पुरुष, काल और कारक का ध्यान रखें।"],examples:["‘मोहन पुस्तक पढ़ता है।’ — मोहन: व्यक्तिवाचक संज्ञा, पुल्लिंग, एकवचन, कर्ता कारक।","‘वह तेज दौड़ता है।’ — वह: पुरुषवाचक सर्वनाम, अन्य पुरुष, एकवचन, कर्ता।","‘सुंदर फूल खिला।’ — सुंदर: गुणवाचक विशेषण, विशेष्य ‘फूल’।","‘बच्चे खेल रहे हैं।’ — खेल रहे हैं: क्रिया, वर्तमान काल, बहुवचन।"],strategy:"रेखांकित शब्द का पद-भेद पहले तय करें। फिर उसी पद के लिए आवश्यक विवरण लिखें। शब्द का परिचय केवल रटा हुआ न लिखें—वाक्य में उसकी भूमिका देखकर उत्तर दें।"}]},
+  {id:"alankar",title:"अलंकार",description:"उपमा, रूपक, उत्प्रेक्षा, अतिशयोक्ति और मानवीकरण।",icon:"✨",number:"व्याकरण 04",
+   notes:[{title:"अलंकार — पाँच निर्धारित प्रकार",summary:"काव्य की सुंदरता और प्रभाव बढ़ाने वाले साधनों को अलंकार कहते हैं। उपमा में दो वस्तुओं की समानता ‘सा, समान, जैसे’ आदि शब्दों से बताई जाती है। रूपक में उपमेय पर उपमान का सीधा आरोप होता है। उत्प्रेक्षा में किसी वस्तु में दूसरी वस्तु की संभावना व्यक्त की जाती है, प्रायः ‘मानो, जनु, जानो’ जैसे संकेत मिलते हैं। अतिशयोक्ति में किसी बात को बहुत बढ़ा-चढ़ाकर कहा जाता है। मानवीकरण में निर्जीव वस्तु या प्रकृति को मनुष्य के गुण या क्रिया दी जाती है।",points:["उपमा: ‘उसका मुख चाँद-सा सुंदर है।’ समानता स्पष्ट है।","रूपक: ‘उसका मुख चंद्रमा है।’ सीधा आरोप है।","उत्प्रेक्षा: ‘मानो आकाश में मोती बिखर गए हों।’ संभावना है।","अतिशयोक्ति: ‘आँसू की नदी बहा दी।’ बढ़ा-चढ़ाकर वर्णन है।","मानवीकरण: ‘हवा गुनगुना रही है।’ प्रकृति को मानवीय क्रिया दी गई है।"],examples:["उपमा: बालक फूल के समान कोमल है।","रूपक: जीवन एक संग्राम है।","उत्प्रेक्षा: मानो धरती ने हरी चादर ओढ़ ली हो।","अतिशयोक्ति: वह युगों से तुम्हारी राह देख रहा है।","मानवीकरण: सूरज मुसकरा रहा है।"],strategy:"उपमा में तुलना का शब्द, रूपक में सीधा आरोप, उत्प्रेक्षा में संभावना, अतिशयोक्ति में बढ़ा-चढ़ाव और मानवीकरण में मानवीय गुण खोजें। एक ही पंक्ति में केवल शब्द देखकर नहीं, अर्थ देखकर अलंकार चुनें।"} ]}
+ ]
+},
+{
+ id:"writing",name:"रचनात्मक लेखन",icon:"📝",description:"निर्धारित लेखन कार्य — अनुच्छेद, पत्र, स्ववृत्त/ई-मेल और विज्ञापन/संदेश।",
+ chapters:[
+  {id:"anuched",title:"अनुच्छेद लेखन",description:"लगभग 120 शब्दों में विषय, संकेत-बिंदु और निष्कर्ष सहित अनुच्छेद।",icon:"📄",number:"लेखन 01",
+   notes:[{title:"अनुच्छेद लेखन — सही संरचना",summary:"अनुच्छेद किसी एक विषय पर क्रमबद्ध और संगठित विचारों की अभिव्यक्ति है। कक्षा 10 के अभ्यास में लगभग 120 शब्दों का अनुच्छेद लिखते समय विषय से जुड़े संकेत-बिंदुओं को ध्यान में रखना चाहिए। शुरुआत में विषय का परिचय दें, बीच में मुख्य विचारों और उदाहरणों को क्रम से रखें तथा अंत में निष्कर्ष या संदेश लिखें। भाषा सरल, स्पष्ट और शुद्ध होनी चाहिए। एक अनुच्छेद में विचारों का प्रवाह बना रहे; अनावश्यक भूमिका या विषय से बाहर की बातें न लिखें।",points:["प्रारंभ: विषय का संक्षिप्त परिचय।","मध्य: दिए गए संकेत-बिंदुओं का तार्किक विस्तार।","अंत: निष्कर्ष, सुझाव या संदेश।","लगभग 120 शब्दों की सीमा का ध्यान रखें।","एक ही अनुच्छेद में विचारों का क्रम और संबंध बनाए रखें।"],examples:["विषय: जल संरक्षण — आवश्यकता, जल की कमी, बचत के उपाय, नागरिक जिम्मेदारी, निष्कर्ष।","विषय: विद्यार्थी जीवन में अनुशासन — समय का महत्त्व, नियमितता, लक्ष्य, सफलता।"],strategy:"पहले 4–5 संकेत-बिंदु मन में क्रम से रख लें। विषय से जुड़ा एक स्पष्ट मुख्य विचार चुनें। बार-बार एक ही बात न दोहराएँ और अंत में विषय के अनुरूप प्रभावी निष्कर्ष दें।"}]},
+  {id:"patra",title:"पत्र लेखन",description:"औपचारिक और अनौपचारिक पत्र का प्रारूप, भाषा और विषय-वस्तु।",icon:"✉️",number:"लेखन 02",
+   notes:[{title:"पत्र लेखन — प्रारूप और नियम",summary:"पत्र लेखन में उद्देश्य के अनुसार भाषा और प्रारूप चुना जाता है। औपचारिक पत्र अधिकारी, संस्था या संपादक को लिखा जाता है; इसकी भाषा विनम्र, स्पष्ट और तथ्यपरक होती है। इसमें प्रेषक का पता, दिनांक, प्राप्तकर्ता का पद/पता, विषय, संबोधन, मुख्य विषय-वस्तु, धन्यवाद/समापन और नाम शामिल होते हैं। अनौपचारिक पत्र मित्र या परिवार के सदस्य को लिखा जाता है; इसमें आत्मीय और सहज भाषा का प्रयोग होता है। दोनों प्रकार के पत्रों में विषय से न भटकें और शब्द-सीमा का ध्यान रखें।",points:["औपचारिक पत्र: स्पष्ट विषय, विनम्र भाषा और व्यवस्थित अनुच्छेद।","अनौपचारिक पत्र: आत्मीय संबोधन और सहज भाषा।","पत्र में दिनांक और संबोधन सही स्थान पर लिखें।","मुख्य भाग में समस्या/उद्देश्य और आवश्यक सुझाव स्पष्ट हों।","अंत में उपयुक्त समापन और नाम लिखें।"],examples:["औपचारिक विषय: अपने क्षेत्र में सफाई की समस्या के समाधान हेतु नगर-निगम अधिकारी को पत्र।","अनौपचारिक विषय: परीक्षा की तैयारी के बारे में मित्र को पत्र।"],strategy:"पत्र लिखने से पहले तय करें कि प्राप्तकर्ता कौन है और उद्देश्य क्या है। औपचारिक पत्र में अनौपचारिक भाषा न लिखें। विषय पंक्ति छोटी और स्पष्ट रखें।"}]},
+  {id:"email",title:"स्ववृत्त एवं ई-मेल लेखन",description:"संक्षिप्त स्ववृत्त/बायोडाटा और औपचारिक ई-मेल की संरचना।",icon:"💻",number:"लेखन 03",
+   notes:[{title:"स्ववृत्त एवं ई-मेल लेखन",summary:"स्ववृत्त किसी व्यक्ति की शैक्षिक योग्यता, कौशल, अनुभव और संपर्क-संबंधी जानकारी का संक्षिप्त व्यवस्थित विवरण है। इसमें नाम, संपर्क, उद्देश्य, शैक्षिक योग्यता, कौशल और उपलब्धियाँ जैसी आवश्यक जानकारी दी जाती है। ई-मेल में प्राप्तकर्ता का ई-मेल पता, विषय, संबोधन, संक्षिप्त मुख्य संदेश और नाम/समापन शामिल होते हैं। औपचारिक ई-मेल में भाषा शिष्ट और स्पष्ट होनी चाहिए। अनावश्यक निजी जानकारी या असंबंधित विवरण नहीं जोड़ना चाहिए।",points:["स्ववृत्त में केवल प्रासंगिक और सत्य जानकारी दें।","शैक्षिक योग्यता और कौशल को स्पष्ट क्रम में लिखें।","ई-मेल का विषय छोटा और उद्देश्यपूर्ण हो।","मुख्य संदेश संक्षिप्त, विनम्र और स्पष्ट रखें।","अंत में नाम और आवश्यक संपर्क विवरण दें।"],examples:["ई-मेल विषय: विद्यालय पुस्तकालय में नई पुस्तकों की व्यवस्था हेतु अनुरोध।","स्ववृत्त शीर्षक: व्यक्तिगत विवरण, उद्देश्य, शिक्षा, कौशल, उपलब्धियाँ।"],strategy:"स्ववृत्त में सजावटी दावे न करें; तथ्य और क्रम महत्त्वपूर्ण हैं। ई-मेल में विषय खाली न छोड़ें और मुख्य संदेश को छोटे अनुच्छेद में लिखें।"}]},
+  {id:"admessage",title:"विज्ञापन एवं संदेश लेखन",description:"लगभग 40 शब्दों में आकर्षक विज्ञापन या शुभकामना/सूचना संदेश।",icon:"📢",number:"लेखन 04",
+   notes:[{title:"विज्ञापन एवं संदेश लेखन",summary:"विज्ञापन का उद्देश्य किसी वस्तु, सेवा, कार्यक्रम या सूचना की ओर लोगों का ध्यान आकर्षित करना है। इसमें आकर्षक शीर्षक, मुख्य जानकारी, विशेषता, समय/स्थान और संपर्क विवरण जैसे आवश्यक बिंदु संक्षेप में दिए जाते हैं। संदेश किसी व्यक्ति तक सूचना, शुभकामना या आवश्यक बात पहुँचाने के लिए लिखा जाता है। इसमें किसके लिए संदेश है, संदेश का उद्देश्य और प्रेषक का नाम स्पष्ट होना चाहिए। दोनों में शब्द-सीमा और आवश्यक जानकारी का ध्यान रखना महत्त्वपूर्ण है।",points:["विज्ञापन में आकर्षक शीर्षक और मुख्य जानकारी दें।","तिथि, समय, स्थान और संपर्क जैसे विवरण न छोड़ें।","संदेश में प्राप्तकर्ता और प्रेषक स्पष्ट हों।","भाषा संक्षिप्त, प्रभावी और उद्देश्य के अनुरूप रखें।","लगभग 40 शब्दों की सीमा का ध्यान रखें।"],examples:["विज्ञापन: पुस्तक मेले का शीर्षक, स्थान, तिथि, समय और विशेष आकर्षण।","संदेश: मित्र को प्रतियोगिता में सफलता पर शुभकामना।"],strategy:"विज्ञापन में सबसे पहले पाठक का ध्यान खींचें, फिर आवश्यक तथ्य दें। संदेश में अनावश्यक भूमिका न लिखें—मुख्य बात सीधे और विनम्रता से कहें।"} ]}
+ ]
+},
+{
+ id:"comprehension",name:"अपठित बोध",icon:"📄",description:"अपठित गद्यांश और काव्यांश को समझकर तथ्य, भाव और निष्कर्ष आधारित प्रश्न हल करें।",
+ chapters:[
+  {id:"gadyansh",title:"अपठित गद्यांश",description:"गद्यांश पढ़कर तथ्यात्मक, अर्थ-बोध और शीर्षक आधारित प्रश्न।",icon:"📃",number:"अपठित 01",
+   notes:[{title:"अपठित गद्यांश — हल करने की विधि",summary:"अपठित गद्यांश में ऐसा गद्यांश दिया जाता है जिसे पहले से पढ़ाया नहीं गया होता। प्रश्नों के उत्तर उसी गद्यांश की जानकारी और उसके अर्थ के आधार पर देने होते हैं। पहले पूरे गद्यांश को ध्यान से पढ़ें और मुख्य विषय समझें। फिर प्रश्न पढ़कर संबंधित पंक्ति या विचार खोजें। उत्तर अपने शब्दों में, संक्षिप्त और सटीक लिखें। शीर्षक ऐसा चुनें जो पूरे गद्यांश के केंद्रीय विचार को व्यक्त करे। बाहरी जानकारी जोड़ने के बजाय पाठ में दिए तथ्यों पर भरोसा करें।",points:["पहले गद्यांश का मुख्य विचार समझें।","प्रश्न के अनुसार संबंधित तथ्य खोजें।","उत्तर अपने शब्दों में और गद्यांश के आधार पर दें।","शीर्षक छोटा, स्पष्ट और केंद्रीय विषय से जुड़ा हो।","अनुमान या बाहरी जानकारी से उत्तर न बनाएँ।"],examples:["यदि गद्यांश जल-संरक्षण पर है, तो मुख्य विचार, कारण, उपाय और निष्कर्ष अलग पहचानें।","शीर्षक चुनते समय किसी एक उदाहरण के बजाय पूरे गद्यांश का विषय देखें।"],strategy:"पहली बार पढ़ते समय मुख्य विषय पहचानें; दूसरी बार प्रश्नों के अनुसार तथ्य खोजें। उत्तर में प्रश्न की माँग जितना ही लिखें। विकल्पों में निकट अर्थ वाले शब्दों का अंतर ध्यान से पढ़ें।"}]},
+  {id:"kavyansh",title:"अपठित काव्यांश",description:"कविता के भाव, प्रतीक, भाषा और संदेश पर आधारित प्रश्न।",icon:"📜",number:"अपठित 02",
+   notes:[{title:"अपठित काव्यांश — भाव-बोध",summary:"अपठित काव्यांश में कविता की पंक्तियाँ देकर उनके भाव, प्रतीक, शब्दार्थ और संदेश से जुड़े प्रश्न पूछे जाते हैं। कविता को एक बार सामान्य रूप से पढ़ें और दूसरी बार भाव तथा प्रमुख शब्दों पर ध्यान दें। यह पहचानें कि कवि किस अनुभव, दृश्य या विचार को व्यक्त कर रहा है। प्रतीक और अलंकार का अर्थ संदर्भ के अनुसार समझें। उत्तर में कविता की पंक्तियों का भाव स्पष्ट करें, केवल शब्दार्थ न लिखें।",points:["कविता का केंद्रीय भाव पहचानें।","कठिन शब्दों का अर्थ संदर्भ से समझें।","प्रतीक, बिंब और अलंकार का प्रभाव देखें।","कवि का संदेश अपने शब्दों में लिखें।","उत्तर में भाव स्पष्ट करें, केवल पंक्ति दोहराएँ नहीं।"],examples:["यदि बादल आशा का प्रतीक हैं, तो उत्तर में वर्षा के साथ नवजीवन का भाव भी लिखें।","यदि प्रकृति को मानवीय क्रिया करते दिखाया गया है, तो मानवीकरण पहचानें।"],strategy:"कविता को गद्य की तरह शब्दशः न पढ़ें। भाव, वक्ता, प्रतीक और संदेश पर ध्यान दें। उत्तर छोटा हो, लेकिन कविता के आशय से जुड़ा हो।"}]}
+ ]
+}
+];
+
+const supplementalQuestions={
+ vakya:{short:["रचना के आधार पर वाक्य कितने प्रकार के होते हैं?","सरल वाक्य की पहचान कैसे करेंगे?","संयुक्त वाक्य में उपवाक्य किस प्रकार जुड़े होते हैं?","मिश्र वाक्य में प्रधान और आश्रित उपवाक्य का क्या संबंध है?","‘जो मेहनत करता है, वह सफल होता है।’ वाक्य का भेद बताइए।"],long:["सरल, संयुक्त और मिश्र वाक्य की परिभाषा उदाहरण सहित लिखिए।","दिए गए वाक्यों को रचना के आधार पर पहचानने की विधि समझाइए।","सरल, संयुक्त और मिश्र वाक्य में अंतर स्पष्ट कीजिए।"],case:["‘वर्षा हुई और बच्चे घर लौट आए।’ इस वाक्य को सरल तथा मिश्र रूप में बदलकर लिखिए।","किसी वाक्य में दो क्रियाएँ होने पर क्या वह हमेशा संयुक्त वाक्य होगा? उदाहरण सहित स्पष्ट कीजिए।","‘जब घंटी बजी, तब विद्यार्थी कक्षा में गए।’ वाक्य का भेद बताकर कारण लिखिए।"]},
+ vachya:{short:["वाच्य किसे कहते हैं?","कर्तृवाच्य में किसकी प्रधानता होती है?","कर्मवाच्य की एक विशेषता लिखिए।","भाववाच्य किसे कहते हैं?","‘सीमा पत्र लिखती है।’ वाक्य का कर्मवाच्य बनाइए।"],long:["कर्तृवाच्य, कर्मवाच्य और भाववाच्य की परिभाषा उदाहरण सहित लिखिए।","वाच्य परिवर्तन करते समय किन बातों का ध्यान रखना चाहिए?","कर्तृवाच्य और कर्मवाच्य में अंतर उदाहरण सहित स्पष्ट कीजिए।"],case:["‘बच्चों द्वारा पौधे लगाए गए।’ वाक्य में वाच्य पहचानिए और कारण बताइए।","‘मुझसे अब चला नहीं जाता।’ वाक्य का वाच्य बताकर उसकी विशेषता लिखिए।","किसी कर्मवाच्य वाक्य को कर्तृवाच्य में बदलते समय अर्थ समान कैसे रखेंगे?"]},
+ padparichay:{short:["पद किसे कहते हैं?","संज्ञा और सर्वनाम में क्या अंतर है?","विशेषण किसे कहते हैं?","क्रिया-विशेषण का कार्य क्या है?","पद परिचय लिखते समय संदर्भ का महत्त्व क्यों है?"],long:["पद परिचय में संज्ञा, सर्वनाम और विशेषण का परिचय किन आधारों पर दिया जाता है?","क्रिया का पद परिचय लिखते समय किन व्याकरणिक बातों का ध्यान रखा जाता है?","पद परिचय हल करने की क्रमबद्ध विधि उदाहरण सहित समझाइए।"],case:["‘वे धीरे-धीरे चलते हैं।’ वाक्य में ‘धीरे-धीरे’ का पद परिचय दीजिए।","‘मेहनती छात्र सफल होते हैं।’ वाक्य में ‘मेहनती’ का पद परिचय लिखिए।","‘रीना ने पुस्तक पढ़ी।’ वाक्य में ‘रीना’ और ‘पुस्तक’ का पद-भेद बताइए।"]},
+ alankar:{short:["अलंकार किसे कहते हैं?","उपमा अलंकार की पहचान कैसे होती है?","रूपक अलंकार में क्या विशेषता होती है?","उत्प्रेक्षा अलंकार में कौन-सा भाव व्यक्त होता है?","मानवीकरण अलंकार का एक उदाहरण दीजिए।"],long:["उपमा, रूपक और उत्प्रेक्षा अलंकार में अंतर उदाहरण सहित स्पष्ट कीजिए।","अतिशयोक्ति और मानवीकरण अलंकार की परिभाषा उदाहरण सहित लिखिए।","पाँचों निर्धारित अलंकारों की पहचान के संकेत उदाहरण सहित समझाइए।"],case:["‘उसका चेहरा चाँद-सा चमकता है।’ अलंकार पहचानकर कारण लिखिए।","‘हवा गा रही है।’ इसमें कौन-सा अलंकार है? स्पष्ट कीजिए।","‘मानो आकाश में दीप जल उठे हों।’ अलंकार पहचानिए और संकेत बताइए।"]},
+ anuched:{short:["अनुच्छेद लेखन में एक मुख्य विषय पर टिके रहना क्यों आवश्यक है?","अनुच्छेद के तीन प्रमुख भाग कौन-से हैं?","संकेत-बिंदुओं का उपयोग कैसे करना चाहिए?","अनुच्छेद में निष्कर्ष का क्या महत्त्व है?","शब्द-सीमा का पालन क्यों आवश्यक है?"],long:["लगभग 120 शब्दों का प्रभावी अनुच्छेद लिखने की रूपरेखा समझाइए।","अनुच्छेद लेखन में भूमिका, विस्तार और निष्कर्ष का महत्त्व स्पष्ट कीजिए।","अनुच्छेद को प्रभावशाली बनाने के लिए भाषा और विचारों में किन गुणों का होना आवश्यक है?"],case:["‘जल संरक्षण’ विषय पर दिए गए संकेत—जल की कमी, बचत के उपाय, नागरिक जिम्मेदारी—के आधार पर अनुच्छेद की रूपरेखा बनाइए।","‘समय का सदुपयोग’ विषय पर एक संगठित अनुच्छेद लिखने के लिए मुख्य बिंदु क्रम में रखिए।","यदि अनुच्छेद में एक ही विचार बार-बार आ रहा हो, तो उसे सुधारने का तरीका बताइए।"]},
+ patra:{short:["औपचारिक पत्र किसे लिखा जाता है?","औपचारिक पत्र में विषय-पंक्ति क्यों आवश्यक है?","अनौपचारिक पत्र की भाषा कैसी होती है?","पत्र के मुख्य भाग में क्या लिखा जाता है?","पत्र के अंत में किन बातों का ध्यान रखना चाहिए?"],long:["औपचारिक और अनौपचारिक पत्र के प्रारूप तथा भाषा में अंतर स्पष्ट कीजिए।","औपचारिक पत्र के सभी प्रमुख अंग क्रम से लिखिए।","पत्र लेखन में स्पष्टता, विनम्रता और शब्द-सीमा का महत्त्व समझाइए।"],case:["अपने क्षेत्र में कूड़ा उठाने की समस्या के समाधान हेतु नगर-निगम अधिकारी को पत्र लिखिए।","अपने मित्र को परीक्षा की तैयारी के लिए समय-सारणी बनाने की सलाह देते हुए पत्र लिखिए।","यदि पत्र का उद्देश्य शिकायत करना हो, तो भाषा को प्रभावी और विनम्र कैसे रखेंगे?"]},
+ email:{short:["स्ववृत्त में कौन-कौन-सी जानकारी दी जाती है?","स्ववृत्त में सत्य जानकारी देना क्यों आवश्यक है?","ई-मेल का विषय कैसा होना चाहिए?","औपचारिक ई-मेल की भाषा कैसी होनी चाहिए?","ई-मेल के मुख्य भाग में क्या शामिल होता है?"],long:["स्ववृत्त की संरचना और उसके प्रमुख भागों का वर्णन कीजिए।","औपचारिक ई-मेल लिखने का प्रारूप उदाहरण सहित समझाइए।","स्ववृत्त और ई-मेल में संक्षिप्तता तथा स्पष्टता का महत्त्व बताइए।"],case:["विद्यालय की पुस्तकालय समिति को नई पुस्तकों की माँग के लिए ई-मेल लिखिए।","किसी प्रशिक्षण कार्यक्रम के लिए आवेदन करते समय स्ववृत्त में कौन-सी जानकारी शामिल करेंगे?","यदि ई-मेल का विषय अस्पष्ट हो, तो उसके प्रभाव पर क्या असर पड़ेगा?"]},
+ admessage:{short:["विज्ञापन का मुख्य उद्देश्य क्या होता है?","विज्ञापन में शीर्षक का क्या महत्त्व है?","संदेश में प्रेषक का नाम क्यों लिखा जाता है?","विज्ञापन में समय और स्थान का उल्लेख क्यों आवश्यक है?","विज्ञापन और संदेश की भाषा कैसी होनी चाहिए?"],long:["प्रभावी विज्ञापन की प्रमुख विशेषताएँ उदाहरण सहित लिखिए।","संदेश लेखन का उद्देश्य और उसका सही प्रारूप समझाइए।","विज्ञापन तथा संदेश लेखन में संक्षिप्तता और आवश्यक जानकारी का महत्त्व स्पष्ट कीजिए।"],case:["विद्यालय में पुस्तक मेले के आयोजन के लिए लगभग 40 शब्दों का विज्ञापन तैयार कीजिए।","अपने मित्र को प्रतियोगिता में सफलता पर शुभकामना-संदेश लिखिए।","किसी विज्ञापन में संपर्क विवरण न दिया हो, तो उसकी उपयोगिता पर क्या प्रभाव पड़ेगा?"]},
+ gadyansh:{short:["अपठित गद्यांश पढ़ते समय सबसे पहले किस बात को पहचानना चाहिए?","गद्यांश के आधार पर उत्तर देना क्यों आवश्यक है?","उपयुक्त शीर्षक चुनने का सही आधार क्या है?","उत्तर अपने शब्दों में लिखने का क्या लाभ है?","बाहरी जानकारी जोड़ने से उत्तर गलत कैसे हो सकता है?"],long:["अपठित गद्यांश हल करने की क्रमबद्ध विधि समझाइए।","तथ्यात्मक और अर्थ-बोध आधारित प्रश्नों के उत्तर देते समय किन बातों का ध्यान रखना चाहिए?","गद्यांश का उपयुक्त शीर्षक चुनने के तरीके स्पष्ट कीजिए।"],case:["यदि किसी प्रश्न का उत्तर गद्यांश में सीधे न मिले, तो उसे हल करने के लिए क्या करेंगे?","दो शीर्षक लगभग समान लगें, तो सही शीर्षक चुनने का आधार क्या होगा?","गद्यांश के उत्तर में अपनी राय जोड़ना कब अनुचित हो सकता है?"]},
+ kavyansh:{short:["अपठित काव्यांश का केंद्रीय भाव कैसे पहचानेंगे?","कठिन शब्द का अर्थ संदर्भ से कैसे समझा जा सकता है?","कविता में प्रतीक का क्या महत्त्व होता है?","काव्यांश के उत्तर में केवल पंक्ति दोहराना पर्याप्त क्यों नहीं है?","कवि के संदेश को अपने शब्दों में कैसे लिखेंगे?"],long:["अपठित काव्यांश हल करने की प्रभावी विधि समझाइए।","कविता के भाव, प्रतीक और अलंकार को समझने का तरीका लिखिए।","काव्यांश के प्रश्नों के उत्तर में संदर्भ और भाव-बोध का महत्त्व स्पष्ट कीजिए।"],case:["किसी कविता में बादल आशा के प्रतीक हों, तो उसके भाव को कैसे समझाएँगे?","यदि कविता में प्रकृति को मनुष्य की तरह व्यवहार करते दिखाया गया हो, तो क्या पहचानेंगे?","काव्यांश का संदेश समझने के लिए किन शब्दों और भावों पर ध्यान देंगे?"]}
+};
+books.forEach(book=>book.chapters.forEach(ch=>{if(supplementalQuestions[ch.id]) ch.questions=supplementalQuestions[ch.id];}));
+// ===== EDUFIX REVISION UPGRADE: detailed notes + exam-aligned question practice =====
+const edufixRevisionNotes = {"vakya":[{"part":"स्लाइड 1 • मूल अवधारणा","title":"वाक्य-भेद: आधार और तीनों प्रकार","summary":"रचना के आधार पर वाक्य तीन प्रकार के होते हैं—सरल, संयुक्त और मिश्र। पहचान का आधार केवल क्रियाओं की संख्या नहीं, बल्कि उपवाक्यों का संबंध है। सरल वाक्य में एक स्वतंत्र उपवाक्य होता है। संयुक्त वाक्य में दो या अधिक स्वतंत्र उपवाक्य समुच्चयबोधक शब्दों से जुड़ते हैं। मिश्र वाक्य में एक प्रधान उपवाक्य और कम-से-कम एक आश्रित उपवाक्य होता है।","points":["सरल: एक स्वतंत्र उपवाक्य; कोई आश्रित उपवाक्य नहीं।","संयुक्त: दो या अधिक स्वतंत्र उपवाक्य; प्रत्येक अपना अर्थ दे सकता है।","मिश्र: प्रधान उपवाक्य के साथ आश्रित उपवाक्य।","संकेत: और, लेकिन, अथवा आदि संयुक्त में मिल सकते हैं; जो, जब, क्योंकि, यदि, ताकि आदि मिश्र में आश्रित संबंध दिखा सकते हैं।","केवल संकेत-शब्द देखकर निर्णय न करें; अर्थ और उपवाक्य की स्वतंत्रता जाँचें।"],"examples":["सरल: “मेहनत करने वाला विद्यार्थी सफल होता है।”","संयुक्त: “घंटी बजी और विद्यार्थी कक्षा में चले गए।”","मिश्र: “जब घंटी बजी, तब विद्यार्थी कक्षा में चले गए।”","मिश्र: “मुझे विश्वास है कि वह समय पर आएगा।”"],"strategy":"पहले वाक्य को अर्थपूर्ण खंडों में बाँटें। हर खंड स्वतंत्र है या किसी दूसरे पर निर्भर—यह जाँचें। फिर प्रकार लिखें या रूपांतरण करें।"},{"part":"स्लाइड 2 • रूपांतरण","title":"वाक्य-रूपांतरण: सरल, संयुक्त और मिश्र","summary":"रूपांतरण में मूल आशय सुरक्षित रखते हुए वाक्य की रचना बदली जाती है। सरल बनाने में आश्रित उपवाक्य को पदबंध या कृदंत रूप में बदला जा सकता है। संयुक्त बनाने में स्वतंत्र विचारों को उचित योजक से जोड़ा जाता है। मिश्र बनाने में एक विचार को प्रधान और दूसरे को आश्रित उपवाक्य के रूप में रखा जाता है। रूपांतरण के बाद काल, अर्थ और संबंध की जाँच आवश्यक है।","points":["सरल से संयुक्त: एक ही भाव को दो स्वतंत्र उपवाक्यों में व्यक्त करें।","संयुक्त से मिश्र: एक उपवाक्य को जब/क्योंकि/जो/यदि आदि से आश्रित बनाएं।","मिश्र से सरल: आश्रित उपवाक्य को संक्षिप्त पदबंध में बदलें।","वाक्य का मूल अर्थ और काल यथासंभव समान रखें।","अनावश्यक शब्द जोड़कर अर्थ न बदलें।"],"examples":["मिश्र: “जब वर्षा हुई, तब बच्चे घर लौटे।”","सरल: “वर्षा होने पर बच्चे घर लौटे।”","संयुक्त: “वर्षा हुई और बच्चे घर लौटे।”","मिश्र: “जो विद्यार्थी नियमित पढ़ता है, वह अच्छा करता है।”"],"strategy":"रूपांतरण से पहले दोनों विचारों का संबंध पहचानें—समय, कारण, शर्त या विरोध। उसी के अनुसार संयोजक चुनें।"},{"part":"स्लाइड 3 • परीक्षा अभ्यास","title":"वाक्य-भेद: आम गलतियाँ और परीक्षा अभ्यास","summary":"परीक्षा में प्रश्न केवल परिभाषा नहीं पूछते; वाक्य को बदलने, भेद पहचानने और रेखांकित उपवाक्य का प्रकार बताने को भी कहा जा सकता है। “और” आने से हर वाक्य संयुक्त नहीं होता और “कि” आने से हर स्थिति में एक जैसा विश्लेषण नहीं किया जा सकता। पूरा वाक्य पढ़ना जरूरी है।","points":["एक ही वाक्य में अनेक क्रियाएँ होने से वह अपने-आप संयुक्त नहीं बनता।","संयुक्त वाक्य के दोनों उपवाक्य स्वतंत्र अर्थ रखते हैं।","मिश्र वाक्य में आश्रित उपवाक्य अकेले पूरा अर्थ नहीं देता।","“जो मेहनत करता है” आश्रित उपवाक्य है; “वह सफल होता है” प्रधान उपवाक्य है।","उत्तर में भेद के साथ एक छोटा कारण लिखना उपयोगी है।"],"examples":["“मैंने उसे बुलाया, पर वह नहीं आया।” — संयुक्त।","“यदि तुम पढ़ोगे, तो सफल होगे।” — मिश्र।","“सूरज निकलते ही पक्षी चहकने लगे।” — सरल।"],"strategy":"रोज 5 वाक्यों में पहले प्रधान/आश्रित भाग रेखांकित करें, फिर भेद लिखें। रूपांतरण के बाद अर्थ को मूल वाक्य से मिलाएँ।"}],"vachya":[{"part":"स्लाइड 1 • मूल अवधारणा","title":"वाच्य: अर्थ और तीनों भेद","summary":"वाच्य से पता चलता है कि वाक्य में क्रिया के संबंध में किसकी प्रधानता है—कर्ता, कर्म या भाव। कर्तृवाच्य में कर्ता मुख्य होता है। कर्मवाच्य में कर्म को प्रमुखता दी जाती है और क्रिया का रूप कर्म के लिंग-वचन के अनुसार बदल सकता है। भाववाच्य में कार्य या भाव की प्रधानता होती है; अक्सर असमर्थता या निषेध का भाव आता है।","points":["कर्तृवाच्य: कर्ता प्रधान—“रीना पत्र लिखती है।”","कर्मवाच्य: कर्म प्रधान—“रीना द्वारा पत्र लिखा जाता है।”","भाववाच्य: कार्य/भाव प्रधान—“मुझसे चला नहीं जाता।”","कर्मवाच्य सामान्यतः सकर्मक क्रिया से बनता है, क्योंकि कर्म आवश्यक है।","भाववाच्य में प्रायः अकर्मक क्रिया का प्रयोग मिलता है।"],"examples":["कर्तृवाच्य: “माली पौधों को सींचता है।”","कर्मवाच्य: “माली द्वारा पौधों को सींचा जाता है।”","भाववाच्य: “अब दौड़ा नहीं जाता।”"],"strategy":"तीनों भेदों को याद करने के लिए प्रश्न करें—कौन काम कर रहा है? किस पर काम हो रहा है? या केवल काम/भाव बताया जा रहा है?"},{"part":"स्लाइड 2 • परिवर्तन नियम","title":"वाच्य परिवर्तन के नियम: चरण-दर-चरण","summary":"कर्तृवाच्य से कर्मवाच्य बनाते समय पहले देखें कि वाक्य सकर्मक है और उसमें स्पष्ट कर्म है या नहीं। कर्म को प्रमुख स्थान दें, कर्ता के साथ “द्वारा/से” लगाएँ और क्रिया में “जाना” सहायक क्रिया का उचित रूप जोड़ें। क्रिया का लिंग-वचन सामान्यतः कर्म के अनुसार होगा। भाववाच्य का रूपांतरण अलग है; उसमें कार्य की असमर्थता/निषेध का भाव सुरक्षित रखना होता है।","points":["पहला चरण: कर्ता, कर्म और मुख्य क्रिया पहचानें।","दूसरा चरण: कर्म को वाक्य का केंद्र बनाएं।","तीसरा चरण: कर्ता के साथ “द्वारा” या उपयुक्त “से” लगाएं।","चौथा चरण: काल के अनुसार “किया जाता है/किया गया/किया जाएगा” जैसे रूप चुनें।","पाँचवाँ चरण: कर्म के लिंग-वचन के अनुसार क्रिया मिलाएँ।"],"examples":["“सीमा ने कहानी लिखी।” → “सीमा द्वारा कहानी लिखी गई।”","“मजदूर सड़क बना रहे हैं।” → “मजदूरों द्वारा सड़क बनाई जा रही है।”","“शिक्षक ने प्रश्न समझाया।” → “शिक्षक द्वारा प्रश्न समझाया गया।”"],"strategy":"बदलाव के बाद वाक्य को पढ़कर देखें कि समय और अर्थ वही हैं या नहीं। “द्वारा” जोड़ देना ही पर्याप्त नहीं—क्रिया का रूप भी सही होना चाहिए।"},{"part":"स्लाइड 3 • पहचान और सावधानियाँ","title":"वाच्य: पहचान, सीमाएँ और सामान्य गलतियाँ","summary":"हर वाक्य का कर्मवाच्य नहीं बनाया जा सकता। अकर्मक क्रियाओं में कर्म नहीं होता, इसलिए सामान्य कर्मवाच्य रूप नहीं बनता। भाववाच्य में “मुझसे”, “उससे” जैसे प्रयोग और “नहीं जाता/नहीं हुआ” जैसे रूप मिल सकते हैं। पहचान करते समय वाक्य की वास्तविक रचना देखें, केवल “द्वारा” शब्द पर निर्भर न रहें।","points":["“बच्चा सोता है” अकर्मक है; इसका सामान्य कर्मवाच्य नहीं बनेगा।","“मुझसे अब बैठा नहीं जाता” भाववाच्य का उदाहरण है।","कर्मवाच्य में कर्म की प्रधानता होती है; कर्ता का उल्लेख वैकल्पिक हो सकता है।","लिंग-वचन की संगति जाँचें: “कहानी लिखी गई”, “पत्र लिखा गया”।","भाववाच्य को कर्मवाच्य न समझें—दोनों की रचना अलग है।"],"examples":["“दरवाज़ा खोला गया।” — कर्मवाच्य।","“लड़के से दौड़ा नहीं जाता।” — भाववाच्य।","“सीमा गाती है।” — कर्तृवाच्य।"],"strategy":"परीक्षा में पहले वाच्य पहचानें, फिर यदि परिवर्तन माँगा हो तो ही बदलें। उत्तर के बाद क्रिया और कर्म की संगति दोबारा जाँचें।"}],"padparichay":[{"part":"स्लाइड 1 • पद-भेद","title":"पद परिचय: क्या लिखना होता है?","summary":"वाक्य में प्रयुक्त शब्द जब व्याकरणिक संबंध निभाता है, तो वह पद कहलाता है। पद परिचय में रेखांकित शब्द का पद-भेद, उपभेद और वाक्य में उसका व्याकरणिक रूप बताया जाता है। एक ही शब्द अलग वाक्यों में अलग पद-कार्य कर सकता है, इसलिए उसे पूरे वाक्य के संदर्भ में पहचानना चाहिए।","points":["संज्ञा: भेद, लिंग, वचन और कारक/वाक्य में भूमिका।","सर्वनाम: भेद, पुरुष, वचन और कारक।","विशेषण: भेद, विशेष्य तथा जहाँ आवश्यक हो लिंग-वचन।","क्रिया: मुख्य/सहायक, सकर्मक/अकर्मक, काल, पुरुष और वचन।","क्रिया-विशेषण: भेद और किस क्रिया की विशेषता बता रहा है।","अव्यय: संबंधबोधक, समुच्चयबोधक, विस्मयादिबोधक आदि का कार्य।"],"examples":["“सीमा ने पुस्तक पढ़ी।” — सीमा: व्यक्तिवाचक संज्ञा, स्त्रीलिंग, एकवचन, कर्ता कारक।","“वह तेज दौड़ता है।” — वह: पुरुषवाचक सर्वनाम, अन्य पुरुष, एकवचन।","“सुंदर फूल खिला।” — सुंदर: गुणवाचक विशेषण; विशेष्य ‘फूल’।"],"strategy":"रेखांकित पद को वाक्य से अलग करके न देखें। पहले उसका पद-भेद पहचानें, फिर उसी पद के अनुरूप विवरण लिखें।"},{"part":"स्लाइड 2 • उदाहरण","title":"पद परिचय: प्रमुख पदों के उदाहरण","summary":"पद परिचय का उत्तर छोटा लेकिन पूरा होना चाहिए। संज्ञा के साथ उसका भेद और कारक, सर्वनाम के साथ पुरुष तथा वचन, विशेषण के साथ विशेष्य, और क्रिया के साथ काल तथा वचन लिखें। अव्यय शब्दों का रूप नहीं बदलता, पर वाक्य में उनका काम बताना आवश्यक है।","points":["संज्ञा के भेद: व्यक्तिवाचक, जातिवाचक, भाववाचक, द्रव्यवाचक, समूहवाचक।","सर्वनाम के भेद: पुरुषवाचक, निजवाचक, निश्चयवाचक, अनिश्चयवाचक, संबंधवाचक, प्रश्नवाचक।","विशेषण: गुणवाचक, संख्यावाचक, परिमाणवाचक, सार्वनामिक।","क्रिया: सकर्मक/अकर्मक; काल—वर्तमान, भूत, भविष्य।","अव्यय: क्रिया-विशेषण, संबंधबोधक, समुच्चयबोधक, विस्मयादिबोधक, निपात।"],"examples":["“आज वर्षा हुई।” — आज: कालवाचक क्रिया-विशेषण।","“वे धीरे-धीरे चलते हैं।” — धीरे-धीरे: रीतिवाचक क्रिया-विशेषण।","“वाह! तुम जीत गए।” — वाह: विस्मयादिबोधक अव्यय।","“राम और श्याम आए।” — और: समुच्चयबोधक अव्यय।"],"strategy":"यदि पद का प्रकार स्पष्ट न हो तो उससे प्रश्न पूछें—कौन? कैसा? कितना? कब? कैसे? किसके द्वारा? इससे भूमिका पहचानने में मदद मिलेगी।"},{"part":"स्लाइड 3 • परीक्षा जाँच-सूची","title":"पद परिचय: उत्तर लिखने की जाँच-सूची","summary":"पद परिचय में सबसे आम गलती यह है कि विद्यार्थी केवल “संज्ञा” या “विशेषण” लिखकर रुक जाते हैं। प्रश्न जितना विवरण माँगे, उतना पूरा परिचय दें। किसी विशेषण का विशेष्य, सर्वनाम का पुरुष और क्रिया का काल छोड़ने से उत्तर अधूरा हो सकता है।","points":["पहले पद-भेद और फिर उपभेद लिखें।","संज्ञा/सर्वनाम में कारक और वाक्यगत भूमिका देखें।","विशेषण किस संज्ञा/सर्वनाम की विशेषता बता रहा है, यह लिखें।","क्रिया में काल और वचन की संगति जाँचें।","अव्यय के लिए उसका कार्य बताएं; उसमें लिंग-वचन न जोड़ें।"],"examples":["“मेहनती विद्यार्थी सफल होते हैं।” — मेहनती: गुणवाचक विशेषण, विशेष्य ‘विद्यार्थी’।","“वे कल आएँगे।” — आएँगे: अकर्मक क्रिया, भविष्यत् काल, अन्य पुरुष, बहुवचन।"],"strategy":"रोज पाँच वाक्यों में एक-एक रेखांकित पद का परिचय लिखें। अपने उत्तर में अनावश्यक विवरण न जोड़ें, पर आवश्यक विशेषताएँ न छोड़ें।"}],"alankar":[{"part":"स्लाइड 1 • परिभाषाएँ","title":"अलंकार: पाँच निर्धारित अर्थालंकार","summary":"काव्य में भाषा और भाव की सुंदरता बढ़ाने वाले साधन अलंकार कहलाते हैं। कक्षा 10 हिंदी-अ में उपमा, रूपक, उत्प्रेक्षा, अतिशयोक्ति और मानवीकरण पर ध्यान देना है। इनकी पहचान शब्दों से ही नहीं, पंक्ति के पूरे अर्थ से की जाती है।","points":["उपमा: दो वस्तुओं की स्पष्ट तुलना; सा, समान, जैसे आदि संकेत हो सकते हैं।","रूपक: उपमेय पर उपमान का सीधा आरोप; तुलना का भाव नहीं, एकरूपता कही जाती है।","उत्प्रेक्षा: किसी वस्तु में दूसरी वस्तु की संभावना/कल्पना; मानो, जनु आदि संकेत।","अतिशयोक्ति: प्रभाव के लिए बात को बहुत बढ़ाकर कहना।","मानवीकरण: प्रकृति या निर्जीव वस्तु को मनुष्य जैसे गुण/क्रिया देना।"],"examples":["उपमा: “मुख चंद्रमा के समान सुंदर है।”","रूपक: “मुख चंद्रमा है।”","उत्प्रेक्षा: “मानो धरती ने हरी चादर ओढ़ ली हो।”","अतिशयोक्ति: “वह आँसुओं की नदी बहाने लगा।”","मानवीकरण: “हवा धीरे-धीरे गुनगुना रही है।”"],"strategy":"पहले पंक्ति का अर्थ अपने शब्दों में समझें। फिर तुलना, सीधा आरोप, संभावना, बढ़ा-चढ़ाव या मानवीय क्रिया—इनमें से सही आधार चुनें।"},{"part":"स्लाइड 2 • अंतर समझें","title":"उपमा, रूपक और उत्प्रेक्षा में अंतर","summary":"इन तीन अलंकारों में समानता का भाव है, इसलिए विद्यार्थी अक्सर इन्हें मिला देते हैं। उपमा में दो अलग वस्तुओं की तुलना साफ दिखाई देती है। रूपक में एक वस्तु को दूसरी वस्तु ही कह दिया जाता है। उत्प्रेक्षा में कल्पना या संभावना व्यक्त होती है—जैसे कोई वस्तु दूसरी वस्तु जैसी प्रतीत हो रही हो।","points":["उपमा: तुलना खुलकर व्यक्त—सा/सी/समान/जैसा।","रूपक: उपमेय और उपमान में अभेद का आरोप।","उत्प्रेक्षा: संभावना या कल्पना—मानो/जनु/जानो आदि।","हर “मानो” वाली पंक्ति स्वतः उत्प्रेक्षा नहीं; अर्थ में संभावना भी होनी चाहिए।"],"examples":["“वह सिंह के समान वीर है।” — उपमा।","“वह रणभूमि का सिंह है।” — रूपक।","“मानो सिंह स्वयं रणभूमि में उतर आया हो।” — उत्प्रेक्षा।"],"strategy":"तीनों का अंतर याद रखने का सूत्र: तुलना = उपमा; सीधा एक मान लेना = रूपक; कल्पना/संभावना = उत्प्रेक्षा।"},{"part":"स्लाइड 3 • पहचान और अभ्यास","title":"अलंकार पहचानने की अभ्यास-विधि","summary":"अतिशयोक्ति और मानवीकरण को पहचानते समय देखें कि कथन असंभव या अत्यधिक बढ़ा हुआ प्रभाव पैदा कर रहा है, या किसी निर्जीव/प्राकृतिक तत्व को मनुष्य जैसा व्यवहार दिया गया है। परीक्षा में पंक्ति देकर अलंकार पहचानने के साथ कारण भी माँगा जा सकता है।","points":["अतिशयोक्ति में प्रभाव के लिए सीमा से अधिक वर्णन होता है।","मानवीकरण में हँसना, गाना, मुसकराना, पुकारना जैसी मानवीय क्रिया प्रकृति/वस्तु को दी जाती है।","उपमा के लिए केवल “सा” शब्द काफी नहीं; तुलना का भाव होना चाहिए।","रूपक में उपमेय को उपमान ही कह दिया जाता है।","उत्तर में अलंकार का नाम और पहचान का कारण दोनों लिखें।"],"examples":["“सूरज मुसकरा उठा।” — मानवीकरण।","“उसकी आवाज़ से पहाड़ काँप उठे।” — अतिशयोक्ति (अत्यधिक प्रभाव)।","“आँखें कमल-सी हैं।” — उपमा।"],"strategy":"एक छोटी तालिका बनाकर हर अलंकार के सामने पहचान-संकेत और अपना उदाहरण लिखें। फिर बिना संकेत-शब्दों पर निर्भर हुए अर्थ से पहचानने का अभ्यास करें।"}],"anuched":[{"part":"स्लाइड 1 • रूपरेखा","title":"अनुच्छेद लेखन: विषय को समझना और रूपरेखा","summary":"अनुच्छेद में एक केंद्रीय विषय पर क्रमबद्ध, सुसंगत और संक्षिप्त विचार लिखे जाते हैं। 2026-27 के हिंदी-अ पाठ्यक्रम में संकेत-बिंदुओं के आधार पर लगभग 120 शब्दों का अनुच्छेद अपेक्षित है। लिखने से पहले विषय का दायरा समझें और संकेत-बिंदुओं को तार्किक क्रम में रखें।","points":["भूमिका: विषय का सीधा परिचय या समस्या का संदर्भ।","विस्तार: संकेत-बिंदुओं के आधार पर कारण, प्रभाव, उदाहरण और उपाय।","निष्कर्ष: मुख्य विचार का सार, सुझाव या सकारात्मक संदेश।","विषय-केंद्रित रहें; हर वाक्य मुख्य विषय से जुड़ा हो।","लगभग 120 शब्द; अनावश्यक लंबाई और दोहराव से बचें।"],"examples":["विषय “जल संरक्षण”: जल का महत्त्व → जल संकट → कारण → घर/समाज में बचत → सामूहिक जिम्मेदारी।","विषय “समय का सदुपयोग”: समय का मूल्य → विद्यार्थी जीवन → योजना → नियमितता → निष्कर्ष।"],"strategy":"लिखने से पहले 4–5 संकेत-बिंदु क्रम में लिख लें। हर बिंदु पर एक या दो वाक्य बनाएं और अंत में निष्कर्ष जोड़ें।"},{"part":"स्लाइड 2 • लेखन-कौशल","title":"अनुच्छेद: भाषा, प्रवाह और अंक बढ़ाने वाली बातें","summary":"अच्छा अनुच्छेद केवल सही जानकारी नहीं, बल्कि विचारों का सहज प्रवाह भी दिखाता है। वाक्य एक-दूसरे से जुड़े हों। कारण बताने के बाद प्रभाव, फिर समाधान लिखना स्वाभाविक क्रम है। उदाहरण तभी दें जब वे विषय को स्पष्ट करें।","points":["सरल, शुद्ध और स्पष्ट भाषा अपनाएँ।","एक ही बात अलग-अलग शब्दों में बार-बार न लिखें।","संकेत-बिंदुओं को छोड़ें नहीं; उन्हें अलग-अलग वाक्य में विस्तार दें।","विचारों के बीच उचित संबंध रखें—इसके अतिरिक्त, इसलिए, परिणामस्वरूप आदि।","विराम-चिह्न और वर्तनी की जाँच करें।"],"examples":["कमज़ोर: “जल बहुत जरूरी है। जल अच्छा है। जल बचाना चाहिए।”","बेहतर: “जल जीवन का आधार है। बढ़ती आबादी और अपव्यय के कारण जल-संकट गहरा रहा है; इसलिए वर्षा-जल संचयन और सीमित उपयोग आवश्यक हैं।”"],"strategy":"अंतिम 30 सेकंड में विषय से भटके वाक्य, दोहराव, वर्तनी और शब्द-सीमा जाँचें।"},{"part":"स्लाइड 3 • अभ्यास","title":"अनुच्छेद: परीक्षा अभ्यास और सामान्य गलतियाँ","summary":"प्रश्न में दिए संकेत-बिंदु उत्तर की दिशा बताते हैं, लेकिन उन्हें ज्यों-का-त्यों सूची की तरह लिखना पर्याप्त नहीं। उन्हें जोड़कर एक अनुच्छेद बनाना है। भूमिका बहुत लंबी न हो और निष्कर्ष अचानक समाप्त न हो।","points":["शीर्षक तभी दें जब प्रश्न/निर्देश में अपेक्षित हो।","बिंदुओं को वाक्यों में बदलें; केवल कॉमा लगाकर सूची न बनाएं।","व्यक्तिगत राय देते समय कारण या उदाहरण जोड़ें।","शब्द-सीमा के बहुत बाहर न जाएँ।","निष्कर्ष में नया असंबंधित विचार न लाएँ।"],"examples":["अभ्यास-विषय: “डिजिटल शिक्षा—सुविधाएँ, सावधानियाँ और संतुलित उपयोग।”","अभ्यास-विषय: “स्वच्छ विद्यालय—स्वास्थ्य, जिम्मेदारी और विद्यार्थी की भूमिका।”"],"strategy":"एक विषय पर 8–10 मिनट में लगभग 120 शब्द लिखें। फिर जाँचें कि भूमिका, सभी संकेत और निष्कर्ष शामिल हैं या नहीं।"}],"patra":[{"part":"स्लाइड 1 • प्रारूप","title":"पत्र लेखन: औपचारिक और अनौपचारिक पत्र","summary":"पत्र का प्रारूप और भाषा उसके प्राप्तकर्ता तथा उद्देश्य पर निर्भर करते हैं। औपचारिक पत्र अधिकारी, संस्था या संपादक को लिखा जाता है; इसमें विनम्र, स्पष्ट और तथ्यपरक भाषा होती है। अनौपचारिक पत्र मित्र या परिवार के सदस्य को लिखा जाता है; इसमें आत्मीय और सहज भाषा अपनाई जाती है। पाठ्यक्रम में लगभग 100 शब्दों का पत्र अपेक्षित है।","points":["औपचारिक पत्र: प्रेषक का पता, दिनांक, प्राप्तकर्ता का पद/पता, विषय, संबोधन, मुख्य भाग, समापन और नाम।","अनौपचारिक पत्र: पता, दिनांक, आत्मीय संबोधन, कुशल-क्षेम/भूमिका, मुख्य बात, शुभकामना और नाम।","औपचारिक पत्र में विषय-पंक्ति छोटी और स्पष्ट रखें।","मुख्य भाग को छोटे अनुच्छेदों में रखें।"],"examples":["औपचारिक: क्षेत्र की सफाई/पेयजल/सड़क समस्या पर अधिकारी को पत्र।","अनौपचारिक: मित्र को परीक्षा-तैयारी या स्वास्थ्य के बारे में पत्र।"],"strategy":"लिखने से पहले प्राप्तकर्ता, उद्देश्य और अपेक्षित कार्रवाई तय करें। उसी के अनुसार संबोधन और भाषा चुनें।"},{"part":"स्लाइड 2 • औपचारिक पत्र","title":"औपचारिक पत्र: मुख्य भाग कैसे लिखें?","summary":"औपचारिक पत्र में समस्या या अनुरोध को सीधे और सम्मानजनक ढंग से रखना चाहिए। पहले संदर्भ बताएं, फिर समस्या/तथ्य, उसके प्रभाव और अंत में अपेक्षित समाधान या कार्रवाई लिखें। आरोपात्मक या अत्यधिक भावुक भाषा से बचें।","points":["पहला अनुच्छेद: पत्र लिखने का उद्देश्य।","दूसरा अनुच्छेद: समस्या/स्थिति और उसके प्रभाव।","तीसरा अनुच्छेद: विनम्र अनुरोध और अपेक्षित कदम।","विषय में पूरे पत्र का उद्देश्य स्पष्ट हो।","अंत में “धन्यवाद” और “भवदीय/सधन्यवाद” जैसे उपयुक्त समापन का प्रयोग।"],"examples":["विषय: “मोहल्ले में नियमित कूड़ा-संग्रह की व्यवस्था कराने हेतु।”","मुख्य निवेदन: “अतः आपसे अनुरोध है कि नियमित सफाई और कूड़ा-संग्रह की व्यवस्था कराने की कृपा करें।”"],"strategy":"पत्र को पढ़कर देखें कि अधिकारी को समस्या, स्थान, प्रभाव और अपेक्षित कार्रवाई—चारों बातें स्पष्ट हैं या नहीं।"},{"part":"स्लाइड 3 • अनौपचारिक पत्र","title":"अनौपचारिक पत्र और सामान्य गलतियाँ","summary":"अनौपचारिक पत्र में अपनापन और स्वाभाविकता होनी चाहिए। फिर भी विचार क्रमबद्ध रहें। मित्र को सलाह देते समय आदेश देने के बजाय सहयोगी भाषा अपनाएँ। पत्र का मुख्य उद्देश्य स्पष्ट रहे और अनावश्यक कहानी न लिखें।","points":["संबोधन संबंध के अनुसार चुनें—प्रिय मित्र, पूज्य पिताजी आदि।","भाषा सरल, आत्मीय और स्वाभाविक रखें।","मुख्य बात के बाद शुभकामना/उत्तर की अपेक्षा लिख सकते हैं।","औपचारिक पत्र के कठोर पदनाम और विषय-पंक्ति अनौपचारिक पत्र में न डालें।","दोनों प्रकार के पत्रों में दिनांक, स्पष्ट लेखन और सही समापन का ध्यान रखें।"],"examples":["मित्र को परीक्षा की तैयारी पर सलाह: समय-सारणी, छोटे लक्ष्य, पुनरावृत्ति और पर्याप्त विश्राम।","परिवार के सदस्य को हालचाल: कुशल-क्षेम, मुख्य समाचार और स्नेहपूर्ण समापन।"],"strategy":"पत्र लिखने के बाद जाँचें कि भाषा प्राप्तकर्ता के अनुरूप है और दिए गए विषय का हर भाग पूरा हुआ है।"}],"email":[{"part":"स्लाइड 1 • स्ववृत्त","title":"स्ववृत्त लेखन: उद्देश्य और प्रारूप","summary":"स्ववृत्त किसी उपलब्ध रिक्ति या अवसर के लिए अपनी योग्यता और उपयुक्तता का संक्षिप्त, व्यवस्थित परिचय है। 2026-27 के हिंदी-अ पाठ्यक्रम में लगभग 80 शब्दों में स्ववृत्त लेखन शामिल है। इसमें केवल प्रासंगिक और सत्य जानकारी दें।","points":["शीर्षक: स्ववृत्त/बायोडाटा।","नाम और संपर्क विवरण।","शैक्षिक योग्यता—कक्षा/संस्थान/वर्ष जैसी आवश्यक जानकारी।","कौशल, अनुभव/प्रशिक्षण और उपलब्धियाँ।","रुचियाँ या अन्य विशेष योग्यता, यदि पद से संबंधित हों।","अंत में सत्यता और स्पष्टता बनाए रखें।"],"examples":["पुस्तकालय सहायक की रिक्ति: पढ़ने की रुचि, पुस्तक-संगठन, जिम्मेदारी और संचार-कौशल।","कंप्यूटर प्रशिक्षण की रिक्ति: संबंधित प्रशिक्षण, टाइपिंग/डिजिटल कौशल और शैक्षिक जानकारी।"],"strategy":"प्रश्न में दी गई रिक्ति को ध्यान से पढ़ें। उसी के अनुरूप कौशल चुनें; असंबंधित निजी विवरण या काल्पनिक अनुभव न लिखें।"},{"part":"स्लाइड 2 • ई-मेल","title":"औपचारिक ई-मेल: संरचना और भाषा","summary":"ई-मेल तेज और औपचारिक संचार का माध्यम है। लगभग 80 शब्दों में ई-मेल लिखते समय प्राप्तकर्ता, विषय, संबोधन, मुख्य संदेश और समापन स्पष्ट होना चाहिए। विषय-पंक्ति से ई-मेल का उद्देश्य तुरंत समझ आना चाहिए।","points":["To: प्राप्तकर्ता का ई-मेल/पद (प्रश्न में दिए अनुसार)।","Subject: संक्षिप्त और उद्देश्यपूर्ण विषय।","संबोधन: महोदय/महोदया या संबंधित व्यक्ति।","मुख्य भाग: उद्देश्य, आवश्यक तथ्य और अनुरोध।","समापन: धन्यवाद/सादर, नाम और आवश्यक विवरण।"],"examples":["विषय: “विद्यालय पुस्तकालय में संदर्भ-पुस्तकें उपलब्ध कराने हेतु अनुरोध।”","मुख्य संदेश: “कक्षा 10 के विद्यार्थियों के लिए हिंदी और विज्ञान की नवीन संदर्भ-पुस्तकों की आवश्यकता है। कृपया पुस्तकालय में इनकी व्यवस्था कराने का कष्ट करें।”"],"strategy":"ई-मेल में विषय खाली न छोड़ें। संदेश छोटा रखें और एक ही ई-मेल में कई असंबंधित बातें न जोड़ें।"},{"part":"स्लाइड 3 • अंतर और जाँच","title":"स्ववृत्त और ई-मेल: अंतर तथा जाँच","summary":"स्ववृत्त व्यक्ति की योग्यता का परिचय देता है, जबकि ई-मेल किसी उद्देश्य से भेजा गया संदेश है। दोनों में संक्षिप्तता जरूरी है, लेकिन उनकी संरचना अलग है। प्रश्न में “स्ववृत्त अथवा ई-मेल” दिया हो तो केवल मांगा गया विकल्प लिखें।","points":["स्ववृत्त में योग्यता/कौशल केंद्र में होते हैं।","ई-मेल में संचार का उद्देश्य और अनुरोध केंद्र में होता है।","स्ववृत्त में शीर्षक और व्यवस्थित विवरण दें।","ई-मेल में विषय, संबोधन और समापन न भूलें।","लगभग 80 शब्दों की सीमा का ध्यान रखें।"],"examples":["स्ववृत्त में “शैक्षिक योग्यता—कक्षा 10 में अध्ययनरत” जैसे सत्य विवरण।","ई-मेल में “कृपया कार्यक्रम की तिथि और पंजीकरण प्रक्रिया बताने का कष्ट करें।”"],"strategy":"अंतिम जाँच: क्या जानकारी प्रश्न से संबंधित है? क्या प्रारूप सही है? क्या भाषा विनम्र और स्पष्ट है?"}],"admessage":[{"part":"स्लाइड 1 • विज्ञापन","title":"विज्ञापन लेखन: आकर्षक और उपयोगी प्रस्तुति","summary":"विज्ञापन का उद्देश्य किसी वस्तु, सेवा, कार्यक्रम या अवसर की जानकारी कम शब्दों में आकर्षक ढंग से देना है। हिंदी-अ पाठ्यक्रम में लगभग 40 शब्दों का विज्ञापन अपेक्षित है। विज्ञापन में शीर्षक, मुख्य आकर्षण, आवश्यक तथ्य और संपर्क/स्थान की जानकारी होनी चाहिए।","points":["शीर्षक छोटा, ध्यान खींचने वाला और विषय से जुड़ा हो।","मुख्य जानकारी: क्या, कब, कहाँ और किसके लिए।","विशेषता/लाभ या आकर्षण स्पष्ट करें।","संपर्क विवरण तभी दें जब प्रश्न में उपलब्ध हो या अपेक्षित हो।","लगभग 40 शब्द; सजावट से अधिक जानकारी और स्पष्टता महत्त्वपूर्ण।"],"examples":["पुस्तक मेला: “पुस्तक प्रेमियों के लिए सुनहरा अवसर!” फिर तिथि, समय, स्थान और विशेष आकर्षण।","खोया-पाया विज्ञापन: वस्तु का विवरण, स्थान/समय और संपर्क का तरीका।"],"strategy":"पहले चार प्रश्नों के उत्तर सोचें—क्या, कब, कहाँ, किसके लिए। फिर 1 आकर्षक शीर्षक जोड़ें।"},{"part":"स्लाइड 2 • संदेश","title":"संदेश लेखन: किसे, क्यों और क्या बताना है?","summary":"संदेश किसी व्यक्ति तक जरूरी सूचना, शुभकामना या विशेष अवसर का संक्षिप्त संदेश पहुँचाता है। लगभग 40 शब्दों में मुख्य बात स्पष्ट होनी चाहिए। संदेश में प्राप्तकर्ता और प्रेषक की पहचान तथा अवसर के अनुरूप भाषा महत्त्वपूर्ण है।","points":["प्राप्तकर्ता/संबोधन स्पष्ट रखें।","मुख्य संदेश सीधे लिखें—सूचना, शुभकामना या बधाई।","भाषा अवसर के अनुसार आत्मीय और शिष्ट हो।","अंत में प्रेषक का नाम लिखें।","अनावश्यक भूमिका, लंबी व्याख्या और असंबंधित पंक्तियों से बचें।"],"examples":["बधाई संदेश: मित्र की प्रतियोगिता में सफलता पर शुभकामना।","सूचना संदेश: परिवार के सदस्य को बैठक का समय और स्थान बताना।"],"strategy":"संदेश लिखने से पहले उद्देश्य एक वाक्य में तय करें। फिर उसी को स्पष्ट, विनम्र और संक्षिप्त रूप में लिखें।"},{"part":"स्लाइड 3 • अंतर और जाँच","title":"विज्ञापन और संदेश: अंतर और अंतिम जाँच","summary":"विज्ञापन आम तौर पर अनेक लोगों का ध्यान आकर्षित करता है; संदेश किसी निश्चित व्यक्ति या समूह तक बात पहुँचाता है। विज्ञापन में आकर्षक शीर्षक और आवश्यक तथ्य उपयोगी हैं, जबकि संदेश में संबोधन और प्रेषक का नाम महत्त्वपूर्ण है।","points":["विज्ञापन: सार्वजनिक सूचना/प्रचार; शीर्षक और तथ्य प्रमुख।","संदेश: किसी प्राप्तकर्ता को संक्षिप्त सूचना/शुभकामना; संबोधन और प्रेषक प्रमुख।","दोनों में शब्द-सीमा का पालन करें।","काल्पनिक फोन नंबर या पता न बनाएं।","वर्तनी, तिथि, समय और स्थान जाँचें।"],"examples":["विज्ञापन: “विद्यालय विज्ञान प्रदर्शनी—दिनांक, समय, स्थान, प्रवेश।”","संदेश: “प्रिय मित्र, तुम्हारी सफलता पर हार्दिक बधाई। आगे भी ऐसे ही प्रगति करते रहो।”"],"strategy":"उत्तर के बाद शब्द गिनें और जाँचें कि सभी जरूरी तथ्य दिए हैं।"}]};
+const edufixLiteratureRevision = {"soordas":["सूरदास के पद — पात्र, भाव और काव्य-विशेषताएँ","इन पदों में गोपियों का कृष्ण के प्रति अनन्य प्रेम और विरह मुख्य है। कृष्ण के मथुरा चले जाने के बाद उद्धव उन्हें योग और ज्ञान का संदेश देते हैं। गोपियाँ इस उपदेश को अपने अनुभव से परखती हैं और बताती हैं कि प्रेम कोई ऐसा विषय नहीं जिसे तर्क से हटाया जा सके। वे उद्धव के ज्ञान पर व्यंग्य करती हैं और कृष्ण को अपने हृदय से अलग न कर पाने की बात कहती हैं।","गोपियाँ: कृष्ण के प्रति पूर्ण समर्पित, भावुक, तर्कशील और वाक्पटु।|उद्धव: ज्ञान और योग का संदेश लेकर आए हैं; गोपियों के प्रेम के सामने उनका तर्क प्रभावहीन रहता है।|मुख्य भाव: विरह, अनन्य प्रेम, भक्ति और व्यंग्य।|काव्य-विशेषता: ब्रजभाषा, संवाद शैली, दृष्टांत और प्रभावशाली व्यंग्य।","उत्तर में केवल “गोपियाँ दुखी हैं” न लिखें। बताइए कि उनका विरह किस कारण है और वे उद्धव के योग-संदेश को क्यों स्वीकार नहीं करतीं।"],"ramlakshman":["राम-लक्ष्मण-परशुराम संवाद — घटनाक्रम और चरित्र-चित्रण","शिवधनुष टूटने के बाद परशुराम सभा में आते हैं और क्रोध प्रकट करते हैं। लक्ष्मण उनके कठोर शब्दों का निर्भीक तथा व्यंग्यपूर्ण उत्तर देते हैं। इससे संवाद में तनाव और हास्य दोनों पैदा होते हैं। राम बार-बार विनम्रता से स्थिति को सँभालते हैं। तुलसीदास ने एक ही प्रसंग में तीन अलग स्वभावों को सामने रखा है—परशुराम का तेज और क्रोध, लक्ष्मण का साहस और वाक्पटुता, तथा राम का धैर्य और विनय।","प्रसंग: सीता-स्वयंवर के बाद शिवधनुष भंग होने पर विवाद।|परशुराम: पराक्रमी, स्वाभिमानी, क्रोधी और शिवधनुष के प्रति श्रद्धावान।|लक्ष्मण: निर्भीक, तेजस्वी, तर्कपूर्ण और व्यंग्य करने वाले।|राम: विनम्र, संयमी, धैर्यवान और विवाद शांत करने वाले।|काव्य-तत्त्व: संवाद-कौशल, वीर भाव, हास्य और व्यंग्य।","तुलनात्मक प्रश्न में तीनों पात्रों के गुण अलग-अलग लिखें। घटना का क्रम न बिगाड़ें और राम की विनम्रता को कमजोरी न बताएं।"],"aatmakathya":["आत्मकथ्य — कवि की मनःस्थिति और शीर्षक","कवि अपनी जीवन-कथा सार्वजनिक करने में संकोच अनुभव करता है। उसके मन में मधुर स्मृतियाँ भी हैं और ऐसी निजी पीड़ाएँ भी जिन्हें वह सबके सामने नहीं खोलना चाहता। वह अपने जीवन को असाधारण उपलब्धियों से भरा हुआ बताने के बजाय अपनी सीमाओं और अधूरे अनुभवों को स्वीकार करता है। कविता आत्मकथा लिखने की दुविधा के माध्यम से निजी जीवन, स्मृति, वेदना और आत्मसम्मान पर विचार करती है।","केंद्रीय द्वंद्व: अपने अनुभव व्यक्त करने की इच्छा और निजी भावनाएँ छिपाए रखने का संकोच।|स्मृति: अतीत के सुखद क्षण मन में बसे हुए हैं।|वेदना: जीवन की अधूरी इच्छाएँ और निजी पीड़ा कवि को संवेदनशील बनाती हैं।|शीर्षक: ‘आत्मकथ्य’ कवि के आत्मकथा लिखने के प्रश्न और उसकी दुविधा को व्यक्त करता है।|शैली: आत्मचिंतन, प्रतीकात्मकता और भावात्मक भाषा।","उत्तर में कविता को केवल आत्मकथा का सार न बनाएं। कवि आत्मकथा क्यों नहीं लिखना चाहता—इस दुविधा को केंद्र में रखें।"],"utsah":["उत्साह — प्रतीक, संदेश और काव्य-भाव","कवि बादलों को गरजने और बरसने के लिए पुकारता है। बादल प्रकृति में वर्षा लाने के साथ-साथ नई ऊर्जा, जागरण और परिवर्तन के प्रतीक बनते हैं। कवि चाहता है कि जड़ता और निराशा दूर हो तथा जीवन में नई चेतना आए। बादलों की गर्जना में ओज है और वर्षा में नवजीवन का संकेत। इसलिए कविता का संदेश केवल मौसम का वर्णन नहीं, बल्कि समाज और मनुष्य को सक्रिय बनाने का आह्वान है।","बादल: शक्ति, क्रांति, नवचेतना और परिवर्तन के प्रतीक।|गर्जना: सोई हुई चेतना को जगाने का संकेत।|वर्षा: जीवन, आशा और नई ऊर्जा का प्रतीक।|कविता का स्वर: ओजपूर्ण, प्रेरक और आह्वानात्मक।|कवि: सूर्यकांत त्रिपाठी ‘निराला’।","भावार्थ लिखते समय प्राकृतिक दृश्य और उसके प्रतीकात्मक अर्थ—दोनों बताएं। केवल बादल और वर्षा का वर्णन करने से उत्तर अधूरा रहेगा।"],"atnahirahi":["अट नहीं रही है — फागुन का सौंदर्य","कविता में फागुन के आगमन से प्रकृति में छाई रंगत, सुगंध, हरियाली और उल्लास का चित्रण है। पेड़-पौधे, फूल और हवा मिलकर ऐसा वातावरण बनाते हैं कि सौंदर्य मानो चारों ओर फैलकर समा नहीं पा रहा। कवि प्रकृति को बाहर से देखने के साथ उसे भीतर तक अनुभव करता है। कविता में दृश्य और गंध संबंधी बिंब प्रकृति को जीवंत बनाते हैं।","फागुन: ऋतु-सौंदर्य, उल्लास और नवजीवन का प्रतीक।|प्रकृति के रूप: फूल, पत्तियाँ, सुगंध, रंग और हवा।|‘अट नहीं रही’ का आशय: सौंदर्य और उमंग का अत्यधिक विस्तार।|काव्य-तत्त्व: बिंब-योजना, प्रकृति-चित्रण और मानवीय अनुभूति।","उत्तर में फागुन के सौंदर्य के दो-तीन ठोस रूप बताएं और फिर कवि की अनुभूति स्पष्ट करें।"],"danturit":["यह दंतुरित मुसकान — बाल-सुलभ निश्छलता","कविता में शिशु की नई-नई निकली दाँतों वाली मुसकान का प्रभाव दिखाया गया है। बच्चे की निश्छल मुसकान में बनावट या स्वार्थ नहीं है। वह आसपास के वातावरण में जीवन और अपनापन भर देती है। कवि इस मुसकान को ऐसी शक्ति के रूप में देखता है जो कठोर मन को भी कोमल बना सकती है। बच्चे की सहजता और जीवन की ताजगी कविता का मूल आकर्षण है।","दंतुरित मुसकान: शिशु की नई, निश्छल और सहज मुसकान।|बालक का प्रभाव: निराशा और कठोरता को कम कर जीवन में आनंद जगाना।|कविता का भाव: वात्सल्य, कोमलता, आशा और जीवन-विश्वास।|कवि: नागार्जुन; भाषा सरल, चित्रात्मक और आत्मीय।","कविता के उत्तर में बच्चे की मुसकान का प्रभाव समझाएं—केवल बच्चे के रूप का वर्णन पर्याप्त नहीं है।"],"fasal":["फसल — सामूहिक श्रम और प्रकृति का योगदान","कविता फसल को केवल किसान के श्रम का परिणाम नहीं मानती। मिट्टी, पानी, सूर्य का प्रकाश, हवा और अनेक प्राकृतिक तत्व मिलकर फसल को विकसित करते हैं। इसके साथ किसान और खेत में काम करने वाले लोगों का परिश्रम भी जुड़ा है। इस प्रकार फसल प्रकृति और मनुष्य के सहयोग का परिणाम है। कविता हमें भोजन के पीछे छिपे श्रम और प्रकृति के योगदान का सम्मान करना सिखाती है।","फसल: प्रकृति और मानवीय श्रम के संयुक्त प्रयास का परिणाम।|प्राकृतिक योगदान: मिट्टी, जल, सूर्य, हवा और ऋतु।|मानवीय योगदान: किसान, मजदूर और उनका परिश्रम।|मुख्य संदेश: अन्न का सम्मान, श्रम का सम्मान और प्रकृति के प्रति कृतज्ञता।","उत्तर में प्राकृतिक तत्वों और मानवीय श्रम—दोनों का उल्लेख करें। फसल को केवल किसान या केवल प्रकृति का परिणाम न बताएं।"],"sangatkar":["संगतकार — सहयोग का महत्त्व","संगतकार मुख्य गायक के साथ रहकर उसके गायन को सहारा देता है। वह स्वयं सामने आने की कोशिश नहीं करता, फिर भी प्रस्तुति को पूरा और प्रभावशाली बनाने में उसकी महत्त्वपूर्ण भूमिका होती है। कभी मुख्य गायक कठिनाई अनुभव करता है तो संगतकार स्वर और लय से उसे संभालता है। कविता ऐसे सहायक लोगों के योगदान को पहचानने और सम्मान देने का संदेश देती है जो सफलता के पीछे रहकर काम करते हैं।","मुख्य गायक: प्रस्तुति का केंद्र।|संगतकार: स्वर, लय और सहयोग से मुख्य गायक को सहारा देता है।|प्रतीकात्मक अर्थ: समाज में पर्दे के पीछे काम करने वाले सहयोगियों का महत्त्व।|मुख्य संदेश: सफलता सामूहिक प्रयास से बनती है; सहयोगी की भूमिका कम महत्त्वपूर्ण नहीं।","उत्तर में संगतकार को केवल वाद्य बजाने वाला न बताएं। उसकी मानसिक, कलात्मक और सहयोगी भूमिका भी समझाएं।"],"netaji":["नेताजी का चश्मा — प्रतीक और व्यंग्य","कहानी में कस्बे के चौराहे पर लगी नेताजी की मूर्ति और उस पर चश्मा लगाने वाले कैप्टन का प्रसंग देशभक्ति तथा सामाजिक संवेदना को सामने लाता है। कैप्टन साधारण व्यक्ति होते हुए भी नेताजी के प्रति सम्मान रखता है। उसकी मृत्यु के बाद मूर्ति पर चश्मा न होना कस्बे की उदासीनता दिखाता है, लेकिन बच्चों द्वारा मूर्ति पर सरकंडे का चश्मा लगाना आशा जगाता है।","कैप्टन: साधारण, भावुक और सच्ची देशभक्ति रखने वाला व्यक्ति।|चश्मा: सम्मान, स्मृति और देशभक्ति का प्रतीक।|बच्चे: संवेदना और भविष्य की आशा का संकेत।|व्यंग्य: दिखावे और वास्तविक देशप्रेम के अंतर पर चोट।|लेखक: स्वयं प्रकाश।","कैप्टन की बाहरी स्थिति पर नहीं, उसके भाव और कर्म पर ध्यान दें। अंत में बच्चों के कार्य का प्रतीकात्मक अर्थ अवश्य लिखें।"],"balgobin":["बालगोबिन भगत — जीवन-मूल्य और व्यक्तित्व","बालगोबिन भगत साधारण किसान होते हुए भी गहरी आध्यात्मिक चेतना, सादगी और संतुलित जीवन-दृष्टि रखते हैं। वे कबीर के विचारों से प्रभावित हैं और भजन-कीर्तन के माध्यम से अपने विश्वास को व्यक्त करते हैं। पुत्र की मृत्यु पर भी वे जीवन और मृत्यु को लेकर अपनी दार्शनिक समझ बनाए रखते हैं। वे सामाजिक रूढ़ियों से अलग सोचते हैं और अपनी पुत्रवधू के भविष्य के प्रति संवेदनशील निर्णय लेते हैं।","व्यक्तित्व: सरल, संतोषी, कबीरपंथी, श्रमशील और आस्थावान।|जीवन-दृष्टि: मृत्यु को जीवन-चक्र का हिस्सा मानना।|सामाजिक सोच: रूढ़ियों से ऊपर उठकर मानवीयता को महत्त्व देना।|संगीत: भजन उनके जीवन और साधना का अभिन्न हिस्सा है।","चरित्र-चित्रण में केवल धार्मिकता न लिखें; उनके व्यवहार, श्रम, सामाजिक दृष्टि और कठिन समय के धैर्य को भी जोड़ें।"],"lakhnavi":["लखनवी अंदाज़ — दिखावा और व्यंग्य","कहानी में नवाबी तहज़ीब और दिखावे की मानसिकता पर हल्का व्यंग्य किया गया है। रेलयात्रा के दौरान खीरे को लेकर नवाब साहब का व्यवहार उनकी बनावटी शान और नफ़ासत को दिखाता है। वे खाने की इच्छा होते हुए भी उसे खाने के बजाय सूँघकर फेंक देते हैं, मानो साधारण व्यवहार उनकी प्रतिष्ठा के विरुद्ध हो। लेखक इस घटना के माध्यम से वास्तविकता और दिखावे के बीच का अंतर उजागर करता है।","नवाब साहब: बनावटी शान, नफ़ासत और दिखावे से प्रभावित।|लेखक/कथावाचक: स्थिति को देखकर सूक्ष्म व्यंग्य करता है।|खीरा प्रसंग: नवाबी दिखावे और व्यवहार की असंगति का उदाहरण।|शैली: हास्य, व्यंग्य और सहज वर्णन।","उत्तर में घटना का क्रम संक्षेप में बताएं और फिर उसके पीछे छिपे व्यंग्य को स्पष्ट करें।"],"ekkahani":["एक कहानी यह भी — लेखिका का व्यक्तित्व-विकास","मन्नू भंडारी का आत्मकथात्मक अंश उनके बचपन, परिवार और व्यक्तित्व के निर्माण से जुड़ा है। पिता का प्रभाव, घर का वातावरण, स्वतंत्र विचारों की चाह और अपने निर्णय स्वयं लेने की आकांक्षा लेखिका के अनुभवों में दिखाई देती है। पाठ यह समझाता है कि व्यक्ति का व्यक्तित्व परिवार, सामाजिक परिस्थितियों और अपने अनुभवों के बीच विकसित होता है। लेखिका अपने जीवन को ईमानदारी से देखती हैं और अपने अनुभवों का विश्लेषण करती हैं।","रचना का स्वरूप: आत्मकथात्मक संस्मरण।|मुख्य विषय: बचपन, पारिवारिक प्रभाव, आत्मनिर्णय और व्यक्तित्व-विकास।|पिता का प्रभाव: विचारों और व्यवहार पर गहरी छाप।|लेखिका की दृष्टि: आत्मविश्लेषी, संवेदनशील और स्वतंत्रता की आकांक्षी।","उत्तर में पाठ की घटनाओं को लेखिका के व्यक्तित्व-विकास से जोड़ें। केवल घटनाओं की सूची न बनाएं।"],"naubat":["नौबतखाने में इबादत — कला, साधना और सांस्कृतिक एकता","पाठ उस्ताद बिस्मिल्लाह खाँ के जीवन और शहनाई के प्रति उनकी साधना को सामने लाता है। वे शहनाई को केवल वाद्य नहीं, बल्कि जीवन की इबादत मानते हैं। डुमराँव और बनारस से उनका गहरा संबंध, गंगा और मंदिरों का वातावरण तथा संगीत के प्रति समर्पण उनकी सांस्कृतिक जड़ों को दिखाते हैं। उनका जीवन भारतीय संस्कृति की साझी विरासत और कला के प्रति अनुशासन का उदाहरण है।","बिस्मिल्लाह खाँ: साधना, विनम्रता और संगीत-समर्पण के प्रतीक।|शहनाई: लोक-परंपरा से शास्त्रीय मंच तक पहुँची कला।|बनारस/गंगा: सांस्कृतिक और भावनात्मक जुड़ाव।|मुख्य संदेश: कला सीमाओं से ऊपर उठकर सांस्कृतिक एकता बनाती है।","उत्तर में शहनाई की साधना, बनारस से लगाव और सांस्कृतिक एकता—तीनों पहलू जोड़ें।"],"sanskriti":["संस्कृति — सभ्यता और संस्कृत मनुष्य","निबंध में लेखक संस्कृति और सभ्यता के अंतर पर विचार करता है। सभ्यता को बाहरी साधनों, सुविधाओं और व्यवहार से जोड़ा जा सकता है, जबकि संस्कृति मनुष्य की मौलिक खोज, विवेक, सृजनशीलता और मानवीय मूल्यों से जुड़ी है। लेखक न्यूटन जैसे खोजकर्ता का उदाहरण देकर बताता है कि नई खोज करने वाला व्यक्ति संस्कृति के विकास में योगदान देता है। केवल पूर्वजों से ज्ञान प्राप्त कर लेना पर्याप्त नहीं; उसे समझना और आगे बढ़ाना भी आवश्यक है।","संस्कृति: मौलिक चिंतन, खोज, विवेक और सृजनशीलता।|सभ्यता: बाहरी जीवन-पद्धति, साधन और सामाजिक व्यवहार।|संस्कृत व्यक्ति: जो अपनी बुद्धि और विवेक से नई खोज या मूल्यवान योगदान करे।|मुख्य संदेश: ज्ञान को केवल विरासत में पाना नहीं, उसे समझकर आगे बढ़ाना आवश्यक है।","संस्कृति और सभ्यता को समानार्थी न लिखें। उत्तर में दोनों का अंतर और लेखक का उदाहरण स्पष्ट रखें।"],"mata":["माता का अँचल — बाल-मनोविज्ञान और वात्सल्य","लेखक अपने बचपन की स्मृतियों में पिता के साथ बिताए समय, खेल-कूद और गाँव के वातावरण को याद करता है। पिता उसे प्यार करते हैं और उसके साथ मित्रवत रहते हैं। संकट या भय के समय बालक माँ के पास पहुँचता है; माँ का आँचल उसे सुरक्षा और निश्चिंतता देता है। इस तरह पाठ पिता के स्नेह और माँ की ममता दोनों को महत्त्व देता है, पर माँ का आँचल बच्चे के लिए भावनात्मक आश्रय बन जाता है।","बालक का नाम: तारकेश्वरनाथ; घर में उसे भोलानाथ कहा जाता है।|पिता: स्नेही, धार्मिक और बालक के साथ खेल में सहभागी।|माँ: ममता, सुरक्षा और भावनात्मक आश्रय का प्रतीक।|ग्रामीण जीवन: खेल, परिवार, पड़ोस और सामुदायिक वातावरण।|शैली: आत्मकथात्मक, स्मृतिपरक और बाल-मनोविज्ञान से युक्त।","माँ और पिता के स्नेह की तुलना करते समय किसी एक को कम न बताएं। दोनों की भूमिका अलग-अलग उदाहरणों से स्पष्ट करें।"],"sana":["साना-साना हाथ जोड़ि… — यात्रा और पर्यावरण","यह यात्रा-वृत्तांत सिक्किम के प्राकृतिक सौंदर्य, पहाड़ी जीवन और स्थानीय संस्कृति का अनुभव कराता है। लेखिका पर्वतीय रास्तों, बादलों, झरनों और हरियाली को देखती हैं। यात्रा के दौरान स्थानीय लोगों के श्रम, कठिन जीवन और प्रकृति के साथ उनके संबंध पर भी ध्यान देती हैं। पाठ केवल सुंदर दृश्यों का वर्णन नहीं करता; यह प्रकृति के प्रति संवेदनशीलता और पर्यावरण-संतुलन की आवश्यकता भी बताता है।","विधा: यात्रा-वृत्तांत।|प्राकृतिक दृश्य: पर्वत, बादल, झरने, हरियाली और कठिन रास्ते।|स्थानीय जीवन: परिश्रम, सादगी और प्रकृति से निकटता।|मुख्य संदेश: पर्यटन के साथ पर्यावरण और स्थानीय संस्कृति का सम्मान आवश्यक है।","उत्तर में दृश्य-वर्णन के साथ लेखिका की अनुभूति और पर्यावरण संबंधी विचार भी शामिल करें।"],"mainkyon":["मैं क्यों लिखता हूँ? — लेखन की भीतरी प्रेरणा","अज्ञेय लेखन के कारणों पर विचार करते हुए बताते हैं कि लिखना केवल प्रसिद्धि, पुरस्कार या बाहरी दबाव के लिए नहीं होता। लेखक के भीतर अनुभवों और संवेदनाओं को समझने तथा व्यक्त करने की आवश्यकता पैदा होती है। लेखन आत्म-अन्वेषण का माध्यम बनता है—लिखते हुए लेखक अपने अनुभव को अधिक स्पष्ट रूप से पहचानता है। पाठ सृजन, अभिव्यक्ति और आत्मबोध के संबंध को समझाता है।","भीतरी प्रेरणा: अनुभव, संवेदना और विचारों को व्यक्त करने की आवश्यकता।|आत्म-अन्वेषण: लिखते हुए स्वयं और अपने अनुभवों को समझना।|बाहरी कारण: प्रसिद्धि या दबाव को लेखन का एकमात्र आधार नहीं माना गया।|मुख्य विचार: सच्चा लेखन भीतर की अनुभूति से जन्म लेता है।","उत्तर में “क्यों लिखना” के अलग-अलग पहलू जोड़ें—अनुभव को समझना, अभिव्यक्ति और आत्मबोध।"]};
+
+// Replace brief grammar/writing notes with complete, multi-slide revision notes.
+Object.entries(edufixRevisionNotes).forEach(([id, slides])=>{
+ const ch=books.flatMap(b=>b.chapters).find(c=>c.id===id);
+ if(ch) ch.notes=slides;
+});
+// Add a second, chapter-specific revision slide to every literature chapter.
+Object.entries(edufixLiteratureRevision).forEach(([id,data])=>{
+ const ch=books.flatMap(b=>b.chapters).find(c=>c.id===id);
+ if(ch){
+  const [title,summary,rawPoints,strategy]=data;
+  ch.notes=ch.notes||[];
+  ch.notes.push({part:"तेज़ रिविज़न • पाठ की गहरी समझ",title,summary,points:rawPoints.split("|"),examples:[],strategy});
+ }
+});
+
+// Grammar question bank: focused on the exact four Hindi Course-A grammar areas.
+const edufixGrammarQuestions={
+ vakya:{short:[
+  "रचना के आधार पर वाक्य के तीनों भेदों के नाम लिखिए।",
+  "सरल वाक्य की पहचान उसकी रचना के आधार पर कैसे होती है?",
+  "संयुक्त वाक्य के दोनों उपवाक्यों की मुख्य विशेषता क्या है?",
+  "मिश्र वाक्य में प्रधान और आश्रित उपवाक्य का संबंध स्पष्ट कीजिए।",
+  "‘जो विद्यार्थी नियमित अभ्यास करता है, वह गलती कम करता है।’ वाक्य का भेद बताइए।",
+  "‘सूरज निकला और पक्षी चहकने लगे।’ वाक्य का भेद बताइए।",
+  "‘परिश्रम करने पर सफलता मिलती है।’ वाक्य का भेद बताइए।",
+  "वाक्य-रूपांतरण करते समय मूल अर्थ सुरक्षित रखना क्यों आवश्यक है?"
+ ],long:[
+  "सरल, संयुक्त और मिश्र वाक्य की पहचान उदाहरण सहित समझाइए।",
+  "‘जब वर्षा रुकी, तब बच्चे मैदान में गए।’ इसे सरल वाक्य में बदलिए।",
+  "‘वह बीमार था, इसलिए विद्यालय नहीं आया।’ इसे मिश्र वाक्य में बदलिए।",
+  "मिश्र वाक्य में प्रधान और आश्रित उपवाक्य पहचानने की विधि उदाहरण सहित लिखिए।",
+  "संयुक्त और मिश्र वाक्य में अंतर दो-दो उदाहरणों सहित स्पष्ट कीजिए।",
+  "‘मेहनत करो ताकि अच्छे परिणाम मिलें।’ वाक्य का भेद बताकर कारण लिखिए।",
+  "रचना के आधार पर वाक्य पहचानते समय केवल संयोजक शब्दों पर निर्भर क्यों नहीं रहना चाहिए?"
+ ],case:[
+  "‘जब घंटी बजी, विद्यार्थी कक्षा में पहुँचे।’ वाक्य का भेद बताकर इसे संयुक्त वाक्य में बदलिए।",
+  "‘रीना ने मेहनत की और वह सफल हुई।’ इसे मिश्र वाक्य में बदलकर लिखिए।",
+  "एक विद्यार्थी ने हर उस वाक्य को संयुक्त बताया जिसमें ‘और’ शब्द था। उसकी गलती उदाहरण सहित समझाइए।"
+ ]},
+ vachya:{short:[
+  "वाच्य किसे कहते हैं?",
+  "कर्तृवाच्य में किसकी प्रधानता होती है?",
+  "कर्मवाच्य की पहचान में ‘द्वारा’ और ‘जाना’ का क्या योगदान है?",
+  "भाववाच्य किसे कहते हैं? एक उदाहरण दीजिए।",
+  "‘शिक्षक ने पाठ समझाया।’ वाक्य का कर्मवाच्य बनाइए।",
+  "‘पत्र सीमा द्वारा लिखा गया।’ वाक्य का वाच्य पहचानिए।",
+  "अकर्मक क्रिया का सामान्य कर्मवाच्य क्यों नहीं बनता?",
+  "कर्मवाच्य में क्रिया का लिंग-वचन किसके अनुसार बदलता है?"
+ ],long:[
+  "कर्तृवाच्य, कर्मवाच्य और भाववाच्य की परिभाषा उदाहरण सहित लिखिए।",
+  "‘माली पौधों को सींचता है।’ वाक्य को कर्मवाच्य में बदलकर नियम स्पष्ट कीजिए।",
+  "‘कविता छात्रा द्वारा लिखी गई।’ इसे कर्तृवाच्य में बदलिए।",
+  "भाववाच्य और कर्मवाच्य में अंतर उदाहरण सहित समझाइए।",
+  "वाच्य परिवर्तन करते समय काल, लिंग और वचन की संगति क्यों आवश्यक है?",
+  "सकर्मक और अकर्मक क्रिया का वाच्य-परिवर्तन से क्या संबंध है?",
+  "वाच्य पहचानने की क्रमबद्ध विधि उदाहरण सहित लिखिए।"
+ ],case:[
+  "‘बच्चों द्वारा पौधे लगाए गए।’ वाच्य पहचानिए और कर्तृवाच्य में बदलिए।",
+  "‘मुझसे अब तेज चला नहीं जाता।’ वाच्य का भेद बताकर कारण लिखिए।",
+  "एक विद्यार्थी ने ‘पक्षी उड़ते हैं’ का कर्मवाच्य बनाने की कोशिश की। बताइए कि यह सामान्य रूप से क्यों संभव नहीं है।"
+ ]},
+ padparichay:{short:[
+  "पद और पद-परिचय में क्या अंतर है?",
+  "संज्ञा पद का परिचय देते समय किन व्याकरणिक बातों का उल्लेख किया जाता है?",
+  "सर्वनाम का पुरुष और वचन पहचानना क्यों आवश्यक है?",
+  "विशेषण का विशेष्य किसे कहते हैं?",
+  "‘वे धीरे-धीरे चलते हैं।’ ‘धीरे-धीरे’ का पद-भेद बताइए।",
+  "‘आज भारत में अनेक खिलाड़ी हैं।’ ‘आज’ का पद-भेद बताइए।",
+  "क्रिया का पद-परिचय देते समय काल के साथ और क्या देखना चाहिए?",
+  "अव्यय शब्दों की एक विशेषता लिखिए।"
+ ],long:[
+  "संज्ञा, सर्वनाम और विशेषण का पद-परिचय लिखने के आधार उदाहरण सहित समझाइए।",
+  "क्रिया और क्रिया-विशेषण के पद-परिचय में अंतर स्पष्ट कीजिए।",
+  "‘मेहनती विद्यार्थी समय पर अपना कार्य पूरा करते हैं।’ रेखांकित पदों के संभावित परिचय की विधि समझाइए।",
+  "पद-परिचय में पूरे वाक्य का संदर्भ क्यों आवश्यक है? उदाहरण सहित लिखिए।",
+  "पद-परिचय लिखने की चरणबद्ध विधि बताइए।",
+  "संबंधबोधक और समुच्चयबोधक अव्यय के कार्य उदाहरण सहित स्पष्ट कीजिए।",
+  "पद-परिचय में केवल पद-भेद लिख देना पर्याप्त क्यों नहीं होता?"
+ ],case:[
+  "‘वाह! आज भारत ने शानदार जीत हासिल की।’ ‘वाह’ और ‘आज’ का पद-परिचय दीजिए।",
+  "‘मेरी छोटी बहन सुंदर चित्र बनाती है।’ ‘छोटी’ और ‘सुंदर’ का पद-परिचय दीजिए।",
+  "‘वे कल पुस्तकालय जाएँगे।’ ‘वे’ और ‘जाएँगे’ का पद-परिचय लिखिए।"
+ ]},
+ alankar:{short:[
+  "उपमा अलंकार में तुलना किस प्रकार व्यक्त होती है?",
+  "रूपक अलंकार में उपमेय और उपमान का संबंध कैसा होता है?",
+  "उत्प्रेक्षा अलंकार में किस भाव की प्रधानता होती है?",
+  "अतिशयोक्ति अलंकार की पहचान क्या है?",
+  "मानवीकरण अलंकार किसे कहते हैं?",
+  "‘उसका मुख चंद्रमा के समान है।’ अलंकार पहचानिए।",
+  "‘हवा गुनगुना रही है।’ अलंकार पहचानिए।",
+  "उपमा और रूपक में एक मुख्य अंतर लिखिए।"
+ ],long:[
+  "उपमा, रूपक और उत्प्रेक्षा अलंकार में अंतर उदाहरण सहित स्पष्ट कीजिए।",
+  "अतिशयोक्ति और मानवीकरण अलंकार की परिभाषा तथा उदाहरण लिखिए।",
+  "पाँचों निर्धारित अलंकारों की पहचान के संकेत उदाहरण सहित समझाइए।",
+  "‘मानो धरती ने हरी चादर ओढ़ ली हो।’ उत्प्रेक्षा का भाव स्पष्ट कीजिए।",
+  "किसी काव्य-पंक्ति में अलंकार पहचानने के लिए अर्थ समझना क्यों आवश्यक है?",
+  "‘जीवन एक संग्राम है।’ में रूपक अलंकार का आधार स्पष्ट कीजिए।",
+  "‘उसकी आँखें कमल-सी हैं।’ में अलंकार का नाम और कारण लिखिए।"
+ ],case:[
+  "‘लहरें तट से बातें कर रही थीं।’ अलंकार पहचानकर कारण लिखिए।",
+  "‘उसकी पुकार से पर्वत काँप उठे।’ अलंकार पहचानिए और उसका प्रभाव बताइए।",
+  "‘मानो आकाश में दीपक जल उठे हों।’ अलंकार पहचानकर संकेत स्पष्ट कीजिए।"
+ ]}
+};
+Object.entries(edufixGrammarQuestions).forEach(([id,q])=>{
+ const ch=books.flatMap(b=>b.chapters).find(c=>c.id===id);
+ if(ch) ch.questions=q;
+});
+
+// PYQ-pattern practice is distinct from regular practice and follows the CBSE paper format.
+const edufixGrammarPYQ={
+ vakya:{short:["दिए गए वाक्य को सरल वाक्य में बदलिए: ‘जब सूरज निकला, तब अँधेरा दूर हुआ।’","वाक्य का भेद पहचानिए: ‘वह थका था, फिर भी काम करता रहा।’","रेखांकित आश्रित उपवाक्य का भेद बताइए: ‘मुझे पता है कि तुम सच बोल रहे हो।’","संयुक्त वाक्य में बदलिए: ‘वर्षा रुकने पर बच्चे बाहर आए।’","मिश्र वाक्य में बदलिए: ‘मेहनत करने वाला विद्यार्थी आगे बढ़ता है।’"],long:["पाँच वाक्यों में से चार के रचना-भेद पहचानने और रूपांतरण करने का अभ्यास कीजिए।","सरल, संयुक्त और मिश्र वाक्य के रूपांतरण में अर्थ-समानता बनाए रखने की विधि लिखिए.","दिए गए मिश्र वाक्य में प्रधान तथा आश्रित उपवाक्य अलग करके उनका संबंध स्पष्ट कीजिए।","एक ही भाव को सरल, संयुक्त और मिश्र—तीनों रूपों में लिखिए।"]},
+ vachya:{short:["कर्मवाच्य में बदलिए: ‘लेखिका ने कहानी लिखी।’","कर्तृवाच्य में बदलिए: ‘पौधे माली द्वारा लगाए गए।’","वाच्य पहचानिए: ‘बच्चों से अब बैठा नहीं जाता।’","वाच्य पहचानिए: ‘विद्यार्थी प्रश्न हल कर रहे हैं।’","कर्मवाच्य में बदलिए: ‘कर्मचारी ने फाइल जमा की।’"],long:["पाँच वाक्यों में से चार का वाच्य पहचानने/बदलने का अभ्यास कीजिए।","कर्तृवाच्य से कर्मवाच्य बनाते समय क्रिया के लिंग-वचन में होने वाले परिवर्तन समझाइए।","भाववाच्य की पहचान उदाहरण सहित कीजिए और उसे कर्मवाच्य से अलग बताइए।","सकर्मक और अकर्मक क्रिया के आधार पर वाच्य-परिवर्तन की सीमा स्पष्ट कीजिए।"]},
+ padparichay:{short:["‘आज भी भारत में अनेक प्रतिभाशाली विद्यार्थी हैं।’ ‘आज’ का पद-परिचय दीजिए।","‘यह पुस्तक मेरी बहन ने लिखी है।’ ‘मेरी’ का पद-परिचय दीजिए।","‘वर्षा के बाद धीरे-धीरे हरियाली बढ़ने लगी।’ ‘धीरे-धीरे’ का पद-परिचय दीजिए।","‘वाह! तुमने कठिन प्रश्न हल कर लिया।’ ‘वाह’ का पद-भेद बताइए।","‘वे कल प्रतियोगिता में भाग लेंगे।’ ‘लेंगे’ का पद-परिचय दीजिए।"],long:["पाँच वाक्यों में रेखांकित पदों का पूरा पद-परिचय लिखने का अभ्यास कीजिए।","संज्ञा, सर्वनाम, विशेषण और क्रिया के पद-परिचय में आवश्यक विवरण अलग-अलग लिखिए।","क्रिया-विशेषण तथा विस्मयादिबोधक अव्यय का पद-परिचय उदाहरण सहित दीजिए।","दिए गए वाक्य में रेखांकित पद की भूमिका पूरे वाक्य के संदर्भ में स्पष्ट कीजिए।"]},
+ alankar:{short:["‘लड़-लड़ करती बिजली, नाच रही है हवा।’ पंक्ति में अलंकार पहचानिए।","‘उसका मुख चंद्रमा-सा सुंदर है।’ अलंकार पहचानिए।","‘मानो आकाश में मोती बिखर गए हों।’ अलंकार पहचानिए।","रूपक अलंकार का एक मौलिक उदाहरण लिखिए।","उत्प्रेक्षा अलंकार का एक मौलिक उदाहरण लिखिए।"],long:["पाँच काव्य-पंक्तियों में से चार में अलंकार पहचानकर आधार लिखिए।","उपमा और रूपक में अंतर उदाहरण सहित स्पष्ट कीजिए।","अतिशयोक्ति और मानवीकरण की पहचान के लिए एक-एक उदाहरण दीजिए।","उत्प्रेक्षा में संभावना का भाव कैसे प्रकट होता है? उदाहरण सहित लिखिए।"]}
+};
+Object.entries(edufixGrammarPYQ).forEach(([id,q])=>{const ch=books.flatMap(b=>b.chapters).find(c=>c.id===id);if(ch)ch.pyq=q;});
+
+
+
+// ================================================================
+// EDUFIX CONTENT UPGRADE • Detailed chapter teaching + board-style writing
+// This block extends the existing page without changing its layout or navigation.
+// ================================================================
+const deepLiteratureSlides = {
+soordas:[
+ {part:"पाठ की गहरी समझ • पदों का क्रम",title:"सूरदास के पद — प्रसंग को क्रम से समझिए",summary:"इन पदों का केंद्र कृष्ण के मथुरा चले जाने के बाद ब्रज में रह गई गोपियों का विरह है। कृष्ण के मित्र उद्धव ब्रज पहुँचते हैं और गोपियों को योग, ज्ञान तथा मन को नियंत्रित करने का संदेश देते हैं। गोपियाँ इस उपदेश को अपने अनुभव से परखती हैं। उनके लिए कृष्ण कोई दूर का विचार नहीं, बल्कि जीवन का आत्मीय हिस्सा हैं। इसलिए वे उद्धव को समझाती हैं कि प्रेम को केवल उपदेश देकर समाप्त नहीं किया जा सकता। पदों में गोपियों की पीड़ा के साथ उनकी बुद्धिमत्ता और वाक्पटुता भी दिखाई देती है।",points:["कृष्ण के वियोग से गोपियाँ व्याकुल हैं; यही संवाद की पृष्ठभूमि है।","उद्धव का संदेश ज्ञान और योग पर आधारित है, जबकि गोपियों का अनुभव प्रेम और भक्ति पर आधारित है।","गोपियाँ उद्धव के तर्कों का उत्तर उदाहरण, व्यंग्य और भावनात्मक तर्क से देती हैं।","भ्रमर-प्रसंग में भौंरे को माध्यम बनाकर गोपियों की शिकायत और विरह व्यक्त होता है।","पदों का मूल संघर्ष ज्ञान बनाम प्रेम नहीं, बल्कि अनुभवहीन उपदेश और सच्चे भाव-अनुभव का अंतर है।"],examples:["उत्तर बनाते समय लिखें: कृष्ण-वियोग → उद्धव का उपदेश → गोपियों का प्रत्युत्तर → प्रेम की श्रेष्ठता का भाव।"],strategy:"किसी भी प्रश्न में गोपियों को केवल रोती हुई पात्र न बताएं। उनके तर्क, व्यंग्य, कृष्ण के प्रति समर्पण और उद्धव के संदेश को अस्वीकार करने का कारण भी समझाएँ।"},
+ {part:"काव्य-सौंदर्य • भाषा और भाव",title:"सूरदास के पद — भाव, भाषा और काव्य-विशेषताएँ",summary:"सूरदास ने ब्रजभाषा की मधुरता और संवाद शैली के माध्यम से गोपियों के मन की बात प्रभावशाली बनाई है। गोपियों के कथन में कहीं विनोद है, कहीं तीखा व्यंग्य और कहीं गहरा विरह। वे उद्धव के ज्ञान को इसलिए चुनौती देती हैं क्योंकि वह उनके निजी प्रेम-अनुभव को नहीं समझता। कविता में भक्ति का अर्थ केवल पूजा नहीं, बल्कि प्रिय के प्रति पूर्ण भावनात्मक समर्पण है।",points:["मुख्य भाव: विरह, अनन्य प्रेम, भक्ति और व्यंग्य।","भाषा: ब्रजभाषा; इसमें लोक-जीवन की सहजता और मिठास है।","शैली: संवादात्मक; गोपियों के कथन से उनका स्वभाव सामने आता है।","गोपियों की वाणी में तर्क और भाव दोनों हैं; इसलिए वे प्रभावशाली लगती हैं।","कविता का संदेश: सच्चे प्रेम और अनुभव को केवल बौद्धिक उपदेश से नहीं समझा जा सकता।"],examples:["चरित्र-आधारित उत्तर: गोपियाँ प्रेमनिष्ठ, स्पष्ट वक्ता, तर्कशील और व्यंग्य-कुशल हैं।"],strategy:"भावार्थ लिखते समय पंक्ति का सीधा अर्थ, गोपियों की मनःस्थिति और उससे निकलने वाला भाव—इन तीनों को जोड़ें।"}
+],
+ramlakshman:[
+ {part:"प्रसंग का विस्तार • घटनाक्रम",title:"राम-लक्ष्मण-परशुराम संवाद — पूरा प्रसंग समझिए",summary:"सीता-स्वयंवर में श्रीराम शिवधनुष उठाकर उसकी प्रत्यंचा चढ़ाने का प्रयास करते हैं और धनुष टूट जाता है। धनुष टूटने की आवाज़ सुनकर परशुराम सभा में पहुँचते हैं। वे इसे अपने आराध्य शिव के धनुष का अपमान मानते हैं और क्रोध में प्रश्न करते हैं कि धनुष किसने तोड़ा। लक्ष्मण उनके क्रोध और कठोर भाषा का व्यंग्यपूर्ण उत्तर देते हैं। इससे विवाद बढ़ता है। श्रीराम बार-बार विनम्रता से बात करके स्थिति को शांत करने का प्रयास करते हैं। संवाद के माध्यम से तीनों के स्वभाव और मर्यादा का अंतर स्पष्ट होता है।",points:["प्रारंभ: धनुष टूटने पर परशुराम का सभा में आगमन।","मध्य: परशुराम का क्रोध, लक्ष्मण के निर्भीक और व्यंग्यपूर्ण उत्तर।","तनाव: लक्ष्मण के तर्क परशुराम के क्रोध को और भड़काते हैं।","समाधान का प्रयास: राम विनम्रता और धैर्य से संवाद करते हैं।","पूरा प्रसंग नाटकीय संवाद के रूप में आगे बढ़ता है।"],examples:["घटना-क्रम वाले उत्तर में धनुष-भंग, परशुराम का क्रोध, लक्ष्मण का प्रत्युत्तर और राम की विनम्रता इसी क्रम में लिखें।"],strategy:"प्रश्न यदि ‘संवाद का प्रभाव’ पूछे तो केवल घटना न लिखें; संवाद से उत्पन्न हास्य, व्यंग्य, तनाव और पात्रों का स्वभाव भी बताएं।"},
+ {part:"पात्र और काव्य-शैली",title:"तीनों पात्रों का स्वभाव और संवाद की विशेषता",summary:"परशुराम पराक्रमी, स्वाभिमानी और शीघ्र क्रोधित होने वाले हैं। लक्ष्मण साहसी, तेजस्वी, स्पष्ट वक्ता और व्यंग्य करने में कुशल हैं। श्रीराम विनम्र, धैर्यवान और मर्यादा का पालन करने वाले हैं। तुलसीदास ने इन अलग-अलग स्वभावों को संवादों के माध्यम से उभारा है। लक्ष्मण और परशुराम के बीच तीखे वाक्य हास्य और व्यंग्य पैदा करते हैं, जबकि राम की विनम्रता प्रसंग को संतुलित करती है।",points:["राम: विनम्रता, संयम, धैर्य और मर्यादा।","लक्ष्मण: निर्भीकता, तेज, तर्कशीलता और व्यंग्य।","परशुराम: पराक्रम, स्वाभिमान, क्रोध और शिव के प्रति श्रद्धा।","भाषा में ओज, व्यंग्य, संवाद-कौशल और नाटकीयता है।","एक ही घटना पर तीनों की अलग प्रतिक्रिया उनके चरित्र को उजागर करती है।"],examples:["तुलनात्मक उत्तर में प्रत्येक पात्र का गुण लिखकर उसी प्रसंग से उसका प्रमाण दें।"],strategy:"राम की विनम्रता को डर या कमजोरी न लिखें। लक्ष्मण के व्यंग्य और परशुराम के क्रोध का कारण भी स्पष्ट करें।"}
+],
+aatmakathya:[
+ {part:"कविता की व्याख्या • कवि की दुविधा",title:"आत्मकथ्य — कवि आत्मकथा लिखने से क्यों हिचकता है?",summary:"जयशंकर प्रसाद की कविता में कवि से अपनी जीवन-कथा लिखने की अपेक्षा की जा रही है, लेकिन वह इसके लिए सहज नहीं है। उसे लगता है कि उसका जीवन ऐसी बड़ी उपलब्धियों से भरा नहीं है जिन्हें आत्मकथा बनाकर प्रस्तुत किया जाए। साथ ही उसके जीवन में कुछ निजी स्मृतियाँ और पीड़ाएँ हैं जिन्हें वह सार्वजनिक नहीं करना चाहता। इस प्रकार उसके मन में अभिव्यक्ति की इच्छा और निजी भावनाओं को छिपाए रखने का संकोच—दोनों साथ मौजूद हैं।",points:["कवि आत्मकथा लिखने के प्रश्न पर आत्मसंकोच अनुभव करता है।","वह अपने जीवन को असाधारण उपलब्धियों से भरा हुआ बताने से बचता है।","अतीत की मधुर स्मृतियाँ उसके मन में हैं, पर उनसे जुड़ी पीड़ा भी है।","निजी अनुभवों को सार्वजनिक करने की दुविधा कविता का केंद्रीय तनाव है।","कवि की विनम्रता और संवेदनशीलता उसके कथन में दिखाई देती है।"],examples:["यदि प्रश्न शीर्षक की सार्थकता पूछे, तो बताएं कि पूरी कविता आत्मकथा लिखने की इच्छा, संकोच और कारणों पर केंद्रित है।"],strategy:"उत्तर में यह न लिखें कि कवि के जीवन में कुछ हुआ ही नहीं। सही बात यह है कि वह निजी अनुभवों को सार्वजनिक करने और आत्मप्रशंसा से बचना चाहता है।"},
+ {part:"भाव और काव्य-विशेषताएँ",title:"आत्मकथ्य — स्मृति, पीड़ा और आत्मचिंतन",summary:"कविता में अतीत की यादें केवल सुखद नहीं हैं; वे अधूरी इच्छाओं और जीवन की कसक से भी जुड़ी हैं। कवि अपने मन की बात कहने में सावधानी बरतता है, क्योंकि निजी पीड़ा को सबके सामने खोलना उसे उचित नहीं लगता। कविता आत्मकथा के बहाने मनुष्य के निजी संसार, आत्मसम्मान और स्मृति की जटिलता को सामने लाती है।",points:["मुख्य भाव: आत्मसंकोच, स्मृति, निजी पीड़ा और आत्मचिंतन।","कवि आत्मप्रशंसा या कृत्रिम महानता का प्रदर्शन नहीं करता।","अतीत की यादें वर्तमान मनःस्थिति को प्रभावित करती हैं।","भाषा भावपूर्ण और आत्मचिंतन प्रधान है।","कविता पाठक को सोचने पर मजबूर करती है कि हर निजी अनुभव सार्वजनिक करना आवश्यक नहीं।"],examples:["केंद्रीय भाव के उत्तर में ‘अभिव्यक्ति बनाम निजता’ का द्वंद्व अवश्य समझाएँ।"],strategy:"कविता का उत्तर लिखते समय कवि की मनःस्थिति बताएं; केवल ‘कवि आत्मकथा नहीं लिखना चाहता’ लिखकर उत्तर समाप्त न करें।"}
+],
+utsah:[
+ {part:"कविता का विस्तार • प्रतीक",title:"उत्साह — बादलों का आह्वान और उसका अर्थ",summary:"निराला बादलों को पुकारते हैं कि वे गरजें और बरसें। बाहरी रूप से यह वर्षा ऋतु का दृश्य है, लेकिन कविता का अर्थ इससे व्यापक है। बादल नई शक्ति, ऊर्जा और परिवर्तन के प्रतीक बनते हैं। धरती की तपन दूर करने वाली वर्षा को कवि जीवन में नई चेतना लाने वाली शक्ति के रूप में देखता है। इसीलिए बादलों का आह्वान जड़ता और निराशा को हटाकर नया उत्साह जगाने का आह्वान भी है।",points:["बादल केवल प्राकृतिक वस्तु नहीं, परिवर्तन और नवचेतना के प्रतीक हैं।","गर्जना में शक्ति और जागरण का संकेत है।","वर्षा से धरती को राहत और जीवन मिलता है।","कवि समाज और मनुष्य में नई ऊर्जा चाहता है।","कविता का स्वर ओजपूर्ण, प्रेरक और आह्वानात्मक है।"],examples:["प्रतीक का प्रश्न आए तो ‘बादल = नई चेतना/परिवर्तन’ और ‘वर्षा = नवजीवन/राहत’ का संबंध समझाएँ।"],strategy:"प्रकृति-वर्णन और सामाजिक अर्थ दोनों लिखें। केवल बादलों के गरजने-बरसने का वर्णन करने से उत्तर अधूरा रहेगा।"},
+ {part:"काव्य-विशेषताएँ • संदेश",title:"उत्साह — भाषा, भाव और संदेश",summary:"कविता में संबोधन और आह्वान की शैली है। कवि बादलों से सीधे बात करता है, जिससे कविता में गति और ऊर्जा आती है। बादलों की गर्जना और वर्षा के चित्र मन में शक्ति तथा ताजगी का अनुभव कराते हैं। कविता का व्यापक संदेश है कि जीवन में ठहराव और निराशा के स्थान पर नई ऊर्जा, साहस और परिवर्तन का स्वागत होना चाहिए।",points:["कवि: सूर्यकांत त्रिपाठी ‘निराला’।","शैली: आह्वानात्मक और ओजपूर्ण।","प्रमुख भाव: उत्साह, नवजीवन, क्रांति और आशा।","प्रकृति के माध्यम से सामाजिक तथा मानसिक परिवर्तन का संकेत मिलता है।","शीर्षक कविता के ऊर्जा-भरे स्वर को व्यक्त करता है।"],examples:["शीर्षक की सार्थकता: बादलों के आह्वान से नई शक्ति और उत्साह जगाने का भाव प्रकट होता है।"],strategy:"किसी भी उत्तर में कवि का उद्देश्य, बादलों का प्रतीकात्मक अर्थ और कविता का प्रेरक संदेश जोड़ें।"}
+],
+atnahirahi:[
+ {part:"कविता का विस्तार • फागुन का दृश्य",title:"अट नहीं रही है — फागुन की सुंदरता का अनुभव",summary:"निराला की कविता में फागुन के आने से प्रकृति में असाधारण उल्लास दिखाई देता है। पेड़ों पर नई छटा, फूलों की रंगत, हवा में सुगंध और चारों ओर फैली हरियाली वातावरण को आनंदमय बना देती है। कवि को लगता है कि प्रकृति का सौंदर्य किसी एक स्थान में सीमित नहीं रह पा रहा; वह हर दिशा में फैल रहा है। इसी अनुभूति को ‘अट नहीं रही है’ शीर्षक में व्यक्त किया गया है।",points:["फागुन प्रकृति के नव-सौंदर्य और उमंग का समय है।","रंग, सुगंध, हरियाली और हवा मिलकर वातावरण को जीवंत बनाते हैं।","कवि प्रकृति की सुंदरता को अपनी आँखों और संवेदना से अनुभव करता है।","सुंदरता के असीम विस्तार को शीर्षक में व्यक्त किया गया है।","कविता प्रकृति के प्रति आनंद और संवेदनशीलता जगाती है।"],examples:["केंद्रीय भाव में फागुन के सौंदर्य के साथ कवि की आनंदमयी अनुभूति भी लिखें।"],strategy:"उत्तर में प्रकृति के अलग-अलग रूपों को गिनाने के साथ यह बताएं कि वे कवि के मन पर क्या प्रभाव डालते हैं।"},
+ {part:"काव्य-भाषा • बिंब और मानवीकरण",title:"अट नहीं रही है — बिंब, भाषा और काव्य-सौंदर्य",summary:"कवि ने प्रकृति को केवल सूचना की तरह नहीं बताया, बल्कि ऐसे दृश्य और संवेदनात्मक चित्र बनाए हैं जिन्हें पाठक अनुभव कर सकता है। रंग और रूप से दृश्य बिंब बनते हैं, जबकि सुगंध का उल्लेख घ्राण-बिंब का अनुभव कराता है। प्रकृति को जीवंत रूप में देखने से कविता में मानवीय संवेदना भी जुड़ती है।",points:["दृश्य बिंब: फूल, हरियाली और प्रकृति की रंगत का अनुभव।","घ्राण बिंब: फागुन की सुगंध का अनुभव।","भाषा चित्रात्मक और भावपूर्ण है।","प्रकृति का सौंदर्य कवि के मन में उमंग और आनंद भरता है।","कविता में प्रकृति और मनुष्य की संवेदना का सुंदर संबंध है।"],examples:["यदि बिंब पूछा जाए, तो बताएं कि पाठक के मन में कौन-सा दृश्य या संवेदना उभरती है।"],strategy:"काव्य-सौंदर्य के उत्तर में बिंब का नाम लिखकर उसका प्रभाव भी बताएं; केवल तकनीकी शब्द लिखना पर्याप्त नहीं।"}
+],
+danturit:[
+ {part:"कविता की व्याख्या • शिशु की मुसकान",title:"यह दंतुरित मुसकान — एक मुसकान का गहरा प्रभाव",summary:"‘दंतुरित’ का अर्थ है छोटे-छोटे नए दाँतों से युक्त। कविता में शिशु की नई दाँतों वाली निश्छल मुसकान कवि को आकर्षित करती है। बच्चे की सहज मुसकान में कोई बनावट या स्वार्थ नहीं है। वह आसपास के उदास या कठोर मन को भी कोमल बना सकती है। कवि इस मुसकान में जीवन की ताजगी, मासूमियत और आशा का अनुभव करता है।",points:["दंतुरित मुसकान शिशु की नई दाँतों वाली मुसकान है।","बच्चे की मुसकान स्वाभाविक, निश्छल और निष्कपट है।","उसकी मुसकान से वातावरण में कोमलता और आनंद आता है।","कवि बच्चे में जीवन की नई ऊर्जा और आशा देखता है।","कविता में वात्सल्य और मानवीय संवेदना प्रमुख हैं।"],examples:["शब्दार्थ: दंतुरित = नए/छोटे दाँत निकले हुए।"],strategy:"उत्तर में बच्चे की मुसकान का वर्णन करने के बाद उसका कवि और वातावरण पर प्रभाव अवश्य लिखें।"},
+ {part:"भाव और काव्य-विशेषताएँ",title:"यह दंतुरित मुसकान — वात्सल्य और जीवन-दृष्टि",summary:"कवि बच्चे को केवल सुंदर दृश्य के रूप में नहीं देखता; वह उसकी उपस्थिति में जीवन की सहजता और भविष्य की संभावना अनुभव करता है। बच्चे की मुसकान वयस्क जीवन की थकान और कठोरता को कम करती है। कविता में वात्सल्य का भाव इसलिए प्रभावशाली है क्योंकि कवि बच्चे की छोटी-सी अभिव्यक्ति में बहुत बड़ा मानवीय अर्थ खोजता है।",points:["मुख्य रस/भाव: वात्सल्य और स्नेह।","शिशु की मासूमियत जीवन में ताजगी का प्रतीक है।","कवि की दृष्टि संवेदनशील और प्रेमपूर्ण है।","भाषा सरल, चित्रात्मक और भावपूर्ण है।","कविता का संदेश: जीवन की छोटी सहज खुशियाँ भी मनुष्य को बदल सकती हैं।"],examples:["चरित्र/भाव प्रश्न में शिशु की निश्छलता और कवि के वात्सल्य को अलग-अलग स्पष्ट करें।"],strategy:"उत्तर में ‘मासूम मुसकान’ और ‘जीवन में आशा’ के संबंध को समझाएँ; केवल बच्चे की सुंदरता लिखना पर्याप्त नहीं।"}
+],
+fasal:[
+ {part:"कविता का विस्तार • फसल कैसे बनती है",title:"फसल — प्रकृति और श्रम का सामूहिक परिणाम",summary:"नागार्जुन की कविता फसल को केवल किसान की मेहनत का परिणाम नहीं मानती। फसल बनने में मिट्टी, पानी, धूप, हवा, बीज, खेत और किसान का श्रम—सभी का योगदान होता है। प्रकृति के अनेक तत्व मिलकर पौधे को बढ़ाते हैं और किसान उसकी देखभाल करता है। इस तरह फसल सामूहिक सहयोग और प्रकृति-मानव के संबंध का प्रतीक बन जाती है।",points:["मिट्टी पौधे को आधार और पोषक तत्व देती है।","पानी और धूप पौधे के विकास के लिए आवश्यक हैं।","हवा और प्राकृतिक परिस्थितियाँ भी फसल के बढ़ने में योगदान देती हैं।","बीज से पौधा बनने और फसल तैयार होने तक किसान निरंतर श्रम करता है।","फसल अनेक प्राकृतिक शक्तियों और मानवीय परिश्रम का संयुक्त परिणाम है।"],examples:["उत्तर में प्रकृति के योगदान और किसान के श्रम को अलग-अलग बताकर अंत में उनका संबंध जोड़ें।"],strategy:"फसल को केवल अनाज न बताएं; कविता में उसका सामूहिक सृजन और प्रकृति के प्रति कृतज्ञता का भाव मुख्य है।"},
+ {part:"काव्य-संदेश • सामूहिकता",title:"फसल — कविता का संदेश और भाषा",summary:"कविता पाठक को यह समझाती है कि मनुष्य प्रकृति से अलग होकर उत्पादन नहीं कर सकता। किसान का श्रम अत्यंत महत्त्वपूर्ण है, लेकिन वह मिट्टी, पानी, धूप और अन्य प्राकृतिक तत्वों के सहयोग से ही सफल होता है। इस दृष्टि से फसल पर किसी एक का अकेला अधिकार नहीं, बल्कि उसमें अनेक शक्तियों का योगदान है।",points:["मुख्य विचार: सहयोग, परिश्रम और प्रकृति के प्रति कृतज्ञता।","किसान का श्रम फसल को आकार देता है।","प्रकृति के संसाधनों का सम्मान और संरक्षण आवश्यक है।","कविता सामूहिकता की भावना विकसित करती है।","भाषा सरल होते हुए भी विचारप्रधान और प्रभावशाली है।"],examples:["यदि पूछा जाए कि फसल किसका परिणाम है, तो प्रकृति के तत्वों और किसान के श्रम—दोनों का उल्लेख करें।"],strategy:"चार या पाँच अंकों के उत्तर में कम-से-कम चार अलग योगदान लिखें और निष्कर्ष में सामूहिकता का भाव स्पष्ट करें।"}
+],
+sangatkar:[
+ {part:"कविता की व्याख्या • संगतकार की भूमिका",title:"संगतकार — मुख्य गायक के पीछे छिपा सहयोग",summary:"संगीत-प्रस्तुति में मुख्य गायक सबसे अधिक दिखाई देता है, लेकिन उसकी प्रस्तुति को सँभालने में संगतकार का महत्त्वपूर्ण योगदान होता है। संगतकार स्वर, लय और ताल से मुख्य गायक को सहारा देता है। कभी मुख्य गायक की आवाज़ कमजोर पड़ने पर वह उसे संभालता है, लेकिन अपनी आवाज़ को इतना आगे नहीं लाता कि मुख्य गायक की भूमिका दब जाए। इस सहयोग में कला, अनुशासन और विनम्रता का मेल दिखाई देता है।",points:["संगतकार मुख्य गायक का सहयोगी होता है।","वह प्रस्तुति की लय और निरंतरता बनाए रखने में मदद करता है।","मुख्य गायक की आवाज़ कमजोर पड़ने पर वह सहारा देता है।","वह अपनी भूमिका को मुख्य कलाकार से आगे नहीं रखता।","उसका योगदान प्रस्तुति की सफलता के लिए आवश्यक है।"],examples:["संगतकार की भूमिका को ‘सहयोगी शक्ति’ के रूप में समझें, न कि केवल पृष्ठभूमि में बजाने वाले व्यक्ति के रूप में।"],strategy:"उत्तर में संगीत की वास्तविक भूमिका और उसके व्यापक सामाजिक प्रतीक—दोनों को जोड़ें।"},
+ {part:"प्रतीक और सामाजिक संदेश",title:"संगतकार — समाज के अनदेखे सहयोगियों का प्रतीक",summary:"कविता में संगतकार उन लोगों का प्रतीक भी है जो किसी बड़े कार्य की सफलता में महत्त्वपूर्ण योगदान देते हैं, लेकिन स्वयं प्रसिद्धि के केंद्र में नहीं आते। परिवार, समाज, कला और संस्थाओं में अनेक लोग पर्दे के पीछे रहकर दूसरों को आगे बढ़ाते हैं। कवि ऐसे सहयोगियों के श्रम और संवेदना को पहचानने की दृष्टि देता है।",points:["संगतकार विनम्रता और सहयोग का प्रतीक है।","मुख्य कलाकार की सफलता में सहायक कलाकारों का योगदान भी शामिल होता है।","समाज में अनेक गुमनाम लोग दूसरों की उपलब्धियों का आधार बनते हैं।","कविता प्रसिद्धि से अधिक सामूहिक प्रयास का महत्त्व बताती है।","कवि अनदेखे श्रम का सम्मान करने का संदेश देता है।"],examples:["सामाजिक संदेश के उत्तर में परिवार, टीम या समूह के सहयोगियों का उदाहरण दे सकते हैं।"],strategy:"संगतकार को सीधे ‘कम प्रतिभाशाली’ न लिखें। उसकी भूमिका अलग है—वह अपनी कला से मुख्य प्रस्तुति को मजबूत बनाता है।"}
+],
+netaji:[
+ {part:"कहानी का घटनाक्रम • आरंभ से अंत तक",title:"नेताजी का चश्मा — कहानी पूरी तरह समझिए",summary:"कस्बे के चौराहे पर नेताजी की मूर्ति लगी है। हालदार साहब जब वहाँ से गुजरते हैं तो मूर्ति पर लगे चश्मे को देखकर ध्यान देते हैं कि चश्मा बदलता रहता है। वे पानवाले से इसका कारण पूछते हैं। पानवाला बताता है कि कैप्टन नाम का एक साधारण व्यक्ति मूर्ति पर चश्मा लगाता था। कैप्टन की मृत्यु के बाद मूर्ति पर चश्मा नहीं रहता, जिससे हालदार साहब उदास होते हैं। अंत में बच्चों द्वारा मूर्ति पर सरकंडे का चश्मा लगाया जाना उन्हें आशा देता है कि देशप्रेम की भावना नई पीढ़ी में भी जीवित है।",points:["हालदार साहब मूर्ति पर बदलते चश्मे को देखकर जिज्ञासु होते हैं।","पानवाला कैप्टन के बारे में बताता है, जो मूर्ति पर चश्मा लगाता था।","कैप्टन साधारण और आर्थिक रूप से कमजोर होते हुए भी देशभक्ति से भरा था।","कैप्टन की मृत्यु के बाद मूर्ति पर चश्मा न देखकर हालदार साहब दुखी होते हैं।","बच्चों का सरकंडे का चश्मा कहानी को आशावादी अंत देता है।"],examples:["कथानक के उत्तर में हालदार साहब, पानवाला, कैप्टन और बच्चों की भूमिका अलग-अलग रखें।"],strategy:"अंतिम सरकंडे के चश्मे का प्रतीकात्मक अर्थ अवश्य लिखें—नई पीढ़ी की संवेदना और देशप्रेम की आशा।"},
+ {part:"पात्र-चित्रण • प्रतीक",title:"नेताजी का चश्मा — कैप्टन और हालदार साहब",summary:"कैप्टन कोई बड़ा नेता या प्रसिद्ध व्यक्ति नहीं है। वह साधारण जीवन जीता है, लेकिन नेताजी की मूर्ति पर चश्मा लगाकर अपनी श्रद्धा व्यक्त करता है। उसका कार्य दिखावे के लिए नहीं, बल्कि सम्मान और देशप्रेम के कारण है। हालदार साहब पहले जिज्ञासु दर्शक हैं, फिर कैप्टन के बारे में जानकर संवेदनशील हो जाते हैं। बच्चों का सरकंडे का चश्मा इस भावना को आगे बढ़ाता है।",points:["कैप्टन: साधारण, निस्वार्थ, श्रद्धालु और देशप्रेमी।","हालदार साहब: जिज्ञासु, संवेदनशील और देशभक्ति के प्रति सम्मान रखने वाले।","पानवाला: कस्बे की जानकारी देने वाला पात्र; उसका दृष्टिकोण भी कहानी में महत्त्वपूर्ण है।","मूर्ति का चश्मा: नेताजी के प्रति सम्मान और नागरिक चेतना का प्रतीक।","सरकंडे का चश्मा: बच्चों की मासूम देशभक्ति और भविष्य की आशा।"],examples:["यदि पूछा जाए कि कैप्टन का योगदान छोटा होते हुए भी महत्त्वपूर्ण क्यों है, तो उसके नियमित निस्वार्थ कार्य का उल्लेख करें।"],strategy:"कहानी का संदेश केवल मूर्ति पर चश्मा लगाने तक सीमित न रखें; सच्ची देशभक्ति छोटे, नियमित और निस्वार्थ कामों में भी दिखती है।"}
+],
+balgobin:[
+ {part:"जीवन और घटनाएँ • पाठ की समझ",title:"बालगोबिन भगत — जीवन-शैली और प्रमुख घटनाएँ",summary:"बालगोबिन भगत गृहस्थ होते हुए भी संत-स्वभाव के व्यक्ति हैं। वे कबीर के विचारों से प्रभावित हैं, मेहनत करके जीवन चलाते हैं और भक्ति-गीत गाते हैं। उनका पहनावा, रहन-सहन और व्यवहार सादगी से भरा है। बेटे की मृत्यु पर वे परंपरागत शोक में डूबने के बजाय आत्मा की अमरता और जीवन के सत्य की बात करते हैं। वे अपनी बहू के भविष्य को भी महत्त्व देते हैं और उसे पुनर्विवाह के लिए स्वतंत्रता देने का उदार दृष्टिकोण रखते हैं।",points:["भगत गृहस्थ जीवन में रहते हुए भी सादगी और आध्यात्मिकता अपनाते हैं।","वे खेती और श्रम को सम्मान देते हैं; दूसरों पर निर्भर नहीं रहते।","कबीर के पद गाना उनकी दिनचर्या और भक्ति का हिस्सा है।","बेटे की मृत्यु पर वे आत्मा की अमरता का विचार व्यक्त करते हैं।","बहू के पुनर्विवाह के प्रति उनका उदार दृष्टिकोण रूढ़ियों से अलग है।"],examples:["पाठ में भक्ति केवल गीत गाने तक सीमित नहीं; उनके आचरण में समानता, सादगी और उदारता भी दिखती है।"],strategy:"चरित्र-चित्रण में भक्ति, श्रम, सादगी, रूढ़ि-विरोध और बहू के प्रति मानवीय दृष्टि—इन सभी पक्षों को उदाहरण सहित जोड़ें।"},
+ {part:"चरित्र-चित्रण • संदेश",title:"बालगोबिन भगत — संतत्व और सामाजिक सोच",summary:"बालगोबिन भगत का संतत्व उनके बाहरी वेश से अधिक उनके व्यवहार में दिखाई देता है। वे मेहनत करते हैं, जीवन में अनुशासन रखते हैं और जाति-पाँति या सामाजिक दिखावे को महत्त्व नहीं देते। बेटे की मृत्यु पर उनका दृष्टिकोण जीवन और मृत्यु के प्रति दार्शनिक सोच को प्रकट करता है। बहू के भविष्य को लेकर उनका निर्णय बताता है कि वे परंपरा से ऊपर उठकर मनुष्य के सुख और स्वतंत्रता को महत्त्व देते हैं।",points:["वे कर्म और भक्ति को साथ लेकर चलते हैं।","उनका जीवन सरल, अनुशासित और आत्मनिर्भर है।","वे मृत्यु को जीवन का स्वाभाविक सत्य मानते हैं।","वे बहू के जीवन के निर्णय का सम्मान करते हैं।","पाठ अंधपरंपरा के स्थान पर मानवीयता और विवेक का संदेश देता है।"],examples:["निष्कर्ष: बालगोबिन भगत का आदर्श उनके कथन से अधिक उनके व्यवहार में प्रकट होता है।"],strategy:"उनकी आध्यात्मिकता को संसार से भागना न बताएं; वे गृहस्थ रहकर भी संत-सुलभ जीवन जीते हैं।"}
+],
+lakhnavi:[
+ {part:"कहानी का घटनाक्रम • व्यंग्य",title:"लखनवी अंदाज़ — रेल के डिब्बे का प्रसंग",summary:"लेखक रेल के डिब्बे में एक नवाब साहब के साथ यात्रा कर रहा है। नवाब साहब खीरे खरीदते हैं और उन्हें बड़े नफ़ासत भरे ढंग से धोते, काटते और सजाते हैं। वे खीरे पर मसाला लगाकर उसे सूँघते हैं, लेकिन खाते नहीं; अंत में खिड़की से बाहर फेंक देते हैं। उनका व्यवहार ऐसा है मानो वे खाने की इच्छा से ऊपर हों। लेखक इस पूरे प्रसंग में दिखावे, बनावटी शान और सामंती मानसिकता पर व्यंग्य करता है।",points:["नवाब साहब का व्यवहार अत्यधिक नफ़ासत और दिखावे से भरा है।","खीरे खरीदना और फिर न खाना उनके बनावटी ठाठ को उजागर करता है।","लेखक प्रत्यक्ष उपदेश देने के बजाय घटना के माध्यम से व्यंग्य करता है।","छोटी-सी घटना से सामाजिक वर्ग-भावना और झूठी प्रतिष्ठा सामने आती है।","शीर्षक ‘लखनवी अंदाज़’ तहज़ीब के साथ बनावटी नफ़ासत पर भी संकेत करता है।"],examples:["व्यंग्य समझाते समय बताएं कि नवाब साहब का आचरण सामान्य जरूरत से अधिक दिखावे पर आधारित है।"],strategy:"उत्तर में घटना का क्रम संक्षेप में लिखें और फिर उसके पीछे छिपे दिखावे/झूठी शान पर लेखक का व्यंग्य स्पष्ट करें।"},
+ {part:"लेखक का उद्देश्य • शैली",title:"लखनवी अंदाज़ — व्यंग्य और शीर्षक की सार्थकता",summary:"रचना में लेखक नवाब साहब का मज़ाक उड़ाने के लिए सीधे कठोर शब्द नहीं कहता। वह उनके व्यवहार को पाठक के सामने रखता है और पाठक स्वयं बनावटी शान को पहचान लेता है। यही व्यंग्य की प्रभावी शैली है। लेखक दिखाता है कि जब तहज़ीब केवल बाहरी नफ़ासत और प्रदर्शन बन जाए, तो वह स्वाभाविकता खो देती है।",points:["रचना का स्वर हास्य-व्यंग्यपूर्ण है।","नवाब साहब का खीरा न खाना उनकी बनावटी प्रतिष्ठा का संकेत है।","लेखक की दृष्टि सूक्ष्म और निरीक्षण-प्रधान है।","शीर्षक नवाबी तहज़ीब के बाहरी प्रदर्शन की ओर संकेत करता है।","संदेश: दिखावे से अधिक सहजता और वास्तविकता महत्त्वपूर्ण है।"],examples:["शीर्षक की सार्थकता में ‘लखनवी नफ़ासत’ और उसके बनावटी रूप—दोनों का उल्लेख करें।"],strategy:"व्यंग्य वाले प्रश्न में ‘लेखक हँसाता है’ कहकर न रुकें; किस व्यवहार पर, क्यों और किस शैली से व्यंग्य है—यह बताएं।"}
+],
+ekkahani:[
+ {part:"आत्मकथात्मक लेख • परिवार",title:"एक कहानी यह भी — लेखिका का बचपन और पारिवारिक वातावरण",summary:"मन्नू भंडारी इस लेख में अपने बचपन, परिवार और उस वातावरण को याद करती हैं जिसने उनके व्यक्तित्व को आकार दिया। उनके पिता प्रभावशाली व्यक्तित्व वाले थे और परिवार में उनकी अपेक्षाओं का असर गहरा था। माँ का स्वभाव अपेक्षाकृत शांत और सहनशील था। घर के वातावरण, पिता की विचारधारा और परिवार के अनुभवों ने लेखिका की सोच तथा आत्मनिर्भरता को प्रभावित किया। यह पाठ केवल घटनाओं की सूची नहीं, बल्कि यह समझने का प्रयास है कि व्यक्ति का व्यक्तित्व किन परिस्थितियों से बनता है।",points:["रचना आत्मकथात्मक है; लेखिका अपने जीवन के अनुभव साझा करती हैं।","पिता का व्यक्तित्व प्रभावशाली था और उनकी अपेक्षाएँ परिवार को प्रभावित करती थीं।","माँ का शांत और सहनशील स्वभाव परिवार के वातावरण का दूसरा पक्ष प्रस्तुत करता है।","बचपन के अनुभव लेखिका के आत्मविश्वास और सोच को आकार देते हैं।","लेखिका अपने अनुभवों को स्मृति और आत्मविश्लेषण के साथ प्रस्तुत करती हैं।"],examples:["उत्तर में पिता और माँ की तुलना करते समय किसी एक को पूरी तरह अच्छा/बुरा न कहें; उनके स्वभाव और प्रभाव बताएं।"],strategy:"पाठ को आत्मकथा के रूप में पढ़ें: घटना क्या थी, लेखिका ने उसे कैसे अनुभव किया और उससे व्यक्तित्व पर क्या असर पड़ा।"},
+ {part:"व्यक्तित्व-विकास • मुख्य विचार",title:"एक कहानी यह भी — अनुभवों से व्यक्तित्व का निर्माण",summary:"लेखिका के जीवन में परिवार, सामाजिक वातावरण, शिक्षा और अपने निर्णयों की भूमिका रही। पिता की अपेक्षाओं और घर के अनुभवों ने उन्हें सोचने, प्रश्न करने और अपनी पहचान बनाने की प्रेरणा दी। पाठ में यह भी दिखाई देता है कि किसी व्यक्ति का व्यक्तित्व केवल एक घटना से नहीं बनता; अनेक छोटे-बड़े अनुभव मिलकर उसकी दृष्टि और आत्मविश्वास को विकसित करते हैं।",points:["व्यक्तित्व निर्माण में परिवार और सामाजिक वातावरण की भूमिका है।","लेखिका अपने अनुभवों को आलोचनात्मक दृष्टि से देखती हैं।","स्वतंत्र सोच और अपनी पहचान बनाना पाठ का महत्त्वपूर्ण पक्ष है।","स्मृतियों के साथ आत्मविश्लेषण पाठ को प्रभावी बनाता है।","शीर्षक जीवन के अनुभवों को ‘कहानी’ के रूप में देखने की दृष्टि देता है।"],examples:["शीर्षक की सार्थकता: लेखिका अपने जीवन के अनुभवों को कहानी की तरह क्रमबद्ध और आत्मविश्लेषी रूप में प्रस्तुत करती हैं।"],strategy:"उत्तर में घटनाओं को बिना क्रम के न लिखें। परिवार का वातावरण → अनुभव → लेखिका की सोच/व्यक्तित्व पर प्रभाव—यह क्रम रखें।"}
+],
+naubat:[
+ {part:"जीवन-परिचय • संगीत-साधना",title:"नौबतखाने में इबादत — बिस्मिल्लाह खाँ का जीवन",summary:"यह पाठ उस्ताद बिस्मिल्लाह खाँ के जीवन और शहनाई के प्रति उनकी साधना को सामने लाता है। उन्होंने शहनाई को केवल मनोरंजन का साधन नहीं माना, बल्कि उसे इबादत की तरह साधा। कठिन अभ्यास, गुरुजनों से सीख और संगीत के प्रति समर्पण ने उन्हें महान कलाकार बनाया। उनका बनारस, गंगा और बालाजी मंदिर से गहरा लगाव था। वे अपनी कला के माध्यम से भारतीय सांस्कृतिक एकता का उदाहरण प्रस्तुत करते हैं।",points:["बिस्मिल्लाह खाँ शहनाई के महान साधक थे।","उनकी सफलता निरंतर अभ्यास, अनुशासन और समर्पण का परिणाम थी।","वे संगीत को इबादत और साधना मानते थे।","बनारस, गंगा और बालाजी मंदिर से उनका भावनात्मक जुड़ाव था।","उनका जीवन कला के प्रति निष्ठा और सांस्कृतिक समन्वय का उदाहरण है।"],examples:["‘इबादत’ शब्द का आशय: संगीत को पूरी श्रद्धा, अनुशासन और समर्पण से साधना।"],strategy:"उत्तर में उपलब्धियों के साथ साधना, गुरु-परंपरा, बनारस से लगाव और सांप्रदायिक सौहार्द को जोड़ें।"},
+ {part:"संस्कृति • व्यक्तित्व",title:"नौबतखाने में इबादत — संगीत और सांस्कृतिक एकता",summary:"बिस्मिल्लाह खाँ का जीवन बताता है कि कला किसी एक धर्म या समुदाय की सीमा में बँधी नहीं होती। वे मुस्लिम परिवार से थे, लेकिन बनारस के मंदिरों और गंगा से उनका गहरा लगाव था। शहनाई की साधना में वे धार्मिक भेद से ऊपर उठकर संगीत को मानवता और आत्मिक शांति का माध्यम मानते थे। पाठ भारतीय संस्कृति की साझी परंपरा को रेखांकित करता है।",points:["संगीत मनुष्य को जोड़ने वाली सार्वभौमिक कला है।","बिस्मिल्लाह खाँ के जीवन में धार्मिक सद्भाव दिखाई देता है।","बनारस उनके लिए केवल शहर नहीं, भावनात्मक और सांस्कृतिक संसार था।","वे प्रसिद्धि के बाद भी अपनी जड़ों और परंपरा से जुड़े रहे।","पाठ का संदेश: कला, साधना और मानवता संकीर्ण भेदभाव से ऊपर हैं।"],examples:["यदि सांस्कृतिक एकता पूछी जाए, तो मंदिर, गंगा, बनारस और उनकी संगीत-साधना के प्रति लगाव का संदर्भ दें।"],strategy:"उनके जीवन को केवल पुरस्कारों की सूची न बनाएं; संगीत के प्रति समर्पण और सांस्कृतिक एकता का अर्थ समझाएँ।"}
+],
+sanskriti:[
+ {part:"निबंध की मूल अवधारणा",title:"संस्कृति — संस्कृति और सभ्यता में अंतर",summary:"भदंत आनंद कौसल्यायन का निबंध संस्कृति और सभ्यता के संबंध को समझाता है। सभ्यता का संबंध मनुष्य द्वारा विकसित बाहरी साधनों, सुविधाओं और जीवन-व्यवस्था से है। संस्कृति मनुष्य की भीतरी सृजनशीलता, विवेक, उदारता, संवेदना और मूल्य-बोध से जुड़ी है। बाहरी साधन जीवन को सुविधाजनक बना सकते हैं, लेकिन उनका उपयोग किस उद्देश्य से होगा, यह मनुष्य की संस्कृति और सोच तय करती है।",points:["सभ्यता: बाहरी साधन, तकनीकी सुविधाएँ और जीवन-व्यवस्था।","संस्कृति: आंतरिक गुण, विचार, मूल्य, सृजनशीलता और मानवीयता।","साधन अपने-आप अच्छे या बुरे नहीं; उनका उपयोग मनुष्य की सोच पर निर्भर है।","संस्कृति मनुष्य को विवेकपूर्ण और संवेदनशील बनाती है।","दोनों में संबंध है, लेकिन दोनों का अर्थ एक जैसा नहीं है।"],examples:["उदाहरण: तकनीक सभ्यता का साधन है; उसका उपयोग मानव-कल्याण के लिए करना सांस्कृतिक दृष्टि को दिखाता है।"],strategy:"संस्कृति और सभ्यता की तुलना में ‘भीतर’ और ‘बाहर’ का अंतर स्पष्ट करें और उदाहरण देकर समझाएँ।"},
+ {part:"विचार-विस्तार • आज के जीवन से संबंध",title:"संस्कृति — विवेक, सृजन और मानवीयता",summary:"निबंध के अनुसार मनुष्य की वास्तविक उन्नति केवल अधिक सुविधाएँ जुटाने में नहीं है। ज्ञान, विज्ञान और तकनीक तभी सार्थक हैं जब उनका उपयोग विवेक, उदारता और मानव-कल्याण के लिए हो। संस्कृति मनुष्य को अपने ज्ञान का जिम्मेदार उपयोग करना सिखाती है। इसीलिए बाहरी विकास के साथ आंतरिक मूल्यों का विकास भी आवश्यक है।",points:["संस्कृति मनुष्य की सृजनात्मक क्षमता और नए ज्ञान की खोज से जुड़ी है।","विवेक यह तय करता है कि शक्ति और ज्ञान का उपयोग कैसे किया जाए।","उदारता और संवेदना संस्कृति के महत्त्वपूर्ण गुण हैं।","केवल भौतिक प्रगति को पूर्ण विकास नहीं कहा जा सकता।","निबंध का संदेश: बाहरी उन्नति के साथ मानवीय मूल्यों का विकास जरूरी है।"],examples:["उत्तर में आधुनिक तकनीक का उदाहरण देकर बताएं कि सुविधा तभी उपयोगी है जब उसका उपयोग जिम्मेदारी से हो।"],strategy:"निष्कर्ष में लिखें कि सभ्यता साधन देती है और संस्कृति उन साधनों के उचित उपयोग की दिशा देती है।"}
+],
+mata:[
+ {part:"पाठ का घटनाक्रम • बाल-संसार",title:"माता का अँचल — बचपन, पिता और गाँव का जीवन",summary:"शिवपूजन सहाय का पाठ बचपन की स्मृतियों के माध्यम से ग्रामीण जीवन और परिवार का चित्र प्रस्तुत करता है। बालक अपने पिता के साथ समय बिताता है; पिता उससे स्नेह करते हैं और उसके खेलों में सहभागी बनते हैं। गाँव का वातावरण, बच्चों के खेल और परिवार की दिनचर्या पाठ को जीवंत बनाते हैं। बालक के अनुभवों में पिता का साथ और माँ की ममता दोनों महत्त्वपूर्ण हैं।",points:["पाठ आत्मकथात्मक शैली में बचपन की यादें प्रस्तुत करता है।","पिता बालक के साथ मित्रवत और स्नेहपूर्ण व्यवहार करते हैं।","गाँव के खेल, रीति-रिवाज और सामूहिक जीवन का चित्र मिलता है।","बालक की दुनिया सहज, जिज्ञासापूर्ण और खेल-कूद से भरी है।","पाठ में ग्रामीण संस्कृति और पारिवारिक संबंधों का महत्त्व है।"],examples:["उत्तर में पिता के स्नेह के साथ ग्रामीण जीवन की झलक भी जोड़ें।"],strategy:"घटना का वर्णन करते समय बालक की दृष्टि बनाए रखें—वह क्या देखता, अनुभव करता और किससे सुरक्षा पाता है।"},
+ {part:"शीर्षक • माँ की ममता",title:"माता का अँचल — माँ का आँचल सुरक्षा का प्रतीक",summary:"पाठ में पिता बालक के साथ खेलते और उसे स्नेह देते हैं, लेकिन भय या संकट की स्थिति में बालक माँ की शरण खोजता है। माँ का आँचल उसके लिए सुरक्षा, अपनापन और निश्चिंतता का स्थान है। शीर्षक इसी भाव को केंद्र में रखता है। पिता और माँ दोनों का स्नेह अलग-अलग रूपों में बालक के विकास में योगदान देता है।",points:["पिता का स्नेह खेल, साथ और मित्रवत व्यवहार में प्रकट होता है।","माँ की ममता संकट में सुरक्षा और भावनात्मक आश्रय देती है।","‘माता का अँचल’ अपनत्व और संरक्षण का प्रतीक है।","पाठ बाल-मनोविज्ञान को सहज घटनाओं से व्यक्त करता है।","ग्रामीण जीवन की सरलता और परिवार की आत्मीयता पाठ का प्रमुख आकर्षण है।"],examples:["तुलनात्मक प्रश्न में पिता और माँ के स्नेह को विरोधी न बताएं; दोनों की भूमिकाएँ अलग लेकिन पूरक हैं।"],strategy:"शीर्षक की सार्थकता में माँ के आँचल के शाब्दिक अर्थ से आगे बढ़कर उसके भावनात्मक अर्थ—सुरक्षा और ममता—को समझाएँ।"}
+],
+sana:[
+ {part:"यात्रा-वृत्तांत • यात्रा का अनुभव",title:"साना-साना हाथ जोड़ि… — सिक्किम की यात्रा",summary:"मधु कांकरिया का यात्रा-वृत्तांत पाठक को सिक्किम के पहाड़ी संसार में ले जाता है। यात्रा के दौरान लेखिका हिमालयी दृश्यों, बादलों, झरनों, हरियाली और कठिन पहाड़ी रास्तों को देखती हैं। प्राकृतिक सुंदरता के साथ उन्हें वहाँ के लोगों का श्रम, सादगी और जीवन-संघर्ष भी दिखाई देता है। यात्रा उनके लिए केवल दृश्य देखने का अनुभव नहीं, बल्कि नए समाज और जीवन-दृष्टि को समझने का अवसर बनती है।",points:["रचना यात्रा-वृत्तांत है; इसमें स्थान, दृश्य और यात्रा-अनुभव क्रम से आते हैं।","सिक्किम का प्राकृतिक सौंदर्य पाठ का प्रमुख पक्ष है।","पहाड़ी रास्ते और कठिन भौगोलिक परिस्थितियाँ जीवन को प्रभावित करती हैं।","स्थानीय लोगों का श्रम और सरलता लेखिका को प्रभावित करते हैं।","यात्रा लेखिका की संवेदना और दृष्टि को व्यापक बनाती है।"],examples:["उत्तर में केवल सुंदर दृश्यों की सूची न दें; बताएं कि यात्रा ने लेखिका को क्या सोचने पर प्रेरित किया।"],strategy:"यात्रा-वृत्तांत के उत्तर में दृश्य + स्थानीय जीवन + लेखिका की अनुभूति—तीनों पहलू शामिल करें।"},
+ {part:"स्थानीय जीवन • प्रकृति और संवेदना",title:"साना-साना हाथ जोड़ि… — प्रकृति, श्रम और संस्कृति",summary:"लेखिका पहाड़ों की सुंदरता के साथ वहाँ के लोगों के कठिन परिश्रम को भी देखती हैं। प्रकृति मनमोहक है, लेकिन पहाड़ी जीवन आसान नहीं। रास्ते बनाना, रोजमर्रा के काम और कठिन भौगोलिक परिस्थितियों से जूझना स्थानीय लोगों के श्रम को दिखाता है। पाठ प्रकृति के प्रति सम्मान, पर्यावरण-संरक्षण और स्थानीय संस्कृति को समझने की प्रेरणा देता है।",points:["प्रकृति का सौंदर्य और जीवन की कठिनाइयाँ साथ-साथ मौजूद हैं।","स्थानीय लोगों का परिश्रम पहाड़ी जीवन की वास्तविकता दिखाता है।","यात्रा से दूसरे समाज के प्रति सम्मान और संवेदनशीलता बढ़ती है।","पर्यावरण और प्राकृतिक संसाधनों का संरक्षण आवश्यक है।","शीर्षक में स्थानीय अभिवादन और संस्कृति के प्रति आत्मीयता का भाव है।"],examples:["यदि पर्यावरण-संदेश पूछा जाए, तो पर्यटन के साथ प्रकृति और स्थानीय जीवन के सम्मान की बात लिखें।"],strategy:"उत्तर में ‘प्रकृति सुंदर है’ तक सीमित न रहें; मनुष्य-प्रकृति संबंध और स्थानीय श्रम का उल्लेख करें।"}
+],
+mainkyon:[
+ {part:"निबंध की व्याख्या • लेखन की प्रेरणा",title:"मैं क्यों लिखता हूँ? — लेखक के भीतर की प्रेरणा",summary:"अज्ञेय इस निबंध में लिखने के कारणों पर विचार करते हैं। लेखन हमेशा प्रसिद्धि, पुरस्कार या बाहरी आदेश के कारण नहीं होता। कई बार मनुष्य के भीतर कोई अनुभव, प्रश्न या संवेदना इतनी तीव्र होती है कि उसे भाषा में व्यक्त करना आवश्यक हो जाता है। लिखते समय लेखक अपने अनुभव को समझता भी है; इसलिए लेखन आत्म-अन्वेषण की प्रक्रिया बन जाता है।",points:["लेखन की प्रेरणा बाहरी दबाव के साथ-साथ भीतर के अनुभव से भी आ सकती है।","लेखक अपने अनुभवों और विचारों को स्पष्ट करने के लिए लिखता है।","लेखन आत्म-अभिव्यक्ति और आत्म-अन्वेषण दोनों है।","प्रसिद्धि या प्रशंसा को लेखन का एकमात्र उद्देश्य नहीं माना गया।","सच्चे लेखन में अनुभव की प्रामाणिकता महत्त्वपूर्ण है।"],examples:["आत्म-अन्वेषण: लिखते समय व्यक्ति अपने ही विचारों और अनुभवों को नए ढंग से समझ पाता है।"],strategy:"उत्तर में लेखन के कारणों को अलग-अलग स्पष्ट करें—भीतरी अनुभूति, अनुभव को समझना और उसे दूसरों तक पहुँचाना।"},
+ {part:"विचार-विस्तार • लेखक का दृष्टिकोण",title:"मैं क्यों लिखता हूँ? — अनुभव से अभिव्यक्ति तक",summary:"लेखक के विचार में अनुभव केवल घटित घटना नहीं है; उसका प्रभाव और उससे पैदा हुई अनुभूति भी महत्त्वपूर्ण है। जब लेखक उस अनुभूति को भाषा देता है, तो वह अपने भीतर के प्रश्नों को पहचानता है। पाठ यह समझाता है कि लेखन एक जिम्मेदार रचनात्मक कर्म है—इसमें ईमानदारी, संवेदना और विचार की स्पष्टता चाहिए।",points:["बाहरी घटना लेखक को लिखने की प्रेरणा दे सकती है, पर उसे अर्थ भीतर की अनुभूति देती है।","लेखन अनुभव को व्यवस्थित और स्पष्ट करने में मदद करता है।","लेखक को अपने अनुभव के प्रति ईमानदार रहना चाहिए।","लेखन का संबंध आत्मबोध और पाठक से संवाद—दोनों से है।","निबंध का शीर्षक सीधे लेखक की मूल जिज्ञासा को सामने रखता है।"],examples:["शीर्षक की सार्थकता: पूरा निबंध ‘मैं लिखता क्यों हूँ’ प्रश्न के अलग-अलग पहलुओं पर विचार करता है।"],strategy:"उत्तर में लेखक के विचारों को अपने शब्दों में लिखें; निबंध को केवल ‘लेखक को लिखना पसंद है’ तक सीमित न करें।"}
+]
+};
+Object.entries(deepLiteratureSlides).forEach(([id,slides])=>{
+ const ch=books.flatMap(b=>b.chapters).find(c=>c.id===id);
+ if(ch) ch.notes.push(...slides);
+});
+
+// Grammar: add explicit definitions, rules and solved examples for revision.
+const grammarMasterSlides={
+ vakya:[{part:"स्पष्ट परिभाषा • उदाहरण",title:"सरल, संयुक्त और मिश्र वाक्य — पक्की पहचान",summary:"वाक्य वह शब्द-समूह है जो पूर्ण अर्थ व्यक्त करता है। रचना के आधार पर वाक्य तीन प्रकार के होते हैं। सरल वाक्य में एक स्वतंत्र उपवाक्य होता है; संयुक्त वाक्य में दो या अधिक स्वतंत्र उपवाक्य जुड़े होते हैं; मिश्र वाक्य में एक प्रधान उपवाक्य के साथ कम-से-कम एक आश्रित उपवाक्य होता है। उपवाक्य वह अंश है जिसमें विधेय का भाव हो।",points:["सरल वाक्य: एक स्वतंत्र उपवाक्य—‘मेहनती छात्र सफल होता है।’","संयुक्त वाक्य: दो स्वतंत्र उपवाक्य—‘घंटी बजी और छात्र बाहर निकले।’ दोनों भाग अलग अर्थ दे सकते हैं।","मिश्र वाक्य: प्रधान + आश्रित—‘जब घंटी बजी, तब छात्र बाहर निकले।’ ‘जब घंटी बजी’ आश्रित है।","‘जो’, ‘जब’, ‘क्योंकि’, ‘यदि’, ‘ताकि’ आश्रित संबंध दिखा सकते हैं; अर्थ देखकर पहचानें।","केवल क्रियाओं की संख्या देखकर वाक्य का भेद तय न करें।"],examples:["सरल: ‘सूर्योदय होते ही पक्षी चहकने लगे।’","संयुक्त: ‘सूरज निकला और पक्षी चहकने लगे।’","मिश्र: ‘जब सूरज निकला, तब पक्षी चहकने लगे।’"],strategy:"वाक्य को उपवाक्यों में बाँटें। हर भाग स्वतंत्र है या किसी दूसरे पर निर्भर—यह जाँचें। रूपांतरण में अर्थ, काल और कारण/समय का संबंध सुरक्षित रखें।"}],
+ vachya:[{part:"स्पष्ट परिभाषा • नियम और उदाहरण",title:"वाच्य — परिभाषा, भेद और सही परिवर्तन",summary:"क्रिया के जिस रूप से यह पता चले कि वाक्य में कर्ता, कर्म या भाव में से किसकी प्रधानता है, उसे वाच्य कहते हैं। हिंदी में कर्तृवाच्य, कर्मवाच्य और भाववाच्य तीन भेद पढ़े जाते हैं। वाच्य बदलने पर मूल आशय और काल बनाए रखना आवश्यक है।",points:["कर्तृवाच्य: कर्ता प्रधान—‘रीना पत्र लिखती है।’ यहाँ रीना काम करने वाली है।","कर्मवाच्य: कर्म प्रधान—‘रीना द्वारा पत्र लिखा जाता है।’ यहाँ पत्र को प्रमुखता मिली है।","भाववाच्य: कार्य/भाव प्रधान—‘मुझसे अब चला नहीं जाता।’ यहाँ चलने की असमर्थता/भाव प्रमुख है।","कर्मवाच्य सामान्यतः सकर्मक क्रिया से बनता है, क्योंकि कर्म होना आवश्यक है।","कर्मवाच्य में क्रिया का लिंग-वचन सामान्यतः कर्म के अनुसार होता है।"],examples:["कर्तृवाच्य → कर्मवाच्य: ‘सीमा ने कहानी लिखी।’ → ‘सीमा द्वारा कहानी लिखी गई।’","कर्तृवाच्य → कर्मवाच्य: ‘माली पौधों को सींचता है।’ → ‘माली द्वारा पौधों को सींचा जाता है।’","भाववाच्य: ‘बच्चों से दौड़ा नहीं जाता।’"],strategy:"पहले कर्ता, कर्म और क्रिया पहचानें। फिर देखें कि कर्म मौजूद है या नहीं। ‘द्वारा’ जोड़ने के बाद क्रिया का लिंग-वचन और काल भी जाँचें।"}],
+ padparichay:[{part:"परिभाषा • पद-भेद के अनुसार उदाहरण",title:"पद-परिचय — क्या लिखना होता है?",summary:"वाक्य में प्रयुक्त सार्थक शब्द जब व्याकरणिक संबंध निभाता है, तो वह पद कहलाता है। किसी रेखांकित पद का परिचय देते समय उसका पद-भेद, उपभेद और वाक्य में उसका रूप/कार्य बताया जाता है। एक ही शब्द अलग संदर्भों में अलग पद-कार्य कर सकता है, इसलिए पूरे वाक्य को पढ़ना जरूरी है।",points:["संज्ञा: व्यक्ति, वस्तु, स्थान या भाव का नाम—‘राम’, ‘किताब’, ‘ईमानदारी’। परिचय में भेद, लिंग, वचन और कारक/संबंध देखें।","सर्वनाम: संज्ञा के स्थान पर—‘मैं’, ‘तुम’, ‘वे’, ‘यह’। पुरुष, वचन और कारक बताएं।","विशेषण: संज्ञा/सर्वनाम की विशेषता—‘सुंदर फूल’, ‘तीन बच्चे’। विशेष्य और विशेषण का प्रकार पहचानें।","क्रिया: काम या अवस्था—‘पढ़ता है’, ‘सोई’, ‘हैं’। काल, पुरुष, वचन और जहाँ आवश्यक हो सकर्मक/अकर्मक रूप देखें।","क्रिया-विशेषण: क्रिया की विशेषता—‘धीरे चलता है’; रीति, काल, स्थान या परिमाण का संकेत।","अव्यय: जिनका रूप नहीं बदलता—संबंधबोधक, समुच्चयबोधक, विस्मयादिबोधक आदि।"],examples:["‘मेहनती छात्र समय पर आते हैं।’ ‘मेहनती’—गुणवाचक विशेषण, ‘छात्र’ विशेष्य।","‘वे धीरे चलते हैं।’ ‘वे’—पुरुषवाचक सर्वनाम; ‘धीरे’—रीतिवाचक क्रिया-विशेषण।","‘वाह! आज वर्षा हुई।’ ‘वाह’—विस्मयादिबोधक अव्यय; ‘आज’—कालवाचक क्रिया-विशेषण।"],strategy:"पद-परिचय लिखते समय केवल ‘संज्ञा’ या ‘विशेषण’ न लिखें। जितना संदर्भ से निश्चित हो, उतना पूरा परिचय दें और वाक्य के अर्थ से मिलाएँ।"}],
+ alankar:[{part:"परिभाषा • पाँचों अलंकार उदाहरण सहित",title:"अलंकार — परिभाषा और पहचान के पक्के संकेत",summary:"काव्य की भाषा या भाव को अधिक सुंदर, प्रभावशाली और चित्रात्मक बनाने वाले साधनों को अलंकार कहते हैं। कक्षा 10 हिंदी-अ में उपमा, रूपक, उत्प्रेक्षा, अतिशयोक्ति और मानवीकरण पर ध्यान देना है। अलंकार पहचानते समय पूरी पंक्ति का अर्थ समझना जरूरी है।",points:["उपमा: जहाँ एक वस्तु की तुलना दूसरी से ‘सा, सी, समान, जैसे’ आदि द्वारा हो।","रूपक: जहाँ उपमेय पर उपमान का सीधा आरोप हो; तुलना का संकेत नहीं, दोनों को एक रूप कहा जाता है।","उत्प्रेक्षा: जहाँ किसी वस्तु में दूसरी वस्तु की संभावना/कल्पना ‘मानो, जैसे कि’ के भाव से की जाए।","अतिशयोक्ति: जहाँ प्रभाव बढ़ाने के लिए किसी बात को बहुत बढ़ा-चढ़ाकर कहा जाए।","मानवीकरण: जहाँ प्रकृति या निर्जीव वस्तु को मनुष्य जैसे गुण/कार्य दिए जाएँ।"],examples:["उपमा: ‘उसका मुख चंद्रमा-सा सुंदर है।’ तुलना ‘सा’ से।","रूपक: ‘उसका मुख चंद्रमा है।’ मुख को सीधे चंद्रमा कहा गया।","उत्प्रेक्षा: ‘मानो आकाश में दीप जल उठे हों।’ संभावना/कल्पना।","अतिशयोक्ति: ‘उसकी पुकार से पूरा नगर काँप उठा।’ प्रभाव को बढ़ाकर कहना।","मानवीकरण: ‘हवा पेड़ों से बातें करने लगी।’ हवा को मानवीय कार्य दिया गया।"],strategy:"पहले तुलना, सीधा आरोप, संभावना, बढ़ा-चढ़ाकर कथन या मानवीय गुण—इनमें से क्या है, यह पहचानें। केवल ‘सा’ शब्द देखकर उपमा न लिखें; पूरा अर्थ देखें।"}]
+};
+Object.entries(grammarMasterSlides).forEach(([id,slides])=>{
+ const ch=books.flatMap(b=>b.chapters).find(c=>c.id===id);
+ if(ch) ch.notes.push(...slides);
+});
+
+// Writing practice: replace generic theory questions with actual composition tasks.
+const writingPractice={
+ anuched:{short:[
+  "लगभग 120 शब्दों में ‘प्रगति पथ पर अग्रसर भारत’ विषय पर संकेत-बिंदुओं के आधार पर अनुच्छेद लिखिए: भारत की उपलब्धियाँ, अंतरराष्ट्रीय पहचान, नागरिकों के कर्तव्य।",
+  "लगभग 120 शब्दों में ‘भारतीय रसोई में बसता है सेहत का खजाना’ विषय पर अनुच्छेद लिखिए: पारंपरिक भोजन, पौष्टिकता, स्थानीय अनाज/मसाले।",
+  "‘जल संरक्षण: आज की आवश्यकता’ विषय पर लगभग 120 शब्दों का अनुच्छेद लिखिए: जल की कमी, कारण, बचत के उपाय।",
+  "‘डिजिटल शिक्षा: अवसर और सावधानियाँ’ विषय पर लगभग 120 शब्दों में अनुच्छेद लिखिए।",
+  "‘स्वच्छ भारत में नागरिकों की भूमिका’ विषय पर लगभग 120 शब्दों का अनुच्छेद लिखिए।",
+  "‘खेल और विद्यार्थी जीवन’ विषय पर लगभग 120 शब्दों में अनुच्छेद लिखिए।",
+  "‘पुस्तकें हमारी सच्ची मित्र’ विषय पर लगभग 120 शब्दों में अनुच्छेद लिखिए।",
+  "‘पर्यावरण संरक्षण और हमारी जिम्मेदारी’ विषय पर लगभग 120 शब्दों में अनुच्छेद लिखिए।"
+ ],long:[
+  "‘तकनीक और मानवीय संबंध’ विषय पर लगभग 120 शब्दों का अनुच्छेद लिखिए; लाभ, चुनौतियाँ और संतुलित उपयोग शामिल करें।",
+  "‘समय का सदुपयोग’ विषय पर संकेत-बिंदुओं के आधार पर अनुच्छेद लिखिए: समय का महत्त्व, विद्यार्थी जीवन, अच्छी आदतें।",
+  "‘स्वस्थ जीवनशैली’ विषय पर लगभग 120 शब्दों में अनुच्छेद लिखिए: भोजन, व्यायाम, नींद और मानसिक स्वास्थ्य।",
+  "‘बेटी की शिक्षा: समाज की प्रगति’ विषय पर अनुच्छेद लिखिए: समान अवसर, परिवार की भूमिका, देश का विकास।",
+  "‘प्लास्टिक-मुक्त जीवन’ विषय पर लगभग 120 शब्दों में अनुच्छेद लिखिए।",
+  "‘पढ़ने की आदत और व्यक्तित्व विकास’ विषय पर अनुच्छेद लिखिए।",
+  "‘विविधता में एकता’ विषय पर लगभग 120 शब्दों का अनुच्छेद लिखिए।"
+ ],case:[
+  "आपके विद्यालय में ‘जल बचाओ सप्ताह’ मनाया जा रहा है। जल संकट, विद्यार्थियों की भूमिका और रोजमर्रा के उपायों को शामिल करते हुए लगभग 120 शब्दों का अनुच्छेद लिखिए।",
+  "आपके शहर में प्रदूषण बढ़ रहा है। कारण, स्वास्थ्य पर प्रभाव और नागरिक/प्रशासन के उपायों के संकेत-बिंदुओं पर लगभग 120 शब्दों का अनुच्छेद लिखिए।",
+  "विद्यालय पत्रिका के लिए ‘भारत की वैज्ञानिक उपलब्धियाँ और युवा’ विषय पर लगभग 120 शब्दों का अनुच्छेद तैयार कीजिए।"
+ ]},
+ patra:{short:[
+  "आप रेखा/रवि हैं। अपने छोटे भाई को संयमित व्यवहार और मधुर वाणी का महत्त्व समझाते हुए लगभग 100 शब्दों में पत्र लिखिए।",
+  "अपने क्षेत्र में नियमित कूड़ा-संग्रह और सफाई की व्यवस्था कराने हेतु नगर-निगम अधिकारी को लगभग 100 शब्दों में औपचारिक पत्र लिखिए।",
+  "विद्यालय के प्रधानाचार्य को पुस्तकालय में कक्षा 10 के लिए उपयोगी संदर्भ-पुस्तकें उपलब्ध कराने का अनुरोध करते हुए पत्र लिखिए।",
+  "अपने मित्र को परीक्षा की तैयारी के लिए नियमित दिनचर्या और समय-प्रबंधन अपनाने की सलाह देते हुए पत्र लिखिए।",
+  "अपने क्षेत्र की टूटी सड़क और जलभराव की समस्या के समाधान हेतु संबंधित अधिकारी को पत्र लिखिए।",
+  "अखबार के संपादक को अपने नगर में बढ़ते ध्वनि-प्रदूषण की समस्या पर ध्यान आकर्षित करते हुए पत्र लिखिए।",
+  "अपने चचेरे भाई/बहन को विद्यालय की शैक्षिक यात्रा का अनुभव बताते हुए अनौपचारिक पत्र लिखिए।",
+  "विद्यालय में खेल-सामग्री बढ़ाने का अनुरोध करते हुए प्रधानाचार्य को पत्र लिखिए।"
+ ],long:[
+  "अपने क्षेत्र में पेयजल की अनियमित आपूर्ति के संबंध में जल-विभाग के अधिकारी को लगभग 100 शब्दों में पत्र लिखिए।",
+  "अपने मित्र को मोबाइल के संतुलित उपयोग और पढ़ाई पर ध्यान देने की सलाह देते हुए पत्र लिखिए।",
+  "अखबार के संपादक को सार्वजनिक स्थानों पर कचरा फैलाने की समस्या पर पत्र लिखिए।",
+  "विद्यालय में विज्ञान-प्रदर्शनी आयोजित करने की अनुमति/व्यवस्था हेतु प्रधानाचार्य को पत्र लिखिए।",
+  "अपने छोटे भाई/बहन को पुस्तक-पठन की आदत विकसित करने के लिए प्रेरित करते हुए पत्र लिखिए।",
+  "अपने क्षेत्र में सार्वजनिक पुस्तकालय की आवश्यकता बताते हुए स्थानीय अधिकारी को पत्र लिखिए।",
+  "अपने मित्र को खेल-कूद और पढ़ाई में संतुलन बनाए रखने की सलाह देते हुए पत्र लिखिए।"
+ ],case:[
+  "आपके मोहल्ले में कई दिनों से कूड़ा नहीं उठाया जा रहा है। दुर्गंध और बीमारी की आशंका का उल्लेख करते हुए नगर-निगम अधिकारी को समाधान हेतु पत्र लिखिए।",
+  "आपके छोटे भाई का व्यवहार उग्र होता जा रहा है। उसे संयम, शिष्ट भाषा और परिवार के सम्मान का महत्त्व समझाते हुए लगभग 100 शब्दों का पत्र लिखिए।",
+  "विद्यालय पुस्तकालय में हिंदी की नई पुस्तकें नहीं हैं। विद्यार्थियों की आवश्यकता बताते हुए प्रधानाचार्य को औपचारिक पत्र लिखिए।"
+ ]},
+ email:{short:[
+  "एक समाचार-पत्र में सामग्री लेखक के पद की रिक्ति निकली है। दिए गए काल्पनिक अभ्यर्थी-विवरण के आधार पर लगभग 80 शब्दों में स्ववृत्त तैयार कीजिए।",
+  "विद्यालय के प्रधानाचार्य को वार्षिक विज्ञान-प्रदर्शनी में भाग लेने की अनुमति और आवश्यक जानकारी हेतु लगभग 80 शब्दों में औपचारिक ई-मेल लिखिए।",
+  "एक पुस्तकालय सहायक के पद के लिए उपयुक्त शैक्षिक योग्यता और कौशल दर्शाते हुए लगभग 80 शब्दों में स्ववृत्त लिखिए।",
+  "विद्यालय पुस्तकालय में हिंदी संदर्भ-पुस्तकें मँगवाने हेतु पुस्तकालय प्रभारी को औपचारिक ई-मेल लिखिए।",
+  "कंप्यूटर प्रशिक्षण केंद्र में प्रशिक्षु के अवसर के लिए दिए गए विवरण के आधार पर स्ववृत्त तैयार कीजिए।",
+  "विद्यालय के सांस्कृतिक कार्यक्रम में भाग लेने के पंजीकरण और समय-सारणी की जानकारी माँगते हुए ई-मेल लिखिए।",
+  "किसी स्थानीय संस्था में स्वयंसेवक के अवसर के लिए अपनी योग्यता दर्शाता संक्षिप्त स्ववृत्त लिखिए।",
+  "विद्यालय प्रशासन को स्वच्छता अभियान में विद्यार्थियों की भागीदारी के संबंध में ई-मेल लिखिए।"
+ ],long:[
+  "आपने हिंदी विषय में स्नातकोत्तर किया है और सामग्री लेखक के पद हेतु आवेदन करना चाहते हैं। लगभग 80 शब्दों में स्ववृत्त लिखिए।",
+  "विद्यालय के परीक्षा-प्रभारी को प्रवेश-पत्र में नाम की वर्तनी सुधारने के लिए औपचारिक ई-मेल लिखिए।",
+  "एक पुस्तकालय में सहायक के पद हेतु अपनी योग्यता, कौशल और रुचि दर्शाते हुए स्ववृत्त तैयार कीजिए।",
+  "विद्यालय के प्रधानाचार्य को खेल प्रतियोगिता की तिथि और चयन-प्रक्रिया की जानकारी माँगते हुए ई-मेल लिखिए।",
+  "किसी प्रशिक्षण कार्यक्रम के लिए आवेदन हेतु अपनी शैक्षिक योग्यता और संबंधित कौशल का स्ववृत्त बनाइए।",
+  "स्थानीय समाचार-पत्र के संपादकीय विभाग को विद्यार्थी लेखन प्रतियोगिता की जानकारी माँगते हुए ई-मेल लिखिए।",
+  "विद्यालय में पुस्तक प्रदर्शनी के आयोजन हेतु पुस्तक-विक्रेता से विवरण माँगने वाला ई-मेल लिखिए।"
+ ],case:[
+  "आप अभय/आभा हैं। हिंदी में स्नातकोत्तर हैं और समाचार-पत्र में सामग्री लेखक के पद के लिए आवेदन कर रहे हैं। लगभग 80 शब्दों में स्ववृत्त लिखिए।",
+  "आपके विद्यालय में विज्ञान प्रदर्शनी होने वाली है। पंजीकरण की अंतिम तिथि, नियम और आवश्यक सामग्री पूछते हुए प्रधानाचार्य को ई-मेल लिखिए।",
+  "आपके पास कंप्यूटर का आधारभूत प्रशिक्षण और हिंदी टाइपिंग कौशल है। पुस्तकालय सहायक की रिक्ति के लिए संक्षिप्त स्ववृत्त तैयार कीजिए।"
+ ]},
+ admessage:{short:[
+  "विद्यालय में आयोजित होने वाले पुस्तक मेले के लिए लगभग 40 शब्दों में आकर्षक विज्ञापन तैयार कीजिए।",
+  "अपने विद्यालय की वार्षिक विज्ञान-प्रदर्शनी के प्रचार हेतु लगभग 40 शब्दों का विज्ञापन लिखिए।",
+  "खोए हुए विद्यालय पहचान-पत्र के संबंध में आवश्यक विवरण सहित लगभग 40 शब्दों का विज्ञापन लिखिए।",
+  "विद्यालय के संगीत/चित्रकला प्रशिक्षण शिविर के लिए लगभग 40 शब्दों में विज्ञापन तैयार कीजिए।",
+  "दीपावली के अवसर पर अपने मित्र/संबंधी को लगभग 40 शब्दों में शुभकामना-संदेश लिखिए।",
+  "अपने मित्र को परीक्षा में सफलता पर लगभग 40 शब्दों में बधाई-संदेश लिखिए।",
+  "नववर्ष के अवसर पर अपने शिक्षक को लगभग 40 शब्दों में शुभकामना-संदेश लिखिए।",
+  "विद्यालय के वार्षिकोत्सव में आमंत्रित करने हेतु मित्र को लगभग 40 शब्दों में संदेश लिखिए।"
+ ],long:[
+  "एक नए पुस्तकालय के उद्घाटन की सूचना देने के लिए लगभग 40 शब्दों का विज्ञापन लिखिए।",
+  "ग्रीष्मकालीन योग-शिविर में प्रवेश हेतु लगभग 40 शब्दों में विज्ञापन तैयार कीजिए।",
+  "विद्यालय में स्वच्छता अभियान के आयोजन की सूचना अपने मित्र को लगभग 40 शब्दों में संदेश द्वारा दीजिए।",
+  "होली के अवसर पर अपने मित्र को सौहार्द और सुरक्षित त्योहार की शुभकामना देते हुए संदेश लिखिए।",
+  "विद्यालय में वाद-विवाद प्रतियोगिता के लिए प्रतिभागियों को आकर्षित करने वाला विज्ञापन लिखिए।",
+  "अपने मित्र को जन्मदिन के अवसर पर लगभग 40 शब्दों में शुभकामना-संदेश लिखिए।",
+  "खोया-पाया सूचना के रूप में एक पालतू वस्तु/पुस्तक के मिलने का विज्ञापन तैयार कीजिए।"
+ ],case:[
+  "आपके विद्यालय में ‘पुस्तक सप्ताह’ मनाया जा रहा है। तिथि, समय, स्थान और आकर्षण शामिल करते हुए लगभग 40 शब्दों का विज्ञापन लिखिए।",
+  "आपका मित्र राज्य-स्तरीय प्रतियोगिता में चुना गया है। उसे प्रोत्साहित करते हुए लगभग 40 शब्दों का बधाई-संदेश लिखिए।",
+  "स्थानीय सामुदायिक केंद्र में निःशुल्क स्वास्थ्य-जागरूकता शिविर है। उपलब्ध विवरण के आधार पर लगभग 40 शब्दों का विज्ञापन तैयार कीजिए।"
+ ]}
+};
+Object.entries(writingPractice).forEach(([id,q])=>{
+ const ch=books.find(b=>b.id==="writing").chapters.find(c=>c.id===id);
+ if(ch){ch.questions=q;ch.pyq={short:q.short.slice(0,5),long:q.long.slice(0,4)};}
+});
+
+// Writing-question tabs use composition labels, not short/long-answer labels.
+
+/* VERIFIED PYQ UPDATE — curated from CBSE Hindi A board papers 2022–2025.
+   Wording below is shortened/paraphrased for revision; year/set tags identify the paper.
+   No made-up questions are padded into the banks. */
+const verifiedPYQ = {
+soordas:{short:[
+"[2023 • 3/1/1] गोपियों के अनुसार कृष्ण ने राजधर्म का पालन किस प्रकार नहीं किया?",
+"[2023 • 3/1/1] हारिल पक्षी के उदाहरण से गोपियाँ अपने प्रेम के बारे में क्या बताती हैं?",
+"[2024 • 3/1/1] गोपियों को क्यों लगता है कि कृष्ण ने राजनीति सीख ली है?",
+"[2024 • 3/1/2] गोपियाँ उद्धव के योग-संदेश को रोग जैसा क्यों मानती हैं?",
+"[2025 • 3/3/1] गोपियों की वाक्-चतुराई के दो उदाहरण दीजिए।"
+],long:[
+"[2023 • 3/1/1] सूरदास के पदों में गोपियों के एकनिष्ठ प्रेम को उदाहरण सहित स्पष्ट कीजिए।",
+"[2025 • 3/1/2] कृष्ण के वियोग का गोपियों के जीवन पर क्या प्रभाव पड़ा? दो बिंदु लिखिए।"
+]},
+ramlakshman:{short:[
+"[2023 • 3/2/1] लक्ष्मण की बातों से परशुराम का क्रोध किस प्रकार बढ़ता गया?",
+"[2023 • 3/2/2] ‘कुम्हड़बतिया’ वाली बात कहकर लक्ष्मण क्या समझाना चाहते हैं?",
+"[2025 • 3/1/1] राम कम बोलकर भी संवाद में प्रभावशाली कैसे सिद्ध होते हैं?",
+"[2026 • 3/1/1] परशुराम के आने के बाद जनक-सभा का वातावरण कैसे बदल गया?"
+],long:[
+"[2023 • 3/2/3] परशुराम के क्रोध का कारण, उनकी माँग और क्रोध की उचितता पर तर्क सहित लिखिए।",
+"[2025 • 3/1/3] राम के शांत और विनम्र व्यवहार का संवाद पर क्या प्रभाव पड़ा?"
+]},
+aatmakathya:{short:[
+"[2023 • 3/1/1] कवि आत्मकथा लिखने से बचने के लिए कौन-से दो तर्क देता है?",
+"[2025 • 3/3/1] कवि के जीवन का सहारा क्या है और वह उसे सार्वजनिक क्यों नहीं करना चाहता?",
+"[2025 • 3/3/2] कवि अपने मित्रों पर भरोसा क्यों नहीं कर पाता? दो कारण लिखिए।",
+"[2026 • 3/2/1] कविता से कवि के जीवन की कौन-सी झलक मिलती है?"
+],long:[
+"[2025 • 3/3/3] ‘आत्मकथ्य’ कविता किस प्रकार कवि के जीवन की झलक भी प्रस्तुत करती है? दो तथ्य लिखिए।",
+"[2025 • 3/4/1] कवि अपनी पीड़ा और सुखद स्मृतियाँ दूसरों से साझा करने में संकोच क्यों करता है?"
+]},
+utsah:{short:[
+"[2023 • 3/2/3] ‘उत्साह’ कविता में कवि बादलों से क्या करने का अनुरोध करता है?",
+"[2023 • 3/1/1] ‘उत्साह’ में बादलों से जुड़े प्रमुख बिंबों का उल्लेख कीजिए।"
+],long:[
+"[2023 • 3/2/3] बादलों के माध्यम से कवि समाज में किस प्रकार की चेतना जगाना चाहता है?",
+"[2025 • 3/4/1] कविता में बादलों के प्रतीकात्मक अर्थ और नवजीवन के भाव को स्पष्ट कीजिए।"
+]},
+atnahirahi:{short:[
+"[2023 • 3/2/1] फागुन के सौंदर्य पर केंद्रित कविता का नाम लिखकर कवि के मनोभाव बताइए।",
+"[2024 • 3/2/1] फागुन की सुंदरता किन प्राकृतिक रूपों में प्रकट होती है?"
+],long:[
+"[2023 • 3/2/1] ‘अट नहीं रही है’ में फागुन के सौंदर्य और कवि के उल्लास को स्पष्ट कीजिए।"
+]},
+danturit:{short:[
+"[2024 • 3/4/1] ‘यह दंतुरित मुसकान’ में कौन-सा प्रमुख भाव व्यक्त हुआ है?",
+"[2024 • 3/5/1] बच्चे के सहज स्पर्श से कठोर मन पर क्या प्रभाव पड़ता है?",
+"[2025 • 3/3/2] कविता में बाल-मनोविज्ञान के दो पक्ष बताइए।"
+],long:[
+"[2025 • 3/3/3] कवि अपनी संतान के पालन-पोषण में स्वयं को असमर्थ क्यों मानता है? माँ की भूमिका बताइए।"
+]},
+fasal:{short:[
+"[2023 • 3/1/1] ‘फसल’ कविता में अन्न उगाने की प्रक्रिया अपने शब्दों में बताइए।",
+"[2025 • 3/4/1] कवि ने फसल को पानी का जादू क्यों कहा है?"
+],long:[
+"[2025 • 3/4/1] फसल के निर्माण में पानी, मिट्टी, सूर्य और किसान के योगदान को कविता के आधार पर स्पष्ट कीजिए।"
+]},
+sangatkar:{short:[
+"[2025 • 3/1/1] संगतकार का मुख्य काम क्या है और वह उसे किस तरह निभाता है?",
+"[2023 • 3/2/1] मुख्य गायक की आवाज़ कमजोर पड़ने पर संगतकार क्या भूमिका निभाता है?"
+],long:[
+"[2025 • 3/1/1] क्या कविता का संगतकार अपने दायित्व में सफल है? उदाहरण सहित स्पष्ट कीजिए।",
+"[2024 • 3/3/1] समाज में सहायक भूमिका निभाने वाले लोगों को उचित सम्मान क्यों मिलना चाहिए? कविता के आधार पर लिखिए।"
+]},
+netaji:{short:[
+"[2024 • 3/5/1] पानवाले की कौन-सी बात हालदार साहब को अच्छी नहीं लगी?",
+"[2025 • 3/4/1] हालदार साहब हर बार मूर्ति के पास क्यों रुकते थे?",
+"[2026 • 3/1/1] मूर्ति पर असली चश्मे की मौजूदगी को पत्थर के चश्मे से अधिक महत्त्वपूर्ण क्यों माना गया?"
+],long:[
+"[2025 • 3/4/1] कैप्टन के छोटे-से कार्य में देशभक्ति और सम्मान की भावना किस प्रकार दिखाई देती है?",
+"[2026 • 3/1/1] सरकंडे का चश्मा नई पीढ़ी के बारे में क्या आशा जगाता है?"
+]},
+balgobin:{short:[
+"[2024 • 3/2/2] बालगोबिन भगत का जीवन सामाजिक रूढ़ियों से अलग कैसे था?",
+"[2025 • 3/2/1] पोतोहू के भविष्य की चिंता भगत ने किस तरह की और इससे कौन-से गुण सामने आते हैं?",
+"[2025 • 3/3/1] भगत ने कबीर की शिक्षाओं को अपने आचरण में कैसे उतारा?"
+],long:[
+"[2025 • 3/3/2] बेटे की मृत्यु के समय भगत के व्यवहार से उनके विश्वास और जीवन-दृष्टि का क्या पता चलता है?",
+"[2025 • 3/4/1] पुत्र की मृत्यु पर भगत का शोक मनाने का तरीका सामान्य लोगों से किस प्रकार अलग था?"
+]},
+lakhnavi:{short:[
+"[2022 टर्म-II • 3/1/1] लेखक ने रेल-यात्रा के लिए सेकंड क्लास का टिकट क्यों लिया?",
+"[2022 टर्म-II • 3/2/1] नवाब साहब द्वारा खीरा न खाने का बताया गया कारण कितना वास्तविक था?",
+"[2024 • 3/5/1] खीरे की फाँकें बाहर फेंकने की घटना से कौन-सा व्यवहार सामने आता है?"
+],long:[
+"[2022 टर्म-II • 3/2/2] लेखक और नवाब साहब दोनों की इच्छा होते हुए भी खीरा न खाने के कारणों की तुलना कीजिए।",
+"[2025 • 3/2/1] नवाब साहब और लेखक के व्यवहार में दिखावे तथा झूठे आत्मसम्मान के उदाहरण स्पष्ट कीजिए।"
+]},
+ekkahani:{short:[
+"[2023 • 3/4/1] मन्नू भंडारी के पिता को कोमल और संवेदनशील कहने के क्या आधार हैं?",
+"[2024 • 3/2/2] लेखिका के जीवन से आपको कौन-सी प्रेरणा मिलती है?",
+"[2025 • 3/3/1] लेखिका के व्यक्तित्व पर सकारात्मक और नकारात्मक प्रभाव डालने वाले दो व्यक्तियों का उल्लेख कीजिए।"
+],long:[
+"[2025 • 3/3/3] ‘एक कहानी यह भी’ के आधार पर अच्छे अध्यापक के दो आवश्यक गुण स्पष्ट कीजिए।",
+"[2025 • 3/6/1] शीला अग्रवाल ने लेखिका की साहित्यिक रुचि और देशप्रेम को किस प्रकार दिशा दी?"
+]},
+naubat:{short:[
+"[2023 • 3/2/1] बिस्मिल्ला खाँ की संगीत-साधना की दो विशेषताएँ बताइए।",
+"[2024 • 3/3/1] काशी को संस्कृति की पाठशाला क्यों कहा गया है?",
+"[2025 • 3/1/1] बिस्मिल्ला खाँ की प्रतिभा के साथ उनके परिश्रम का उदाहरण दीजिए।",
+"[2026 • 3/4/1] बिस्मिल्ला खाँ काशी छोड़कर कहीं और क्यों नहीं जाना चाहते थे?"
+],long:[
+"[2024 • 3/3/2] बाहरी बनाव-श्रृंगार के स्थान पर रियाज़ और साधना को महत्त्व देने का संदेश स्पष्ट कीजिए।",
+"[2025 • 3/1/3] बिस्मिल्ला खाँ के जीवन से निरंतर अभ्यास और विनम्रता की क्या सीख मिलती है?"
+]},
+sanskriti:{short:[
+"[2023 • 3/1/1] ‘संस्कृत व्यक्ति’ किसे कहा गया है? उसकी विशेषताएँ लिखिए।",
+"[2024 • 3/3/3] क्या संस्कृति के समान असंस्कृति भी होती है? स्पष्ट कीजिए।",
+"[2025 • 3/1/1] सभ्यता और संस्कृति में अंतर बताइए।",
+"[2025 • 3/6/1] संस्कृति और असंस्कृति में मूल अंतर क्या है?"
+],long:[
+"[2024 • 3/3/3] लोक-कल्याण और आत्म-विनाश के साधनों के आधार पर संस्कृति तथा असंस्कृति का अंतर समझाइए।"
+]},
+mata:{short:[
+"[2025 • 3/4/1] बाबूजी किन परिस्थितियों में माताजी से नाराज़ होते थे? पाठ के आधार पर बताइए।",
+"[2025 • 3/4/2] भोलानाथ और उसके साथियों के खेलों से आज के बच्चों को क्या सीख मिल सकती है?"
+],long:[
+"[2025 • 3/4/1] ‘माता का अँचल’ में माता-पिता के स्नेह और बच्चे की मनःस्थिति का वर्णन कीजिए।"
+]},
+sana:{short:[
+"[2025 • 3/4/1] पर्यटन-स्थल पर स्थानीय गाइड की सहायता यात्रा को बेहतर कैसे बनाती है?",
+"[2025 • 3/4/2] कठिन प्राकृतिक परिस्थितियों में सीमा पर तैनात सैनिकों से नागरिक क्या प्रेरणा ले सकते हैं?"
+],long:[
+"[2025 • 3/4/3] ‘साना-साना हाथ जोड़ि’ में प्राकृतिक दृश्यों के साथ लेखिका की आंतरिक यात्रा किस प्रकार व्यक्त हुई है?"
+]},
+mainkyon:{short:[
+"[2025 • 3/4/2] अज्ञेय हिरोशिमा पर कविता लिखने के लिए क्यों विवश हुए?",
+"[2024 • 3/5/1] लिखना व्यक्ति को अपने भीतर की बेचैनी और विचारों को समझने में कैसे सहायता देता है?"
+],long:[
+"[2025 • 3/4/2] ‘मैं क्यों लिखता हूँ’ के आधार पर स्पष्ट कीजिए कि लेखन केवल बाहरी प्रेरणा नहीं, आंतरिक अनुभव से भी जन्म लेता है।"
+]},
+vakya:{short:[
+"[2025 • 3/4/1] दिए गए सरल वाक्य को संयुक्त वाक्य में बदलिए: शहनाई की आवाज़ का असर मन पर गहरा होता है।",
+"[2025 • 3/4/1] ‘माना जा सकता है कि वे संस्कृत बोल सकती थीं’ को सरल वाक्य में बदलिए।",
+"[2025 • 3/4/2] ‘जब मैं घर पहुँची तब रात हो चुकी थी’ में आश्रित उपवाक्य पहचानकर उसका भेद लिखिए।"
+],long:[
+"[2025 • 3/4/1] रचना के आधार पर वाक्य-भेद पहचानने और सरल, संयुक्त तथा मिश्र वाक्यों में रूपांतरण का अभ्यास कीजिए।"
+]},
+vachya:{short:[
+"[2025 • 3/4/1] ‘चलो, अब चला जाय’ में वाच्य पहचानकर उसका भेद लिखिए।",
+"[2025 • 3/4/1] ‘डॉक्टर साहब द्वारा मन्नू की प्रशंसा की गई’ को कर्तृवाच्य में बदलिए।",
+"[2025 • 3/4/1] ‘कविता प्रकृति की सुंदरता को प्रकट करती है’ को कर्मवाच्य में बदलिए।",
+"[2025 • 3/4/2] ‘तुमसे ठीक से कूदा नहीं जाता’ में वाच्य का भेद पहचानिए।"
+],long:[
+"[2025 • 3/4/1] कर्तृवाच्य, कर्मवाच्य और भाववाच्य की पहचान तथा रूपांतरण के प्रश्न हल कीजिए।"
+]},
+padparichay:{short:[
+"[2025 • 3/4/1] ‘मध्य सप्तक से नीचे की ध्वनि को मंद सप्तक कहते हैं’ में रेखांकित पद का पद-परिचय लिखिए।",
+"[2025 • 3/4/1] ‘साहसी युवती अभी बहुत कुछ कहना चाहती थी’ में रेखांकित पद का पद-परिचय लिखिए।",
+"[2025 • 3/4/1] ‘वे आजकल स्वतंत्र लेखन कर रहे हैं’ में रेखांकित पद का पद-परिचय लिखिए।"
+],long:[
+"[2025 • 3/4/1] संज्ञा, सर्वनाम, विशेषण, क्रिया और अव्यय के पद-परिचय का अभ्यास कीजिए।"
+]},
+alankar:{short:[
+"[2025 • 3/4/1] ‘पीपर पात सरिस मन डोला’ में अलंकार पहचानिए।",
+"[2025 • 3/4/1] ‘चरण कमल बंदौं हरि राई’ में अलंकार पहचानिए।",
+"[2025 • 3/4/1] अतिशयोक्ति अलंकार का अपना एक उदाहरण देकर स्पष्ट कीजिए।",
+"[2025 • 3/4/1] ‘सोहत ओढ़े पीत पट…’ पंक्ति में अलंकार पहचानिए।"
+],long:[
+"[2025 • 3/4/1] उपमा, रूपक, उत्प्रेक्षा, अतिशयोक्ति और मानवीकरण अलंकार को उदाहरण सहित पहचानने का अभ्यास कीजिए।"
+]},
+anuched:{short:[
+"[2025 • दिल्ली सेट 1] लगभग 120 शब्दों में ‘जलवायु परिवर्तन: गहराता संकट’ पर अनुच्छेद लिखिए; कारण और समाधान शामिल करें।",
+"[2025 • दिल्ली सेट 1] लगभग 120 शब्दों में ‘नारी सशक्तीकरण’ पर अनुच्छेद लिखिए; आवश्यकता और भारत की स्थिति बताइए।",
+"[2025 • दिल्ली सेट 1] लगभग 120 शब्दों में ‘नैतिक शिक्षा: आज की आवश्यकता’ पर अनुच्छेद लिखिए।",
+"[2025 • बाहरी दिल्ली सेट] ‘पर्यावरण की आत्मा: वृक्ष’, ‘डिजिटल इंडिया’ या ‘डेंगू बुखार की मार’ में से किसी एक पर संकेत-बिंदुओं सहित अनुच्छेद लिखिए।"
+],long:[
+"[2025 • बोर्ड प्रश्न-पत्र] संकेत-बिंदुओं को आधार बनाकर लगभग 120 शब्दों में विषय का परिचय, मुख्य पक्ष और निष्कर्ष लिखिए।"
+]},
+patra:{short:[
+"[2025 • दिल्ली सेट 1] छोटे भाई को संयमित और स्वस्थ जीवनशैली का महत्त्व समझाते हुए लगभग 100 शब्दों में पत्र लिखिए।",
+"[2025 • दिल्ली सेट 1] दूसरे शहर में प्रवेश के लिए चरित्र प्रमाण-पत्र माँगते हुए प्रधानाचार्य को लगभग 100 शब्दों में औपचारिक पत्र लिखिए।",
+"[2025 • बोर्ड प्रश्न-पत्र] मोहल्ले में आवारा पशुओं की समस्या के समाधान हेतु नगरपालिका अध्यक्ष को पत्र लिखिए।"
+],long:[
+"[2025 • बोर्ड प्रश्न-पत्र] दिए गए प्रसंग के अनुसार लगभग 100 शब्दों में औपचारिक अथवा अनौपचारिक पत्र लिखिए; प्रारूप, विषय-वस्तु और भाषा का ध्यान रखें।"
+]},
+email:{short:[
+"[2025 • दिल्ली सेट 1] स्थानीय शॉपिंग सेंटर में कंप्यूटर ऑपरेटर पद के लिए लगभग 80 शब्दों का स्ववृत्त तैयार कीजिए।",
+"[2025 • दिल्ली सेट 1] पिता का पैन कार्ड खो जाने पर आयकर अधिकारी को लगभग 80 शब्दों में ई-मेल लिखिए।",
+"[2025 • बाहरी दिल्ली सेट] पुस्तकालय अध्यक्ष पद के आवेदन हेतु लगभग 80 शब्दों में स्ववृत्त तैयार कीजिए।",
+"[2025 • बाहरी दिल्ली सेट] विद्यालय के रिकॉर्ड में जन्मतिथि सुधारने हेतु प्रधानाचार्य को लगभग 80 शब्दों में ई-मेल लिखिए।"
+],long:[
+"[2025 • बोर्ड प्रश्न-पत्र] स्ववृत्त में व्यक्तिगत विवरण, शैक्षिक योग्यता, अनुभव और कौशल को संक्षेप में व्यवस्थित कीजिए। ई-मेल में प्रेषक, प्राप्तकर्ता, विषय और स्पष्ट निवेदन शामिल कीजिए।"
+]},
+admessage:{short:[
+"[2025 • दिल्ली सेट 1] पेट्रोलियम मंत्रालय की ओर से ऊर्जा संरक्षण पर लगभग 40 शब्दों का आकर्षक जनहित विज्ञापन तैयार कीजिए।",
+"[2025 • दिल्ली सेट 1] बड़ी बहन के कैप्टन से मेजर पद पर पदोन्नत होने पर लगभग 40 शब्दों का बधाई-संदेश लिखिए।",
+"[2025 • बाहरी दिल्ली सेट] ट्रैफिक पुलिस की ओर से सड़क सुरक्षा के प्रति जागरूकता फैलाने वाला विज्ञापन तैयार कीजिए।",
+"[2025 • बाहरी दिल्ली सेट] 100 मीटर बाधा दौड़ में प्रथम आए मित्र को बधाई देते हुए लगभग 40 शब्दों का संदेश लिखिए।"
+],long:[
+"[2025 • बोर्ड प्रश्न-पत्र] विज्ञापन में आकर्षक शीर्षक, मुख्य सूचना और जारीकर्ता लिखिए; संदेश में दिनांक, समय, संबोधन और प्रेषक का नाम दीजिए।"
+]},
+gadyansh:{short:[
+"[2025 • बोर्ड प्रश्न-पत्र] अपठित गद्यांश के आधार पर तथ्यात्मक, शब्दार्थ, कथन-कारण और आशय संबंधी प्रश्नों के उत्तर दीजिए।"
+],long:[]},
+kavyansh:{short:[
+"[2025 • बोर्ड प्रश्न-पत्र] अपठित काव्यांश के आधार पर प्रतीक, बिंब, केंद्रीय भाव और काव्यांश के आशय से जुड़े प्रश्न हल कीजिए।"
+],long:[]}
+};
+books.forEach(book=>book.chapters.forEach(chapter=>{
+ const data=verifiedPYQ[chapter.id];
+ if(data){
+  chapter.questions={short:[...data.short],long:[...data.long],case:[]};
+  chapter.pyq={short:[...data.short],long:[...data.long]};
+ }
+}));
+
+function buildQuestionBank(chapter){
+ const base=chapter.questions||{};
+ return {short:(base.short||[]).slice(0,8),long:(base.long||[]).slice(0,7),case:(base.case||[]).slice(0,3)};
+}
+function buildPYQBank(chapter){
+ const q=chapter.pyq||chapter.questions||{};
+ return {short:(q.short||[]).slice(0,5),long:(q.long||[]).slice(0,4)};
+}
+books.forEach(book=>book.chapters.forEach(chapter=>{chapter.q=buildQuestionBank(chapter);chapter.pyq=buildPYQBank(chapter);}));
+
+function getNCERTLink(book,chapter){
+ if(book.id==="poetry"||book.id==="prose") return `https://ncert.nic.in/textbook/pdf/jhks1${String(chapter.ncert).padStart(2,"0")}.pdf`;
+ if(book.id==="kritika") return `https://ncert.nic.in/textbook/pdf/jhkr1${String(chapter.ncert).padStart(2,"0")}.pdf`;
+ return null;
+}
+function getNotesLink(){return "#";}
+
+const overlay=document.getElementById("studyOverlay");
+const studyContent=document.getElementById("studyContent");
+const studyBook=document.getElementById("studyBook");
+const studyTitle=document.getElementById("studyTitle");
+const studyProgress=document.getElementById("studyProgress");
+const previousStudy=document.getElementById("previousStudy");
+const nextStudy=document.getElementById("nextStudy");
+const studyNavigation=document.getElementById("studyNavigation");
+let activeBook=null,activeChapter=null,activeMode="notes",activeQuestionTab="short",currentSlide=0;
+function safeText(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+function openStudy(book,chapter,mode){activeBook=book;activeChapter=chapter;activeMode=mode;currentSlide=0;activeQuestionTab="short";overlay.classList.add("show");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";renderStudy();}
+function renderNotes(){
+ const notes=activeChapter.notes||[],note=notes[currentSlide];
+ if(!note){studyContent.innerHTML="<p>इस विषय के नोट्स अभी उपलब्ध नहीं हैं।</p>";studyNavigation.style.display="none";return;}
+ studyNavigation.style.display="flex";studyBook.textContent=activeBook.name.toUpperCase();studyTitle.textContent=activeChapter.title;
+ const points=(note.points||[]).map(p=>`<li>${safeText(p)}</li>`).join("");
+ studyContent.innerHTML=`<div class="part-label">${note.part?safeText(note.part):"विस्तृत अध्ययन नोट्स"}</div><h1>${safeText(note.title)}</h1><p class="study-intro">कक्षा 10 हिंदी पाठ्यक्रम–अ • अध्यायवार अध्ययन सामग्री</p><div class="study-block"><h3>📖 सारांश एवं व्याख्या</h3><p>${safeText(note.summary)}</p></div><div class="study-block"><h3>⭐ महत्वपूर्ण बिंदु</h3><ul>${points}</ul></div>${note.examples?.length?`<div class="study-block example-block"><h3>✏️ उदाहरण / समझिए</h3><ul>${note.examples.map(x=>`<li>${safeText(x)}</li>`).join("")}</ul></div>`:""}${note.strategy?`<div class="study-block strategy-block"><h3>🎯 परीक्षा रणनीति और स्मार्ट ट्रिक्स</h3><p>${safeText(note.strategy)}</p></div>`:""}`;
+ studyProgress.textContent=`${currentSlide+1} / ${notes.length}`;previousStudy.disabled=currentSlide===0;nextStudy.disabled=currentSlide===notes.length-1;
+}
+function renderQuestionMode(){
+ const data=(activeMode==="questions"?activeChapter.q:activeChapter.pyq)||{};
+ const labels=activeBook.id==="writing"?(activeMode==="pyq"?{short:"CBSE पेपर-पैटर्न कार्य",long:"अतिरिक्त बोर्ड-शैली लेखन"}:{short:"लेखन अभ्यास • सेट 1",long:"लेखन अभ्यास • सेट 2",case:"संकेत-बिंदु आधारित लेखन"}):{short:"लघु उत्तरीय प्रश्न",long:"दीर्घ उत्तरीय प्रश्न",case:"योग्यता / परिस्थिति आधारित"};
+ const questions=data[activeQuestionTab]||[];
+ studyBook.textContent=activeBook.name.toUpperCase();studyTitle.textContent=activeMode==="pyq"?"PYQ पैटर्न अभ्यास":"महत्वपूर्ण प्रश्न";
+ const tabs=activeMode==="questions"?["short","long","case"]:["short","long"];
+ const tabHTML=tabs.map(tab=>`<button class="question-tab ${activeQuestionTab===tab?"active":""}" data-tab="${tab}" type="button">${labels[tab]}</button>`).join("");
+ const questionHTML=questions.length?questions.map((q,i)=>`<div class="question-item"><span class="question-tag">${labels[activeQuestionTab]||"PYQ अभ्यास"}</span><p><span class="question-number">प्रश्न ${i+1}.</span>${safeText(q)}</p><div class="answer-space"></div></div>`).join(""):`<p>इस श्रेणी में प्रश्न उपलब्ध नहीं हैं।</p>`;
+ const note=activeMode==="pyq"?`<div class="info-note">प्रश्नों के आगे दिए गए वर्ष/सेट वास्तविक CBSE बोर्ड-पेपर संकलन से लिए गए हैं। कुछ प्रश्नों की भाषा संक्षिप्त या सरल की गई है; इन्हें शब्दशः प्रतिलिपि न मानें। वास्तविक पुराने प्रश्नपत्र देखने के लिए <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener"><b>CBSE Previous Year Papers</b></a> और नवीनतम प्रारूप के लिए <a href="https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/HindiCourseA-SQP.pdf" target="_blank" rel="noopener"><b>CBSE Hindi A Sample Paper 2026-27</b></a> खोलें।</div>`:`<div class="info-note">लेखन के प्रश्न वास्तविक CBSE बोर्ड-पेपर 2025 के विषयों/प्रसंगों पर आधारित हैं। अनुच्छेद लगभग 120 शब्द, पत्र लगभग 100 शब्द, स्ववृत्त/ई-मेल लगभग 80 शब्द और विज्ञापन/संदेश लगभग 40 शब्द में लिखें।</div>`;
+ studyContent.innerHTML=`<div class="part-label">${activeMode==="pyq"?"PYQ • CBSE PAPER PATTERN":"अध्यायवार प्रश्न अभ्यास"}</div><h1>${safeText(activeChapter.title)}</h1><p class="study-intro">${activeMode==="pyq"?"CBSE के पिछले बोर्ड-पेपर (2022–2025) से चुने गए प्रश्न; जहाँ ज़रूरी हो भाषा सरल की गई है।":"NCERT पाठ्य-विषय और CBSE प्रश्न-शैली पर आधारित अध्यायवार अभ्यास प्रश्न।"}</p>${note}<div class="question-tabs">${tabHTML}</div><div>${questionHTML}</div>`;
+ studyNavigation.style.display="none";studyContent.querySelectorAll(".question-tab").forEach(btn=>btn.addEventListener("click",()=>{activeQuestionTab=btn.dataset.tab;renderQuestionMode();}));
+}
+function renderStudy(){if(activeMode==="notes")renderNotes();else renderQuestionMode();studyContent.scrollTop=0;document.querySelector(".study-window").scrollTop=0;}
+previousStudy.addEventListener("click",()=>{if(activeMode==="notes"&&currentSlide>0){currentSlide--;renderStudy();}});
+nextStudy.addEventListener("click",()=>{const notes=activeChapter?.notes||[];if(activeMode==="notes"&&currentSlide<notes.length-1){currentSlide++;renderStudy();}});
+function closeStudy(){overlay.classList.remove("show");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.getElementById("closeStudy").addEventListener("click",closeStudy);
+overlay.addEventListener("click",e=>{if(e.target===overlay)closeStudy();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("show"))closeStudy();});
+function makeCard(book,chapter,index){
+ const ncertUrl=getNCERTLink(book,chapter),showNCERT=!!ncertUrl;
+ const searchData=(chapter.title+" "+chapter.description+" "+book.name+" "+chapter.number).toLowerCase();
+ return `<article class="chapter-card" data-book="${book.id}" data-search="${safeText(searchData)}"><div class="chapter-top"><div class="chapter-icon">${chapter.icon}</div><span class="chapter-number">${chapter.number}</span></div><h3>${chapter.title}</h3><p class="chapter-description">${chapter.description}</p><div class="resource-label">Study Resources</div><div class="resource-buttons">${showNCERT?`<a class="resource-btn ncert" href="${ncertUrl}" target="_blank" rel="noopener">📖 NCERT</a>`:""}<button class="resource-btn notes study-open" type="button" data-book="${book.id}" data-chapter="${index}" data-mode="notes">📝 Notes</button><button class="resource-btn questions study-open" type="button" data-book="${book.id}" data-chapter="${index}" data-mode="questions">✍️ Questions</button><button class="resource-btn pyq study-open" type="button" data-book="${book.id}" data-chapter="${index}" data-mode="pyq">🏆 PYQ</button></div></article>`;
+}
+const sectionContainer=document.getElementById("chapterSections"),searchInput=document.getElementById("chapterSearch"),chapterCount=document.getElementById("chapterCount"),noResults=document.getElementById("noResults");
+let activeFilter="all";
+function renderChapters(){sectionContainer.innerHTML="";books.forEach(book=>{const section=document.createElement("section");section.className="book-section";section.dataset.book=book.id;section.innerHTML=`<h2 class="book-heading">${book.icon} ${book.name}<span>(${book.chapters.length} विषय)</span></h2><p class="section-description">${book.description}</p><div class="chapter-grid">${book.chapters.map((ch,i)=>makeCard(book,ch,i)).join("")}</div>`;sectionContainer.appendChild(section);});updateSearch();}
+sectionContainer.addEventListener("click",e=>{const button=e.target.closest(".study-open");if(!button)return;const book=books.find(x=>x.id===button.dataset.book);if(!book)return;const chapter=book.chapters[Number(button.dataset.chapter)];if(!chapter)return;openStudy(book,chapter,button.dataset.mode);});
+function updateSearch(){const text=searchInput.value.toLowerCase().trim();let total=0;document.querySelectorAll(".chapter-card").forEach(card=>{const show=card.dataset.search.includes(text)&&(activeFilter==="all"||card.dataset.book===activeFilter);card.style.display=show?"":"none";if(show)total++;});document.querySelectorAll(".book-section").forEach(section=>{section.style.display=[...section.querySelectorAll(".chapter-card")].some(c=>c.style.display!=="none")?"":"none";});chapterCount.textContent=total;noResults.style.display=total===0?"block":"none";}
+searchInput.addEventListener("input",updateSearch);
+document.getElementById("filters").addEventListener("click",e=>{const button=e.target.closest(".filter-btn");if(!button)return;activeFilter=button.dataset.filter;document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b===button));updateSearch();});
+const themeButton=document.getElementById("themeButton");function applyTheme(theme){document.body.classList.toggle("dark",theme==="dark");themeButton.textContent=theme==="dark"?"☀️":"🌙";}let savedTheme="light";try{savedTheme=localStorage.getItem("edufix-theme")||"light";}catch(e){}applyTheme(savedTheme);themeButton.addEventListener("click",()=>{const theme=document.body.classList.contains("dark")?"light":"dark";applyTheme(theme);try{localStorage.setItem("edufix-theme",theme);}catch(e){}});
+renderChapters();
+</script>
+</body>
+</html>

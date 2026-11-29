@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Science | Edufix</title>
+<style>
+:root{--primary:#2563eb;--primary-dark:#1d4ed8;--purple:#7c3aed;--text:#172554;--muted:#64748b;--bg:#f5f7ff;--card:#fff;--border:#e5eaf5}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}a{text-decoration:none}
+.navbar{width:100%;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.92);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--primary);font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;font-size:20px}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:#334155;background:#f1f5f9;padding:11px 17px;border-radius:12px;font-size:14px;font-weight:700;transition:.2s}
+.back-link:hover{background:#e2e8f0;transform:translateX(-2px)}
+.hero{padding:55px 7% 45px;background:radial-gradient(circle at 85% 20%,rgba(167,139,250,.35),transparent 30%),linear-gradient(135deg,#102f63,#263f91 55%,#6339b9);color:white;overflow:hidden;position:relative}
+.hero-content{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:35px}.hero-text{max-width:700px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);border-radius:30px;font-size:12px;font-weight:700;margin-bottom:20px;color:#e0e7ff}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.15;letter-spacing:-1.5px;margin-bottom:17px}.hero h1 span{color:#c4b5fd}
+.hero p{color:#dbeafe;font-size:16px;line-height:1.8;max-width:620px}.hero-visual{width:150px;height:150px;flex-shrink:0;display:grid;place-items:center;border-radius:35px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:75px;transform:rotate(5deg);box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.main{max-width:1200px;margin:auto;padding:42px 22px 65px}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:25px}
+.section-heading h2{font-size:28px;letter-spacing:-.7px;margin-bottom:8px}.section-heading p{color:var(--muted);font-size:14px;line-height:1.6}
+.chapter-count{white-space:nowrap;color:#4f46e5;background:#eef2ff;border:1px solid #e0e7ff;padding:10px 15px;border-radius:30px;font-size:13px;font-weight:700}
+.search-area{display:flex;align-items:center;gap:12px;margin-bottom:28px}.search-wrap{position:relative;flex:1}.search-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:18px;pointer-events:none}
+.search-box{width:100%;padding:16px 18px 16px 48px;border:1px solid #dbe3f0;border-radius:15px;background:white;outline:none;font-size:15px;color:var(--text);box-shadow:0 4px 15px rgba(30,64,175,.03);transition:.2s}
+.search-box:focus{border-color:#818cf8;box-shadow:0 0 0 4px rgba(99,102,241,.1)}.search-box::placeholder{color:#94a3b8}
+.chapter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.chapter-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:23px;box-shadow:0 5px 18px rgba(30,64,175,.035);display:flex;flex-direction:column;min-width:0;transition:transform .22s,box-shadow .22s,border-color .22s}
+.chapter-card:hover{transform:translateY(-5px);border-color:#c7d2fe;box-shadow:0 16px 35px rgba(30,64,175,.1)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.chapter-number{display:inline-flex;align-items:center;gap:7px;color:#4f46e5;background:#eef2ff;padding:7px 10px;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.4px}
+.chapter-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#f1f5f9;font-size:23px}
+.chapter-card h3{font-size:18px;line-height:1.45;letter-spacing:-.25px;margin-bottom:10px;min-height:52px}.chapter-description{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:20px;flex:1}
+.resource-label{color:#94a3b8;font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:11px}.resource-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.resource-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:10px 8px;border-radius:11px;border:1px solid transparent;font-family:inherit;font-size:12px;font-weight:700;text-align:center;cursor:pointer;transition:.2s}
+.resource-btn:hover{transform:translateY(-2px);filter:brightness(.97)}.pdf-btn{background:#eaf3ff;border-color:#dbeafe;color:#1d4ed8}.notes-btn{background:#eafaf1;border-color:#d1fae5;color:#047857}
+.questions-btn{background:#fff7df;border-color:#fef3c7;color:#a16207}.test-btn{background:#f3edff;border-color:#ede9fe;color:#6d28d9}
+.empty-message{display:none;text-align:center;padding:55px 20px;background:white;border:1px dashed #cbd5e1;border-radius:18px;color:var(--muted);line-height:1.8}
+.empty-message strong{display:block;color:var(--text);font-size:19px;margin-bottom:8px}
+.study-tip{margin-top:35px;padding:22px 25px;border-radius:18px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #e0e7ff;display:flex;align-items:center;gap:16px}
+.tip-icon{width:45px;height:45px;flex-shrink:0;display:grid;place-items:center;background:white;border-radius:14px;font-size:22px}.study-tip h3{font-size:15px;margin-bottom:6px;color:#3730a3}.study-tip p{color:#6366a0;font-size:13px;line-height:1.7}
+footer{background:#102448;color:#cbd5e1;padding:30px 20px;text-align:center}footer .footer-logo{color:white;font-size:20px;font-weight:800;margin-bottom:9px}footer p{font-size:13px;line-height:1.7;color:#94a3b8}
+/* QUIZ MODAL */
+.quiz-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.78);z-index:9999;padding:18px;overflow-y:auto;align-items:center;justify-content:center}
+.quiz-overlay.active{display:flex}.quiz-box{width:100%;max-width:740px;background:white;border-radius:22px;padding:26px;box-shadow:0 25px 70px rgba(0,0,0,.25);margin:auto}
+.quiz-top-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.quiz-back{border:1px solid #dbe3f0;background:#f8fafc;color:#334155;padding:10px 14px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.quiz-header h2{font-size:22px;color:#172554}
+.quiz-timer{background:#fff1f2;color:#be123c;padding:10px 15px;border-radius:12px;font-weight:800;white-space:nowrap}
+.quiz-progress{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin-bottom:25px}.quiz-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#7c3aed);transition:width .2s}
+.quiz-question-number{color:#6366f1;font-size:13px;font-weight:800;margin-bottom:12px}.quiz-question{font-size:20px;line-height:1.6;margin-bottom:22px;color:#172554}
+.quiz-options{display:grid;gap:12px}.quiz-option{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #dbe3f0;border-radius:13px;cursor:pointer;font-size:15px;line-height:1.5;transition:.2s}
+.quiz-option:hover{background:#f5f7ff;border-color:#818cf8}.quiz-option.selected{background:#eef2ff;border-color:#6366f1;color:#3730a3;font-weight:700}
+.quiz-option input{accent-color:#4f46e5;width:17px;height:17px;flex-shrink:0}
+.quiz-navigation{display:flex;justify-content:space-between;gap:12px;margin-top:25px;flex-wrap:wrap}.quiz-nav-btn{border:none;padding:12px 20px;border-radius:12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.quiz-prev{background:#f1f5f9;color:#334155}.quiz-next{background:#2563eb;color:white}.quiz-submit{background:#16a34a;color:white}.quiz-nav-btn:disabled{opacity:.45;cursor:not-allowed}
+.quiz-result{display:none;text-align:center;padding:20px 0}.quiz-result.active{display:block}.quiz-result h2{color:#172554;font-size:28px;margin-bottom:15px}
+.quiz-score{font-size:45px;font-weight:900;color:#4f46e5;margin:20px 0}.quiz-result p{color:#64748b;line-height:1.7;margin-bottom:20px}
+.quiz-close-btn{background:#2563eb;color:white;border:none;padding:13px 22px;border-radius:12px;font-weight:700;cursor:pointer}
+@media(max-width:950px){.chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-visual{width:120px;height:120px;font-size:60px}}
+@media(max-width:620px){.navbar{padding:14px 5%}.logo{font-size:21px}.logo-icon{width:34px;height:34px}.back-link{padding:10px 12px;font-size:12px}
+.hero{padding:40px 6%}.hero-content{gap:15px}.hero h1{font-size:34px}.hero p{font-size:14px}.hero-visual{width:75px;height:75px;border-radius:22px;font-size:38px}
+.main{padding:32px 15px 45px}.section-heading{align-items:flex-start;flex-direction:column;gap:12px}.section-heading h2{font-size:24px}.chapter-grid{grid-template-columns:1fr;gap:15px}.chapter-card{padding:20px}.chapter-card h3{min-height:auto}.study-tip{padding:18px;align-items:flex-start}
+.quiz-box{padding:18px;border-radius:17px}.quiz-header h2{font-size:18px}.quiz-question{font-size:17px}.quiz-option{padding:12px;font-size:14px}.quiz-navigation{justify-content:stretch}.quiz-nav-btn{flex:1;padding:12px 10px}.quiz-score{font-size:38px}}
+@media(max-width:380px){.hero-visual{display:none}.resource-btn{font-size:11px}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+<a href="index.html" class="logo"><span class="logo-icon">E</span>Edufix</a>
+<a href="index.html" class="back-link">← Back to Home</a>
+</nav>
+<section class="hero">
+<div class="hero-content">
+<div class="hero-text">
+<div class="hero-badge">📘 CLASS 10 • SCIENCE</div>
+<h1>Explore Science.<br><span>Learn with Edufix.</span></h1>
+<p>Your complete Science study hub. Access NCERT chapters, revise important concepts and prepare for your board exams chapter by chapter.</p>
+</div>
+<div class="hero-visual">🔬</div>
+</div>
+</section>
+<main class="main">
+<div class="section-heading">
+<div><h2>NCERT Science Chapters</h2><p>Select a chapter and start learning at your own pace.</p></div>
+<div class="chapter-count" id="chapterCount">13 Chapters</div>
+</div>
+<div class="search-area"><div class="search-wrap"><span class="search-icon">⌕</span>
+<input type="search" id="chapterSearch" class="search-box" placeholder="Search chapter by name or number..." aria-label="Search Science chapters">
+</div></div>
+<section class="chapter-grid" id="chapterGrid"></section>
+<div class="empty-message" id="emptyMessage"><strong>No chapter found</strong>Try searching with a different chapter name or number.</div>
+<section class="study-tip"><div class="tip-icon">💡</div><div><h3>Study Smart with Edufix</h3><p>Read the NCERT chapter carefully, make short notes, practise important questions and revise regularly.</p></div></section>
+</main>
+<footer><div class="footer-logo">Edufix</div><p>Learn Better. Revise Smarter. Achieve More.</p><p>Class 10 Science Study Hub</p></footer>
+
+<!-- QUIZ WINDOW: Back to Chapters is always available during the test -->
+<div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-label="Chapter test">
+<div class="quiz-box">
+<div id="quizMain">
+<div class="quiz-top-actions">
+<button class="quiz-back" id="quizBack">← Back to Chapters</button>
+<span class="quiz-timer" id="quizTimer">10:00</span>
+</div>
+<div class="quiz-header"><h2 id="quizTitle">Chapter Test</h2></div>
+<div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+<div class="quiz-question-number" id="quizQuestionNumber">Question 1 of 20</div>
+<div class="quiz-question" id="quizQuestion"></div>
+<div class="quiz-options" id="quizOptions"></div>
+<div class="quiz-navigation">
+<button class="quiz-nav-btn quiz-prev" id="quizPrev">← Previous</button>
+<button class="quiz-nav-btn quiz-next" id="quizNext">Next →</button>
+<button class="quiz-nav-btn quiz-submit" id="quizSubmit">Submit Test</button>
+</div>
+</div>
+<div class="quiz-result" id="quizResult">
+<h2>Test Completed!</h2><div class="quiz-score" id="quizScore">0 / 20</div>
+<p id="quizResultMessage"></p>
+<button class="quiz-close-btn" id="quizClose">Back to Chapters</button>
+</div>
+</div>
+</div>
+
+<script>
+const chapters = [
+{
+"number": 1,
+"title": "Chemical Reactions and Equations",
+"icon": "🧪",
+"description": "Chemical reactions, equations and types of reactions.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+},
+{
+"number": 2,
+"title": "Acids, Bases and Salts",
+"icon": "⚗️",
+"description": "Properties, indicators, pH and common salts.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc102.pdf"
+},
+{
+"number": 3,
+"title": "Metals and Non-metals",
+"icon": "🔩",
+"description": "Properties, reactions and extraction of metals.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc103.pdf"
+},
+{
+"number": 4,
+"title": "Carbon and its Compounds",
+"icon": "🧬",
+"description": "Carbon bonding, compounds and functional groups.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc104.pdf"
+},
+{
+"number": 5,
+"title": "Life Processes",
+"icon": "🌱",
+"description": "Nutrition, respiration, transportation and excretion.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc105.pdf"
+},
+{
+"number": 6,
+"title": "Control and Coordination",
+"icon": "🧠",
+"description": "Nervous system, hormones and coordination in organisms.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc106.pdf"
+},
+{
+"number": 7,
+"title": "How do Organisms Reproduce?",
+"icon": "🌼",
+"description": "Reproduction in plants and animals.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc107.pdf"
+},
+{
+"number": 8,
+"title": "Heredity",
+"icon": "🧬",
+"description": "Inheritance, traits and variation.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc108.pdf"
+},
+{
+"number": 9,
+"title": "Light – Reflection and Refraction",
+"icon": "🔦",
+"description": "Mirrors, lenses, ray diagrams and light calculations.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc109.pdf"
+},
+{
+"number": 10,
+"title": "The Human Eye and the Colourful World",
+"icon": "👁️",
+"description": "Eye structure, vision defects and atmospheric effects.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc110.pdf"
+},
+{
+"number": 11,
+"title": "Electricity",
+"icon": "⚡",
+"description": "Current, potential difference, resistance and circuits.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc111.pdf"
+},
+{
+"number": 12,
+"title": "Magnetic Effects of Electric Current",
+"icon": "🧲",
+"description": "Magnetic fields, electric motors and generators.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc112.pdf"
+},
+{
+"number": 13,
+"title": "Our Environment",
+"icon": "🌍",
+"description": "Ecosystems, food chains and environmental issues.",
+"pdf": "https://ncert.nic.in/textbook/pdf/jesc113.pdf"
+}
+];
+const chapterQuestions={"1":[{"question":"Which of the following is a chemical change?","options":["Melting of ice","Boiling water","Rusting of iron","Breaking glass"],"answer":2},{"question":"Which gas is commonly released when a metal reacts with dilute acid?","options":["Oxygen","Hydrogen","Nitrogen","Carbon dioxide"],"answer":1},{"question":"What is the colour of copper sulphate solution?","options":["Red","Green","Blue","Yellow"],"answer":2},{"question":"A + B → AB represents which type of reaction?","options":["Decomposition","Combination","Displacement","Double displacement"],"answer":1},{"question":"In a decomposition reaction, a compound breaks into:","options":["One compound only","Two or more simpler substances","Only water","Only a metal"],"answer":1},{"question":"Which is a thermal decomposition reaction?","options":["CaO + H₂O → Ca(OH)₂","2H₂ + O₂ → 2H₂O","CaCO₃ → CaO + CO₂","Zn + CuSO₄ → ZnSO₄ + Cu"],"answer":2},{"question":"Which equation represents formation of water?","options":["H₂ + O₂ → H₂O","2H₂ + O₂ → 2H₂O","H₂ + 2O₂ → H₂O","2H₂ + 2O₂ → H₂O"],"answer":1},{"question":"Which law is used when balancing chemical equations?","options":["Law of gravity","Law of conservation of mass","Law of reflection","Law of constant volume"],"answer":1},{"question":"A more reactive element replacing another in a compound is a:","options":["Combination reaction","Displacement reaction","Decomposition reaction","Neutralisation"],"answer":1},{"question":"Which metal can displace copper from copper sulphate?","options":["Silver","Gold","Iron","Copper"],"answer":2},{"question":"Mixing sodium sulphate and barium chloride produces a white precipitate of:","options":["Sodium chloride","Barium sulphate","Barium oxide","Sodium oxide"],"answer":1},{"question":"Formation of an insoluble solid in a reaction is called:","options":["Precipitation","Combustion","Decomposition","Oxidation"],"answer":0},{"question":"Oxidation can be described as:","options":["Gain of oxygen","Loss of oxygen","Gain of hydrogen","Loss of nitrogen"],"answer":0},{"question":"Reduction can be described as:","options":["Gain of oxygen","Loss of oxygen","Gain of carbon dioxide","Formation of precipitate only"],"answer":1},{"question":"Oxidation and reduction occurring together is a:","options":["Combination reaction","Redox reaction","Precipitation reaction","Neutralisation"],"answer":1},{"question":"Which is an exothermic process?","options":["Thermal decomposition of CaCO₃","Respiration","Electrolysis of water","Heating lead nitrate"],"answer":1},{"question":"Addition of oxygen to a substance is:","options":["Reduction","Oxidation","Displacement","Precipitation"],"answer":1},{"question":"The brown coating formed on iron is called:","options":["Copper","Rust","Iron sulphide","Iron chloride"],"answer":1},{"question":"Which practice helps prevent rancidity?","options":["Leaving food open","Adding water","Keeping food in airtight containers","Keeping food in sunlight"],"answer":2},{"question":"Which brown gas is released when lead nitrate is heated?","options":["Hydrogen","Oxygen only","Nitrogen dioxide","Carbon dioxide"],"answer":2}],"2":[{"question":"An acid turns blue litmus:","options":["Blue","Red","Green","Colourless"],"answer":1},{"question":"A base turns red litmus:","options":["Blue","Red","Yellow","Colourless"],"answer":0},{"question":"The pH of a neutral solution at room temperature is:","options":["0","5","7","14"],"answer":2},{"question":"Which acid is present in lemon juice?","options":["Acetic acid","Citric acid","Lactic acid","Formic acid"],"answer":1},{"question":"The acid present in vinegar is:","options":["Citric acid","Acetic acid","Hydrochloric acid","Sulphuric acid"],"answer":1},{"question":"Which is a natural indicator?","options":["Phenolphthalein","Methyl orange","Litmus","Universal indicator only"],"answer":2},{"question":"A solution with pH 2 is:","options":["Strongly acidic","Neutral","Weakly basic","Strongly basic"],"answer":0},{"question":"Which gas is evolved when an acid reacts with a metal carbonate?","options":["Hydrogen","Oxygen","Carbon dioxide","Nitrogen"],"answer":2},{"question":"Acid + Base generally produces:","options":["Salt and water","Metal and hydrogen","Carbon and oxygen","Only gas"],"answer":0},{"question":"The chemical name of common salt is:","options":["Sodium carbonate","Sodium chloride","Sodium hydroxide","Calcium chloride"],"answer":1},{"question":"The formula of baking soda is:","options":["Na₂CO₃","NaHCO₃","CaCO₃","NaOH"],"answer":1},{"question":"Washing soda contains how many water molecules per formula unit?","options":["2","5","7","10"],"answer":3},{"question":"The formula of bleaching powder is commonly written as:","options":["CaOCl₂","NaCl","CaCO₃","CaSO₄"],"answer":0},{"question":"Plaster of Paris is:","options":["CaSO₄·2H₂O","CaSO₄·½H₂O","CaCO₃","CaO"],"answer":1},{"question":"Which substance is used to make Plaster of Paris?","options":["Gypsum","Limestone","Baking soda","Common salt"],"answer":0},{"question":"When an acid is diluted, its concentration of H⁺ ions:","options":["Increases","Decreases","Remains exactly same","Becomes zero"],"answer":1},{"question":"Tooth decay can begin when mouth pH falls below approximately:","options":["9.0","7.0","5.5","12.0"],"answer":2},{"question":"Which salt is used in soda-acid fire extinguishers?","options":["Baking soda","Common salt","Washing soda","Bleaching powder"],"answer":0},{"question":"Which gas is produced when baking soda reacts with an acid?","options":["O₂","H₂","CO₂","Cl₂"],"answer":2},{"question":"Acids in water produce which ions?","options":["OH⁻","H⁺/H₃O⁺","Na⁺ only","Cl⁻ only"],"answer":1}],"3":[{"question":"Which metal is liquid at room temperature?","options":["Iron","Mercury","Aluminium","Copper"],"answer":1},{"question":"Which non-metal is a good conductor of electricity?","options":["Sulphur","Phosphorus","Graphite","Oxygen"],"answer":2},{"question":"Metals generally form:","options":["Positive ions","Negative ions","No ions","Only molecules"],"answer":0},{"question":"Which metal is stored under kerosene?","options":["Copper","Sodium","Iron","Gold"],"answer":1},{"question":"Which is the most reactive among these?","options":["Copper","Silver","Potassium","Gold"],"answer":2},{"question":"The reaction of a metal with oxygen generally forms:","options":["Metal oxide","Metal chloride","Metal sulphate","Hydrogen"],"answer":0},{"question":"Which oxide is amphoteric?","options":["Na₂O","MgO","Al₂O₃","CO₂"],"answer":2},{"question":"Which metal reacts vigorously with cold water?","options":["Copper","Sodium","Silver","Lead"],"answer":1},{"question":"Iron displaces copper from:","options":["Copper sulphate solution","Sodium chloride solution","Water only","Calcium carbonate"],"answer":0},{"question":"Aqua regia is a mixture of concentrated HCl and HNO₃ in ratio:","options":["1:1","1:3","3:1","2:1"],"answer":2},{"question":"Which metal is found in native state due to low reactivity?","options":["Sodium","Calcium","Gold","Magnesium"],"answer":2},{"question":"The process of obtaining metal from its ore is called:","options":["Refining only","Metallurgy","Crystallisation","Filtration"],"answer":1},{"question":"Sulphide ores are usually converted into oxides by:","options":["Calcination","Roasting","Electrolysis","Distillation"],"answer":1},{"question":"Carbonate ores are usually converted into oxides by:","options":["Roasting","Calcination","Hydration","Reduction by water"],"answer":1},{"question":"Which metal is extracted by electrolytic reduction?","options":["Sodium","Iron","Copper","Mercury"],"answer":0},{"question":"Galvanisation means coating iron with:","options":["Copper","Zinc","Tin","Silver"],"answer":1},{"question":"An alloy of copper and zinc is:","options":["Bronze","Brass","Steel","Solder"],"answer":1},{"question":"An alloy of copper and tin is:","options":["Brass","Bronze","Stainless steel","Duralumin"],"answer":1},{"question":"Which metal is used in thermite reaction?","options":["Aluminium","Silver","Gold","Sodium"],"answer":0},{"question":"Ionic compounds usually have:","options":["Low melting points","High melting points","No crystal structure","No charge"],"answer":1}],"4":[{"question":"Carbon has how many valence electrons?","options":["2","3","4","6"],"answer":2},{"question":"The ability of carbon to form long chains is called:","options":["Catenation","Ionisation","Sublimation","Neutralisation"],"answer":0},{"question":"A covalent bond is formed by:","options":["Transfer of electrons","Sharing of electrons","Loss of protons","Sharing of neutrons"],"answer":1},{"question":"The molecular formula of methane is:","options":["CH₄","C₂H₆","C₂H₄","C₂H₂"],"answer":0},{"question":"The functional group of alcohols is:","options":["–COOH","–CHO","–OH","–CO–"],"answer":2},{"question":"The functional group of carboxylic acids is:","options":["–OH","–COOH","–Cl","–NH₂"],"answer":1},{"question":"The general formula of alkanes is:","options":["CₙH₂ₙ","CₙH₂ₙ₊₂","CₙH₂ₙ₋₂","CₙHₙ"],"answer":1},{"question":"Ethene contains which type of bond between carbon atoms?","options":["Single","Double","Triple","Ionic"],"answer":1},{"question":"Which is a saturated hydrocarbon?","options":["Ethene","Ethyne","Ethane","Benzene"],"answer":2},{"question":"The reaction of an unsaturated hydrocarbon with hydrogen is:","options":["Substitution","Addition","Neutralisation","Decomposition"],"answer":1},{"question":"Which catalyst is commonly used in hydrogenation of oils?","options":["Nickel","Sodium chloride","Copper sulphate","Calcium carbonate"],"answer":0},{"question":"Ethanol on oxidation forms:","options":["Ethane","Ethanoic acid","Methane","Propene"],"answer":1},{"question":"Ethanol reacts with sodium to release:","options":["Oxygen","Hydrogen","Carbon dioxide","Nitrogen"],"answer":1},{"question":"Ethanoic acid reacts with sodium carbonate to release:","options":["Hydrogen","Oxygen","Carbon dioxide","Chlorine"],"answer":2},{"question":"The reaction between an alcohol and a carboxylic acid forms:","options":["Soap","Ester","Alkane","Salt only"],"answer":1},{"question":"Esters generally have:","options":["Fruity smell","No smell always","Sharp metallic smell","Blue colour"],"answer":0},{"question":"Soap molecules form structures in water called:","options":["Crystals","Micelles","Alloys","Polymers"],"answer":1},{"question":"Hard water reduces the cleaning action of soap because it forms:","options":["Oxygen","Scum","Alcohol","Ester"],"answer":1},{"question":"Which is a member of the same homologous series as methane?","options":["Ethane","Ethanol","Ethanoic acid","Chloroethene"],"answer":0},{"question":"Complete combustion of carbon compounds produces mainly:","options":["CO₂ and water","Carbon and hydrogen","Nitrogen and water","Sulphur dioxide"],"answer":0}],"5":[{"question":"The process by which organisms obtain and use food is:","options":["Respiration","Nutrition","Excretion","Transport"],"answer":1},{"question":"Green plants prepare food by:","options":["Respiration","Photosynthesis","Transpiration","Fermentation"],"answer":1},{"question":"Which pigment absorbs sunlight for photosynthesis?","options":["Haemoglobin","Chlorophyll","Melanin","Insulin"],"answer":1},{"question":"The raw materials for photosynthesis are:","options":["Oxygen and glucose","CO₂ and water","Nitrogen and oxygen","Protein and water"],"answer":1},{"question":"Stomata are mainly involved in:","options":["Gas exchange","Reproduction only","Water absorption from soil","Food storage"],"answer":0},{"question":"Salivary amylase helps digest:","options":["Proteins","Fats","Starch","Vitamins"],"answer":2},{"question":"Bile is produced by the:","options":["Pancreas","Liver","Stomach","Small intestine"],"answer":1},{"question":"Most absorption of digested food occurs in the:","options":["Stomach","Large intestine","Small intestine","Oesophagus"],"answer":2},{"question":"The respiratory pigment in human blood is:","options":["Chlorophyll","Haemoglobin","Insulin","Pepsin"],"answer":1},{"question":"Aerobic respiration takes place mainly in:","options":["Ribosomes","Mitochondria","Nucleus","Vacuoles"],"answer":1},{"question":"Anaerobic respiration in yeast produces:","options":["Alcohol and CO₂","Water only","Oxygen","Lactic acid only"],"answer":0},{"question":"The functional unit of kidney is:","options":["Neuron","Nephron","Alveolus","Villus"],"answer":1},{"question":"The upward movement of water in xylem is helped by:","options":["Transpiration pull","Digestion","Fermentation","Blood pressure"],"answer":0},{"question":"Food is transported in plants through:","options":["Xylem","Phloem","Stomata","Root hairs"],"answer":1},{"question":"The human heart has how many chambers?","options":["2","3","4","5"],"answer":2},{"question":"Blood vessels carrying blood away from the heart are:","options":["Veins","Arteries","Capillaries only","Lymph vessels"],"answer":1},{"question":"The main function of alveoli is:","options":["Food absorption","Gas exchange","Blood clotting","Urine formation"],"answer":1},{"question":"Which part prevents food from entering the windpipe?","options":["Epiglottis","Diaphragm","Larynx","Bronchus"],"answer":0},{"question":"In plants, loss of water vapour through leaves is:","options":["Translocation","Transpiration","Photosynthesis","Respiration"],"answer":1},{"question":"Which system removes metabolic wastes from the body?","options":["Digestive","Excretory","Nervous","Skeletal"],"answer":1}],"6":[{"question":"The basic unit of the nervous system is:","options":["Neuron","Nephron","Alveolus","Villus"],"answer":0},{"question":"The gap between two neurons is called:","options":["Synapse","Axon","Dendrite","Receptor"],"answer":0},{"question":"A quick automatic response to a stimulus is:","options":["Voluntary action","Reflex action","Growth","Digestion"],"answer":1},{"question":"The main coordinating centre of the body is:","options":["Heart","Brain","Kidney","Liver"],"answer":1},{"question":"Which part of the brain maintains posture and balance?","options":["Cerebrum","Cerebellum","Medulla","Hypothalamus"],"answer":1},{"question":"The medulla controls activities such as:","options":["Thinking","Breathing and heartbeat","Memory only","Vision"],"answer":1},{"question":"Plant growth towards light is called:","options":["Geotropism","Phototropism","Hydrotropism","Chemotropism"],"answer":1},{"question":"Roots growing towards gravity show:","options":["Positive geotropism","Negative geotropism","Phototropism","Thigmotropism"],"answer":0},{"question":"The hormone that regulates blood sugar is:","options":["Thyroxine","Insulin","Adrenaline","Growth hormone"],"answer":1},{"question":"Thyroxine requires which element for its production?","options":["Iron","Iodine","Calcium","Sodium"],"answer":1},{"question":"Adrenaline is secreted by:","options":["Thyroid gland","Adrenal glands","Pancreas","Pituitary only"],"answer":1},{"question":"The plant hormone that promotes cell elongation is:","options":["Auxin","Abscisic acid","Ethylene only","Insulin"],"answer":0},{"question":"Which hormone helps in fruit ripening?","options":["Auxin","Ethylene","Thyroxine","Adrenaline"],"answer":1},{"question":"The endocrine glands release hormones directly into:","options":["Digestive tract","Blood","Nerve cells","Lungs"],"answer":1},{"question":"Which gland is often called the master gland?","options":["Pituitary","Pancreas","Adrenal","Thyroid"],"answer":0},{"question":"A receptor detects:","options":["Only hormones","Stimuli","Only enzymes","Waste products"],"answer":1},{"question":"The spinal cord is protected by the:","options":["Rib cage","Vertebral column","Skull only","Pelvis"],"answer":1},{"question":"A nerve impulse travels along the:","options":["Neuron","Nephron","Alveolus","Platelet"],"answer":0},{"question":"The response of tendrils to touch is:","options":["Thigmotropism","Phototropism","Hydrotropism","Chemotropism"],"answer":0},{"question":"Which system coordinates rapid responses using electrical signals?","options":["Endocrine system","Nervous system","Digestive system","Excretory system"],"answer":1}],"7":[{"question":"Asexual reproduction generally involves:","options":["Two parents","One parent","Gamete fusion always","Fertilisation"],"answer":1},{"question":"Binary fission is common in:","options":["Amoeba","Human","Mango tree","Bird"],"answer":0},{"question":"Budding occurs in:","options":["Hydra","Fern only","Human","Earthworm"],"answer":0},{"question":"A fragment developing into a new organism is:","options":["Fragmentation","Pollination","Fertilisation","Germination"],"answer":0},{"question":"Spore formation occurs in:","options":["Rhizopus","Human","Fish","Mammal"],"answer":0},{"question":"Vegetative propagation can occur through:","options":["Stem","Only seeds","Only flowers","Only pollen"],"answer":0},{"question":"The male reproductive part of a flower is:","options":["Pistil","Stamen","Sepal","Petal"],"answer":1},{"question":"The female reproductive part of a flower is:","options":["Stamen","Pistil","Anther","Filament"],"answer":1},{"question":"Pollen grains are produced in the:","options":["Stigma","Anther","Ovary","Style"],"answer":1},{"question":"Transfer of pollen from anther to stigma is:","options":["Fertilisation","Pollination","Germination","Dispersal"],"answer":1},{"question":"Fusion of male and female gametes is:","options":["Pollination","Fertilisation","Budding","Fragmentation"],"answer":1},{"question":"After fertilisation, the ovule usually develops into:","options":["Fruit","Seed","Petal","Stigma"],"answer":1},{"question":"In humans, fertilisation usually occurs in the:","options":["Uterus","Oviduct","Vagina","Ovary"],"answer":1},{"question":"The organ where embryo develops in humans is:","options":["Ovary","Uterus","Oviduct","Cervix"],"answer":1},{"question":"The placenta helps in:","options":["Exchange of nutrients and wastes","Producing pollen","Digestion of food","Making bones"],"answer":0},{"question":"Which method can prevent pregnancy and reduce STI risk?","options":["Condom","Copper only","Hormonal injection only","Withdrawal always"],"answer":0},{"question":"The release of an ovum from an ovary is:","options":["Menstruation","Ovulation","Fertilisation","Implantation"],"answer":1},{"question":"Menstruation occurs when:","options":["The uterine lining is shed","The egg is fertilised","The placenta forms","Ovulation stops forever"],"answer":0},{"question":"Which method is a surgical contraceptive method?","options":["Condom","Copper-T","Vasectomy","Oral pill"],"answer":2},{"question":"Reproduction helps a species to:","options":["Maintain its population over generations","Stop variation","Avoid inheritance","Prevent growth"],"answer":0}],"8":[{"question":"Heredity is the transmission of traits from:","options":["Parents to offspring","Food to body","Environment to rocks","One organ to another"],"answer":0},{"question":"A trait that appears in F₁ generation in Mendel's cross is called:","options":["Recessive","Dominant","Acquired","Non-heritable"],"answer":1},{"question":"The alternative forms of a gene are called:","options":["Alleles","Tissues","Organs","Chromosomes only"],"answer":0},{"question":"In a monohybrid cross Aa × Aa, the genotypic ratio is:","options":["3:1","1:2:1","1:1","9:3:3:1"],"answer":1},{"question":"In Aa × Aa, the phenotype ratio with complete dominance is:","options":["1:2:1","3:1","1:1","2:1"],"answer":1},{"question":"A gene is a segment of:","options":["DNA","Protein only","Lipid","Starch"],"answer":0},{"question":"The genetic material in most organisms is:","options":["DNA","Glucose","Cellulose","Fat"],"answer":0},{"question":"Human females have sex chromosomes:","options":["XY","XX","YY","XO always"],"answer":1},{"question":"Human males have sex chromosomes:","options":["XX","XY","YY","ZZ"],"answer":1},{"question":"Which parent determines the sex of a human child genetically?","options":["Mother only","Father through X or Y sperm","Both always provide Y","Neither"],"answer":1},{"question":"A trait acquired during life is generally:","options":["Inherited through genes","Not inherited genetically","Always dominant","Always recessive"],"answer":1},{"question":"Variation among individuals can help a species:","options":["Adapt to changing environments","Stop evolution","Avoid reproduction","Lose all traits"],"answer":0},{"question":"Mendel performed his experiments on:","options":["Pea plants","Mango trees","Bacteria","Fruit flies"],"answer":0},{"question":"The observable characteristic of an organism is its:","options":["Phenotype","Genotype","Allele","DNA sequence only"],"answer":0},{"question":"The genetic constitution of an organism is its:","options":["Phenotype","Genotype","Species","Habitat"],"answer":1},{"question":"A recessive trait is expressed when:","options":["At least one dominant allele is present","Both alleles are recessive in a simple case","The organism is male only","The trait is acquired"],"answer":1},{"question":"Chromosomes are found in the:","options":["Nucleus","Cell wall","Vacuole","Golgi body"],"answer":0},{"question":"DNA replication is important before:","options":["Cell division","Digestion","Respiration only","Excretion"],"answer":0},{"question":"Evolution refers to changes in inherited traits over:","options":["One minute","Generations","One meal","One individual's lifetime only"],"answer":1},{"question":"Fossils provide evidence about:","options":["Past life forms","Only present climate","Future organisms","Only living bacteria"],"answer":0}],"9":[{"question":"The angle of incidence is equal to the angle of:","options":["Refraction","Reflection","Deviation","Dispersion"],"answer":1},{"question":"A concave mirror can form a real image that is:","options":["Always erect","Inverted","Always virtual","Always same size"],"answer":1},{"question":"The principal focus of a concave mirror is:","options":["Virtual always","Real","At infinity always","Behind mirror always"],"answer":1},{"question":"The mirror formula is:","options":["1/f = 1/v + 1/u","f = u + v","1/u = f + v","v = fu"],"answer":0},{"question":"Magnification for a mirror is:","options":["v/u","−v/u","u/v","f/u"],"answer":1},{"question":"A convex mirror is used as a rear-view mirror because it gives:","options":["Narrow field","Wide field of view","Real enlarged image","Inverted image"],"answer":1},{"question":"A convex lens is:","options":["Diverging","Converging","Plane","Reflecting only"],"answer":1},{"question":"A concave lens generally forms an image that is:","options":["Real and inverted","Virtual, erect and diminished","Real and enlarged","Always same size"],"answer":1},{"question":"The SI unit of power of a lens is:","options":["Metre","Dioptre","Watt","Joule"],"answer":1},{"question":"Power of a lens is calculated by:","options":["P = f in metres","P = 1/f in metres","P = f²","P = u/v"],"answer":1},{"question":"A lens of focal length +0.5 m has power:","options":["+2 D","−2 D","+0.5 D","−0.5 D"],"answer":0},{"question":"Refraction occurs because light changes:","options":["Colour only","Speed when entering another medium","Frequency always","Energy completely"],"answer":1},{"question":"Light bends towards the normal when it enters a medium where it travels:","options":["Faster","Slower","At same speed","Only in vacuum"],"answer":1},{"question":"The refractive index n is:","options":["Speed in medium / speed in vacuum","Speed in vacuum / speed in medium","focal length / radius","Image distance / object distance"],"answer":1},{"question":"A ray passing through the optical centre of a thin lens emerges:","options":["Parallel to principal axis always","Undeviated","Reflected back","Along the focus"],"answer":1},{"question":"For a convex lens, an object at 2F forms image at:","options":["F","2F","Infinity","Optical centre"],"answer":1},{"question":"For a concave mirror, an object at centre of curvature forms image:","options":["At centre of curvature","At focus","Behind mirror","At infinity"],"answer":0},{"question":"A real image can generally be obtained on:","options":["A screen","A mirror only","A lens surface only","No surface"],"answer":0},{"question":"Which lens is used to correct myopia?","options":["Convex","Concave","Cylindrical only","Plane glass"],"answer":1},{"question":"Which lens is used to correct hypermetropia?","options":["Concave","Convex","Plane","No lens"],"answer":1}],"10":[{"question":"The eye lens is:","options":["Concave","Convex","Plane","Cylindrical"],"answer":1},{"question":"The image on the retina is:","options":["Erect and virtual","Inverted and real","Always enlarged","Always virtual"],"answer":1},{"question":"The ability of the eye lens to adjust focal length is:","options":["Dispersion","Accommodation","Reflection","Scattering"],"answer":1},{"question":"The near point of a normal adult eye is about:","options":["2.5 cm","25 cm","2.5 m","Infinity"],"answer":1},{"question":"The far point of a normal eye is:","options":["25 cm","1 m","Infinity","10 m"],"answer":2},{"question":"Myopia is also called:","options":["Long-sightedness","Short-sightedness","Colour blindness","Cataract"],"answer":1},{"question":"Myopia is corrected using a:","options":["Convex lens","Concave lens","Plane mirror","Convex mirror"],"answer":1},{"question":"Hypermetropia is corrected using a:","options":["Concave lens","Convex lens","Plane glass","Concave mirror"],"answer":1},{"question":"Presbyopia commonly occurs due to:","options":["Age-related reduced accommodation","Excess sunlight only","Damage to retina always","Short eyeball only"],"answer":0},{"question":"The splitting of white light into colours is:","options":["Reflection","Dispersion","Diffusion","Interference"],"answer":1},{"question":"A prism produces a spectrum due to:","options":["Equal refraction of all colours","Different refraction of colours","Reflection only","Absorption only"],"answer":1},{"question":"Which colour deviates most in a glass prism?","options":["Red","Yellow","Violet","Green"],"answer":2},{"question":"Which colour deviates least in a glass prism?","options":["Violet","Blue","Red","Indigo"],"answer":2},{"question":"The blue colour of the sky is due to:","options":["Reflection","Scattering of shorter wavelengths","Refraction only","Dispersion by prism"],"answer":1},{"question":"At sunrise and sunset, the Sun appears reddish because:","options":["Red light scatters most","Blue light is scattered away over a longer path","Earth emits red light","The atmosphere absorbs all red"],"answer":1},{"question":"Tyndall effect is scattering of light by:","options":["A perfectly clear vacuum","Colloidal particles","A black surface only","A mirror"],"answer":1},{"question":"The twinkling of stars is caused by:","options":["Reflection","Atmospheric refraction","Dispersion in water","Diffraction by clouds"],"answer":1},{"question":"The Sun is visible shortly before actual sunrise due to:","options":["Atmospheric refraction","Reflection by Moon","Scattering only","Total internal reflection"],"answer":0},{"question":"A cataract affects the:","options":["Cornea only","Eye lens becoming cloudy","Optic nerve only","Retina colour pigment only"],"answer":1},{"question":"The part of eye controlling amount of light entering is:","options":["Retina","Iris","Optic nerve","Ciliary muscle only"],"answer":1}],"11":[{"question":"Electric current is the rate of flow of:","options":["Mass","Electric charge","Energy","Resistance"],"answer":1},{"question":"The SI unit of current is:","options":["Volt","Ampere","Ohm","Watt"],"answer":1},{"question":"Potential difference is measured in:","options":["Ampere","Volt","Ohm","Coulomb"],"answer":1},{"question":"Ohm's law is:","options":["V = IR","I = VR","R = VI","P = IR"],"answer":0},{"question":"Resistance is measured in:","options":["Volt","Ampere","Ohm","Watt"],"answer":2},{"question":"A conductor's resistance depends on:","options":["Length and area","Only colour","Only mass","Only voltage"],"answer":0},{"question":"For a wire, resistance increases when its length:","options":["Decreases","Increases","Becomes zero","Is doubled in area only"],"answer":1},{"question":"Resistance decreases when cross-sectional area:","options":["Decreases","Increases","Becomes zero","Does not matter"],"answer":1},{"question":"In series, the same quantity through each resistor is:","options":["Voltage","Current","Resistance","Power"],"answer":1},{"question":"Equivalent resistance in series is:","options":["Product only","Sum of resistances","Always less than smallest","Zero"],"answer":1},{"question":"In parallel, the same quantity across each resistor is:","options":["Current","Potential difference","Resistance","Power"],"answer":1},{"question":"Equivalent resistance in parallel is:","options":["Greater than largest","Less than smallest branch resistance","Sum always","Infinite always"],"answer":1},{"question":"The heating effect of current is described by:","options":["Joule's law","Newton's law","Snell's law","Boyle's law"],"answer":0},{"question":"Electrical power is:","options":["P = VI","P = V/I","P = I/V","P = R/V"],"answer":0},{"question":"One kilowatt-hour is a unit of:","options":["Power","Energy","Current","Voltage"],"answer":1},{"question":"A 100 W appliance used for 1 hour consumes:","options":["100 kWh","1 kWh","0.1 kWh","10 kWh"],"answer":2},{"question":"A fuse wire should have:","options":["High melting point","Low melting point","No resistance","Very thick insulation only"],"answer":1},{"question":"Domestic appliances are connected in:","options":["Series","Parallel","A single loop only","No circuit"],"answer":1},{"question":"A short circuit occurs when:","options":["Live and neutral wires come into direct contact","Resistance is very high","Switch is open","Current is zero"],"answer":0},{"question":"The commercial unit of electrical energy is:","options":["Joule only","Kilowatt-hour","Watt","Ampere-hour only"],"answer":1}],"12":[{"question":"The region around a magnet where force acts is its:","options":["Electric current","Magnetic field","Resistance","Potential"],"answer":1},{"question":"Magnetic field lines outside a bar magnet go from:","options":["South to north","North to south","East to west","Both poles to centre"],"answer":1},{"question":"Magnetic field lines never:","options":["Form closed curves","Intersect each other","Have direction","Exist around magnets"],"answer":1},{"question":"The magnetic field around a straight current-carrying wire is:","options":["Straight lines","Concentric circles","Parallel lines only","No field"],"answer":1},{"question":"The direction of field around a wire is found by:","options":["Right-hand thumb rule","Snell's law","Ohm's law","Fleming's left-hand rule only"],"answer":0},{"question":"The magnetic field of a solenoid resembles that of:","options":["A bar magnet","A point charge","A resistor","A prism"],"answer":0},{"question":"The core commonly used to make a strong electromagnet is:","options":["Copper","Soft iron","Aluminium","Plastic"],"answer":1},{"question":"Fleming's left-hand rule gives direction of:","options":["Induced current","Force on a current-carrying conductor","Magnetic field only","Resistance"],"answer":1},{"question":"A current-carrying conductor in a magnetic field experiences:","options":["No force ever","A force","Only heat","Only chemical change"],"answer":1},{"question":"An electric motor converts:","options":["Mechanical energy to electrical","Electrical energy to mechanical","Heat to light only","Chemical to nuclear"],"answer":1},{"question":"The device that reverses current every half rotation in a simple DC motor is:","options":["Slip ring","Split-ring commutator","Fuse","Transformer"],"answer":1},{"question":"Electromagnetic induction is production of current by:","options":["Changing magnetic field","Constant temperature","Static charge only","Chemical reaction only"],"answer":0},{"question":"An electric generator converts:","options":["Electrical to mechanical","Mechanical to electrical","Light to sound","Heat to chemical"],"answer":1},{"question":"Fleming's right-hand rule is used for:","options":["Motor direction","Induced current direction","Resistance calculation","Lens power"],"answer":1},{"question":"The frequency of AC supply in India is:","options":["25 Hz","50 Hz","60 Hz","100 Hz"],"answer":1},{"question":"Direct current flows:","options":["Alternately in both directions","In one direction","Only in a coil","Only in air"],"answer":1},{"question":"The live wire in domestic wiring is usually:","options":["Blue","Brown or red (depending on wiring standard)","Green","Yellow-green"],"answer":1},{"question":"The earth wire provides:","options":["Higher voltage","A safety path for leakage current","More power","A second live supply"],"answer":1},{"question":"Overloading occurs when:","options":["Too many/high-power devices draw excessive current","Circuit has no load","Voltage is zero","Earth wire is connected"],"answer":0},{"question":"A fuse is connected in the:","options":["Neutral wire only","Live wire","Earth wire","Both earth and neutral"],"answer":1}],"13":[{"question":"The living and non-living components interacting form an:","options":["Organ","Ecosystem","Tissue","Population only"],"answer":1},{"question":"Green plants in an ecosystem are:","options":["Consumers","Producers","Decomposers","Parasites only"],"answer":1},{"question":"Organisms that break down dead matter are:","options":["Producers","Decomposers","Herbivores","Carnivores"],"answer":1},{"question":"A food chain usually begins with:","options":["Carnivores","Producers","Decomposers only","Top predators"],"answer":1},{"question":"The 10% law describes transfer of:","options":["Water","Energy between trophic levels","Oxygen only","Minerals only"],"answer":1},{"question":"Which trophic level generally has the greatest available energy?","options":["Top carnivores","Primary producers","Secondary consumers","Tertiary consumers"],"answer":1},{"question":"A food web is:","options":["A single food chain","Interconnected food chains","Only plants","Only decomposers"],"answer":1},{"question":"Which is a biodegradable substance?","options":["Plastic bottle","Vegetable peels","Glass","Aluminium can"],"answer":1},{"question":"Which is non-biodegradable?","options":["Paper","Fruit peel","Plastic","Cotton cloth"],"answer":2},{"question":"Ozone layer protects life from:","options":["Infrared rays","Ultraviolet radiation","Radio waves","Sound waves"],"answer":1},{"question":"Ozone depletion is linked to:","options":["CFCs","Oxygen","Nitrogen","Water vapour only"],"answer":0},{"question":"The ozone layer is mainly found in the:","options":["Troposphere","Stratosphere","Mesosphere","Thermosphere"],"answer":1},{"question":"Which practice helps manage waste sustainably?","options":["Burning all waste","Reduce, reuse and recycle","Dumping into rivers","Mixing all waste"],"answer":1},{"question":"An organism feeding directly on plants is a:","options":["Primary consumer","Secondary consumer","Decomposer","Producer"],"answer":0},{"question":"A secondary consumer usually feeds on:","options":["Producers","Primary consumers","Sunlight","Minerals"],"answer":1},{"question":"Biomagnification means increase in concentration of harmful chemicals:","options":["At lower trophic levels only","Along successive trophic levels","Only in soil","Only in producers"],"answer":1},{"question":"Which is an abiotic component?","options":["Bacteria","Grass","Water","Deer"],"answer":2},{"question":"Which is a biotic component?","options":["Air","Rock","Fungus","Sunlight"],"answer":2},{"question":"Energy flow in an ecosystem is generally:","options":["Cyclic","Unidirectional","Random with no transfer","From consumers to Sun"],"answer":1},{"question":"Why are food chains usually short?","options":["Energy is lost at each trophic transfer","Producers have no energy","Consumers make all energy","Energy increases at every level"],"answer":0}]};
+
+const chapterGrid=document.getElementById("chapterGrid");
+const searchInput=document.getElementById("chapterSearch");
+const emptyMessage=document.getElementById("emptyMessage");
+const chapterCount=document.getElementById("chapterCount");
+
+function createChapterCard(chapter){
+const card=document.createElement("article");card.className="chapter-card";
+const top=document.createElement("div");top.className="card-top";
+const number=document.createElement("span");number.className="chapter-number";number.textContent="CHAPTER "+chapter.number;
+const icon=document.createElement("span");icon.className="chapter-icon";icon.textContent=chapter.icon;
+top.append(number,icon);
+const title=document.createElement("h3");title.textContent=chapter.title;
+const description=document.createElement("p");description.className="chapter-description";description.textContent=chapter.description;
+const label=document.createElement("p");label.className="resource-label";label.textContent="STUDY RESOURCES";
+const buttons=document.createElement("div");buttons.className="resource-buttons";
+
+const pdf=document.createElement("a");pdf.className="resource-btn pdf-btn";pdf.textContent="📘 NCERT PDF";pdf.href=chapter.pdf;pdf.target="_blank";pdf.rel="noopener noreferrer";
+const notes=document.createElement("a");notes.className="resource-btn notes-btn";notes.textContent="📝 View Notes";notes.href="notes/science/chapter-"+chapter.number+"-notes.pdf.pdf";notes.target="_blank";notes.rel="noopener noreferrer";
+const questions=document.createElement("a");questions.className="resource-btn questions-btn";questions.textContent="✍️ Questions";questions.href="sample-papers/science/chapter-"+chapter.number+"-sample-paper.pdf";questions.target="_blank";questions.rel="noopener noreferrer";
+const pyq=document.createElement("a");pyq.className="resource-btn questions-btn";pyq.textContent="📄 PYQs";pyq.href="pyq/science/chapter-"+chapter.number+"-pyq.pdf";pyq.target="_blank";pyq.rel="noopener noreferrer";
+const test=document.createElement("button");test.className="resource-btn test-btn";test.textContent="🎯 Chapter Test";test.addEventListener("click",()=>startChapterTest(chapter));
+buttons.append(pdf,notes,questions,pyq,test);
+card.append(top,title,description,label,buttons);
+return card;
+}
+function createChapterCards(list){
+chapterGrid.innerHTML="";
+list.forEach(ch=>chapterGrid.appendChild(createChapterCard(ch)));
+chapterCount.textContent=list.length+(list.length===1?" Chapter":" Chapters");
+emptyMessage.style.display=list.length===0?"block":"none";
+}
+function searchChapters(){
+const term=searchInput.value.toLowerCase().trim();
+createChapterCards(chapters.filter(ch=>ch.title.toLowerCase().includes(term)||String(ch.number).includes(term)||("chapter "+ch.number).includes(term)));
+}
+searchInput.addEventListener("input",searchChapters);
+createChapterCards(chapters);
+
+const $=id=>document.getElementById(id);
+const quizOverlay=$("quizOverlay"),quizMain=$("quizMain"),quizResult=$("quizResult");
+const quizTitle=$("quizTitle"),quizTimer=$("quizTimer"),quizQuestionNumber=$("quizQuestionNumber");
+const quizQuestion=$("quizQuestion"),quizOptions=$("quizOptions"),quizProgressBar=$("quizProgressBar");
+const quizPrev=$("quizPrev"),quizNext=$("quizNext"),quizSubmit=$("quizSubmit");
+const quizScore=$("quizScore"),quizResultMessage=$("quizResultMessage");
+let currentChapter=null,currentQuestionIndex=0,userAnswers=[],timeLeft=600,quizInterval=null,quizFinished=false;
+
+function stopQuizTimer(){if(quizInterval!==null){clearInterval(quizInterval);quizInterval=null;}}
+function closeChapterTest(){
+stopQuizTimer();
+quizOverlay.classList.remove("active");
+document.body.style.overflow="";
+}
+function startChapterTest(chapter){
+const questions=chapterQuestions[chapter.number];
+if(!questions||questions.length!==20){alert("Test for this chapter is not available yet.");return;}
+stopQuizTimer();
+currentChapter=chapter;currentQuestionIndex=0;userAnswers=new Array(questions.length).fill(null);
+timeLeft=600;quizFinished=false;
+quizTitle.textContent="Chapter "+chapter.number+" Test";
+quizMain.style.display="block";quizResult.classList.remove("active");
+quizOverlay.classList.add("active");document.body.style.overflow="hidden";
+renderQuizQuestion();updateQuizTimer();
+quizInterval=setInterval(()=>{
+if(quizFinished)return;
+timeLeft--;updateQuizTimer();
+if(timeLeft<=0){stopQuizTimer();submitChapterTest(true);}
+},1000);
+}
+function renderQuizQuestion(){
+if(!currentChapter)return;
+const questions=chapterQuestions[currentChapter.number],q=questions[currentQuestionIndex];
+quizQuestionNumber.textContent="Question "+(currentQuestionIndex+1)+" of "+questions.length;
+quizQuestion.textContent=q.question;quizOptions.innerHTML="";
+q.options.forEach((option,index)=>{
+const label=document.createElement("label");label.className="quiz-option";
+if(userAnswers[currentQuestionIndex]===index)label.classList.add("selected");
+const radio=document.createElement("input");radio.type="radio";radio.name="quizAnswer";radio.value=index;
+radio.checked=userAnswers[currentQuestionIndex]===index;
+const span=document.createElement("span");span.textContent=String.fromCharCode(65+index)+". "+option;
+radio.addEventListener("change",()=>{
+userAnswers[currentQuestionIndex]=index;
+renderQuizQuestion();
+});
+label.append(radio,span);quizOptions.appendChild(label);
+});
+quizProgressBar.style.width=((currentQuestionIndex+1)/questions.length*100)+"%";
+quizPrev.disabled=currentQuestionIndex===0;
+quizNext.style.display=currentQuestionIndex===questions.length-1?"none":"inline-block";
+quizSubmit.style.display=currentQuestionIndex===questions.length-1?"inline-block":"inline-block";
+}
+function updateQuizTimer(){
+const m=Math.floor(timeLeft/60),s=timeLeft%60;
+quizTimer.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+quizNext.addEventListener("click",()=>{
+const qs=chapterQuestions[currentChapter.number];
+if(currentQuestionIndex<qs.length-1){currentQuestionIndex++;renderQuizQuestion();}
+});
+quizPrev.addEventListener("click",()=>{
+if(currentQuestionIndex>0){currentQuestionIndex--;renderQuizQuestion();}
+});
+quizSubmit.addEventListener("click",()=>{
+const unanswered=userAnswers.filter(a=>a===null).length;
+if(unanswered>0&&!confirm("You have "+unanswered+" unanswered question(s). Submit anyway?"))return;
+submitChapterTest(false);
+});
+function submitChapterTest(autoSubmitted){
+if(quizFinished||!currentChapter)return;
+quizFinished=true;stopQuizTimer();
+const qs=chapterQuestions[currentChapter.number];let score=0;
+qs.forEach((q,i)=>{if(userAnswers[i]===q.answer)score++;});
+const pct=Math.round(score/qs.length*100);
+quizMain.style.display="none";quizResult.classList.add("active");
+quizScore.textContent=score+" / "+qs.length;
+quizResultMessage.textContent=(autoSubmitted?"Time is up! ":"")+"You scored "+pct+"%. Correct answers: "+score+" out of "+qs.length+". Keep practising with Edufix!";
+}
+$("quizBack").addEventListener("click",()=>{
+if(!quizFinished&&!confirm("Leave this test? Your current answers will not be saved."))return;
+closeChapterTest();
+});
+$("quizClose").addEventListener("click",closeChapterTest);
+quizOverlay.addEventListener("click",event=>{
+if(event.target===quizOverlay){
+if(!quizFinished&&!confirm("Leave this test? Your current answers will not be saved."))return;
+closeChapterTest();
+}
+});
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape"&&quizOverlay.classList.contains("active")){
+if(!quizFinished&&!confirm("Leave this test? Your current answers will not be saved."))return;
+closeChapterTest();
+}
+});
+</script>
+</body>
+</html>

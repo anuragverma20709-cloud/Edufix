@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edufix Study Tutor</title>
+
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --user: #dbeafe;
+  --bot: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.navbar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text);
+  background: #eff6ff;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 15px 25px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin-bottom: 12px;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 650px;
+  margin: auto;
+}
+
+.container {
+  width: min(1100px, 94%);
+  margin: 0 auto 35px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+}
+
+.sidebar,
+.chat-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.sidebar {
+  padding: 20px;
+  height: fit-content;
+}
+
+.sidebar h3 {
+  margin-bottom: 15px;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.quick-title {
+  margin: 22px 0 10px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.quick-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.quick-btn {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  padding: 11px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.quick-btn:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.sidebar-note {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 620px;
+}
+
+.chat-header {
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bot-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bot-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
+.bot-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
+.chat-header h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.status {
+  font-size: 12px;
+  color: #16a34a;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  max-height: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  max-width: 90%;
+  padding: 14px 16px;
+  border-radius: 15px;
+  line-height: 1.65;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.bot {
+  background: var(--bot);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.message.user {
+  background: var(--user);
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.message strong {
+  color: var(--primary);
+}
+
+.chat-input-area {
+  border-top: 1px solid var(--border);
+  padding: 15px;
+  background: #fbfdff;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+#questionInput {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+#questionInput:focus {
+  border-color: var(--primary);
+}
+
+.send-btn {
+  border: none;
+  background: var(--primary);
+  color: white;
+  border-radius: 12px;
+  padding: 0 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.send-btn:hover {
+  background: var(--primary-dark);
+}
+
+.input-hint {
+  margin-top: 9px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    order: 1;
+  }
+
+  .chat-panel {
+    order: 2;
+    min-height: 550px;
+  }
+
+  .chat-messages {
+    max-height: 450px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 13px 4%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .nav-link {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .chat-messages {
+    padding: 13px;
+  }
+
+  .message {
+    max-width: 96%;
+  }
+
+  .send-btn {
+    padding: 0 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">Edufix</div>
+  <a class="nav-link" href="science.html">← Back to Science</a>
+</nav>
+
+<section class="hero">
+  <h1>Edufix <span>Study Tutor</span></h1>
+  <p>
+    Your offline Science study helper. Select a chapter and ask
+    questions to revise important Class 10 Science concepts.
+  </p>
+</section>
+
+<main class="container">
+
+  <aside class="sidebar">
+    <h3>Choose a Chapter</h3>
+
+    <select id="chapterSelect">
+      <option value="all">All Science Chapters</option>
+      <option value="1">1. Chemical Reactions and Equations</option>
+      <option value="2">2. Acids, Bases and Salts</option>
+      <option value="3">3. Metals and Non-metals</option>
+      <option value="4">4. Carbon and its Compounds</option>
+      <option value="5">5. Life Processes</option>
+      <option value="6">6. Control and Coordination</option>
+      <option value="7">7. How do Organisms Reproduce?</option>
+      <option value="8">8. Heredity</option>
+      <option value="9">9. Light – Reflection and Refraction</option>
+      <option value="10">10. The Human Eye and the Colourful World</option>
+      <option value="11">11. Electricity</option>
+      <option value="12">12. Magnetic Effects of Electric Current</option>
+      <option value="13">13. Our Environment</option>
+    </select>
+
+    <div class="quick-title">Quick Questions</div>
+
+    <div class="quick-buttons">
+      <button class="quick-btn" data-question="Explain this chapter in simple language">
+        📘 Explain chapter
+      </button>
+      <button class="quick-btn" data-question="Give me important topics of this chapter">
+        ⭐ Important topics
+      </button>
+      <button class="quick-btn" data-question="Give me a quick revision of this chapter">
+        📝 Quick revision
+      </button>
+      <button class="quick-btn" data-question="Give me important definitions from this chapter">
+        📖 Important definitions
+      </button>
+      <button class="quick-btn" data-question="Give me a practice question">
+        🎯 Practice question
+      </button>
+    </div>
+
+    <div class="sidebar-note">
+      <strong>Offline Study Helper</strong><br>
+      This tutor uses prepared educational content and matching logic.
+      It does not connect to a live AI model.
+    </div>
+  </aside>
+
+  <section class="chat-panel">
+
+    <div class="chat-header">
+      <div class="bot-avatar">
+  <img src="annu-logo.png.jpg" alt="Annu AI Logo">
+</div>
+      <div>
+        <h3>Edufix Study Assistant</h3>
+        <div class="status">● Offline helper ready</div>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">
+        Hello! Welcome to Edufix Study Tutor. 👋
+
+        I can help you revise Class 10 Science using prepared explanations.
+
+        Select a chapter from the left and ask me a question.
+
+        Try asking:
+        • Explain this chapter
+        • Important topics
+        • Quick revision
+        • Important definitions
+        • Practice question
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="input-row">
+        <input
+          type="text"
+          id="questionInput"
+          placeholder="Ask your Science question..."
+          autocomplete="off"
+        >
+        <button class="send-btn" id="sendButton">Send</button>
+      </div>
+      <div class="input-hint">
+        Prepared offline answers • No API key required
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="footer">
+  © 2026 Edufix | Learn • Practise • Improve
+</footer>
+
+<script>
+const chapterSelect = document.getElementById("chapterSelect");
+const chatMessages = document.getElementById("chatMessages");
+const questionInput = document.getElementById("questionInput");
+const sendButton = document.getElementById("sendButton");
+
+const chapterData = {
+  1: {
+    name: "Chemical Reactions and Equations",
+    explanation: "A chemical reaction is a process in which one or more substances change into new substances. The substances that take part are called reactants, and the new substances formed are called products. A chemical equation represents a reaction using chemical formulae.",
+    topics: "Chemical equations, balancing equations, combination reactions, decomposition reactions, displacement reactions, double displacement reactions, oxidation, reduction and corrosion.",
+    revision: "Remember the law of conservation of mass: atoms are neither created nor destroyed in a chemical reaction. A balanced equation has the same number of atoms of each element on both sides. Oxidation involves gain of oxygen or loss of hydrogen, while reduction involves loss of oxygen or gain of hydrogen.",
+    definitions: "Reactants: substances that take part in a reaction.\nProducts: substances formed in a reaction.\nOxidation: gain of oxygen or loss of hydrogen.\nReduction: loss of oxygen or gain of hydrogen.\nCorrosion: gradual damage of metals due to reaction with air, moisture or other substances.",
+    question: "What is a balanced chemical equation and why is it necessary?"
+  },
+  2: {
+    name: "Acids, Bases and Salts",
+    explanation: "Acids produce hydrogen ions in aqueous solution, while bases produce hydroxide ions in aqueous solution. Indicators help us identify acidic and basic substances. The reaction between an acid and a base is called neutralisation.",
+    topics: "Acids and bases, indicators, pH scale, neutralisation, reactions of acids, salts, common salt, baking soda, washing soda, bleaching powder and plaster of Paris.",
+    revision: "The pH scale generally ranges from 0 to 14. A pH below 7 is acidic, 7 is neutral and above 7 is basic. Acids react with metals to produce salt and hydrogen gas. Acid + base gives salt and water.",
+    definitions: "Acid: a substance that produces H+ ions in aqueous solution.\nBase: a substance that produces OH− ions in aqueous solution.\nIndicator: a substance that changes colour in acidic or basic solutions.\nNeutralisation: reaction between an acid and a base to form salt and water.\npH: a measure of how acidic or basic a solution is.",
+    question: "What happens when an acid reacts with a metal?"
+  },
+  3: {
+    name: "Metals and Non-metals",
+    explanation: "Metals are generally lustrous, malleable, ductile and good conductors of heat and electricity. Non-metals are generally brittle in the solid state and poor conductors. There are exceptions to these general properties.",
+    topics: "Physical properties, chemical properties, reaction with oxygen, water and acids, reactivity series, ionic compounds, extraction of metals, refining and corrosion.",
+    revision: "More reactive metals can displace less reactive metals from their compounds. Ionic compounds are formed by transfer of electrons. Metals low in the reactivity series can often be obtained by reduction of their oxides, while highly reactive metals require electrolytic reduction.",
+    definitions: "Malleability: ability to be beaten into thin sheets.\nDuctility: ability to be drawn into wires.\nMineral: naturally occurring substance containing a metal or its compound.\nOre: mineral from which a metal can be extracted conveniently and profitably.\nAlloy: homogeneous mixture of two or more metals, or a metal and a non-metal.",
+    question: "Why do ionic compounds have high melting points?"
+  },
+  4: {
+    name: "Carbon and its Compounds",
+    explanation: "Carbon forms a large number of compounds because of its tetravalency and ability to form bonds with other carbon atoms. This property is called catenation. Carbon compounds are important in fuels, food, medicines and many materials.",
+    topics: "Covalent bonding, tetravalency, catenation, saturated and unsaturated compounds, homologous series, functional groups, ethanol, ethanoic acid, soaps and detergents.",
+    revision: "Carbon usually forms covalent bonds by sharing electrons. Saturated hydrocarbons contain single carbon-carbon bonds. Unsaturated hydrocarbons contain double or triple bonds. Members of a homologous series have the same functional group and similar chemical properties.",
+    definitions: "Catenation: ability of an element to form bonds with atoms of the same element.\nTetravalency: ability of carbon to form four covalent bonds.\nCovalent bond: bond formed by sharing of electrons.\nHomologous series: family of compounds with the same functional group and a common general formula.",
+    question: "Why does carbon form a large number of compounds?"
+  },
+  5: {
+    name: "Life Processes",
+    explanation: "Life processes are the basic activities performed by living organisms to maintain life. These include nutrition, respiration, transportation and excretion. Organisms need energy and materials for growth, repair and maintenance.",
+    topics: "Nutrition in plants and animals, photosynthesis, human digestive system, respiration, transportation in humans and plants, heart, blood vessels, xylem, phloem and excretion.",
+    revision: "Photosynthesis uses carbon dioxide, water and sunlight to produce glucose and oxygen. Aerobic respiration releases energy using oxygen. The human heart pumps blood through the circulatory system. Kidneys filter blood and help remove wastes.",
+    definitions: "Nutrition: process of obtaining and using food.\nPhotosynthesis: process by which green plants prepare food using sunlight, carbon dioxide and water.\nRespiration: process of releasing energy from food.\nExcretion: removal of metabolic waste from the body.",
+    question: "What is the difference between aerobic and anaerobic respiration?"
+  },
+  6: {
+    name: "Control and Coordination",
+    explanation: "Control and coordination help organisms respond to changes in their surroundings. In animals, the nervous system and hormones coordinate activities. Plants respond to stimuli through growth movements and chemical signals.",
+    topics: "Neuron, nervous system, reflex action, reflex arc, brain, spinal cord, endocrine glands, hormones, plant hormones, tropisms and coordination in plants.",
+    revision: "A neuron is the structural and functional unit of the nervous system. A reflex action is a quick, automatic response to a stimulus. Hormones are chemical messengers released by endocrine glands and transported through blood.",
+    definitions: "Neuron: structural and functional unit of the nervous system.\nReflex action: quick and automatic response to a stimulus.\nHormone: chemical messenger produced by endocrine glands.\nTropism: directional growth response of a plant to a stimulus.",
+    question: "What is a reflex action? Give one example."
+  },
+  7: {
+    name: "How do Organisms Reproduce?",
+    explanation: "Reproduction is the biological process by which organisms produce new individuals of their own kind. It may occur through asexual or sexual reproduction. Reproduction helps maintain the continuity of a species.",
+    topics: "Asexual reproduction, fission, budding, fragmentation, regeneration, vegetative propagation, sexual reproduction, reproductive systems, fertilisation and reproductive health.",
+    revision: "Asexual reproduction involves one parent and usually produces genetically similar offspring. Sexual reproduction involves the formation and fusion of gametes. In flowering plants, pollination transfers pollen grains from anther to stigma.",
+    definitions: "Reproduction: process of producing new individuals.\nFission: asexual reproduction in which an organism divides into two or more individuals.\nBudding: formation of a new individual from a small outgrowth.\nPollination: transfer of pollen grains from anther to stigma.",
+    question: "What is the difference between sexual and asexual reproduction?"
+  },
+  8: {
+    name: "Heredity",
+    explanation: "Heredity is the transmission of traits from parents to offspring. Traits are controlled by genes, which are segments of DNA. Variations arise due to differences in genetic material and can help populations adapt over generations.",
+    topics: "Inherited traits, acquired traits, genes, chromosomes, dominant and recessive traits, Mendel's experiments, monohybrid cross, sex determination and variation.",
+    revision: "A dominant trait can appear in a heterozygous individual, while a recessive trait generally appears when both alleles are recessive. In humans, females usually have XX chromosomes and males usually have XY chromosomes.",
+    definitions: "Heredity: transmission of traits from parents to offspring.\nGene: unit of heredity made of a segment of DNA.\nDominant trait: trait expressed in the presence of a contrasting allele.\nRecessive trait: trait expressed when the dominant allele is absent.\nVariation: differences among individuals of a species.",
+    question: "What is the difference between inherited and acquired traits?"
+  },
+  9: {
+    name: "Light – Reflection and Refraction",
+    explanation: "Reflection is the bouncing back of light from a surface. Refraction is the change in direction of light when it passes from one transparent medium to another due to a change in its speed.",
+    topics: "Spherical mirrors, mirror formula, magnification, image formation, refraction, refractive index, lenses, lens formula, power of a lens and ray diagrams.",
+    revision: "The mirror formula is 1/f = 1/v + 1/u. The lens formula is 1/f = 1/v − 1/u. Magnification for a mirror is m = −v/u, and for a lens it is m = v/u. Use the Cartesian sign convention carefully.",
+    definitions: "Principal axis: straight line passing through the pole and centre of curvature of a spherical mirror.\nFocus: point where parallel rays meet or appear to meet after reflection or refraction.\nRefraction: bending of light when it passes between media.\nPower of lens: reciprocal of focal length in metres, measured in dioptres.",
+    question: "State the laws of reflection of light."
+  },
+  10: {
+    name: "The Human Eye and the Colourful World",
+    explanation: "The human eye forms images on the retina. The eye lens changes its focal length to focus objects at different distances. The colourful world around us is explained by phenomena such as dispersion and scattering of light.",
+    topics: "Human eye, accommodation, near point, far point, defects of vision, myopia, hypermetropia, presbyopia, prism, dispersion, atmospheric refraction and scattering.",
+    revision: "Myopia is corrected using a concave lens. Hypermetropia is corrected using a convex lens. A prism splits white light into its component colours. The sky appears blue due to scattering of shorter wavelengths of light.",
+    definitions: "Accommodation: ability of the eye lens to adjust its focal length.\nMyopia: defect in which distant objects appear blurred.\nHypermetropia: defect in which nearby objects appear blurred.\nDispersion: splitting of white light into its component colours.",
+    question: "How is myopia corrected?"
+  },
+  11: {
+    name: "Electricity",
+    explanation: "Electricity involves the flow of electric charge. Electric current is the rate of flow of charge. Potential difference causes charges to move through a conductor, and resistance opposes the flow of current.",
+    topics: "Electric current, potential difference, circuit diagrams, Ohm's law, resistance, resistivity, series and parallel combinations, heating effect and electric power.",
+    revision: "Ohm's law: V = IR. Resistance in series is R = R1 + R2 + R3. For parallel combination, 1/R = 1/R1 + 1/R2 + 1/R3. Electric power is P = VI = I²R = V²/R.",
+    definitions: "Electric current: rate of flow of electric charge.\nPotential difference: work done per unit charge.\nResistance: opposition offered to the flow of current.\nOhm's law: current through a conductor is directly proportional to potential difference at constant temperature.",
+    question: "State Ohm's law and write its mathematical expression."
+  },
+  12: {
+    name: "Magnetic Effects of Electric Current",
+    explanation: "An electric current produces a magnetic field around a conductor. The magnetic field can be represented by field lines. Electric motors use the magnetic effect of current to convert electrical energy into mechanical energy.",
+    topics: "Magnetic field, field lines, field around a straight conductor, circular loop, solenoid, electromagnet, force on a current-carrying conductor, Fleming's left-hand rule, motor, induction and generator.",
+    revision: "Magnetic field lines outside a magnet go from north pole to south pole. Fleming's left-hand rule gives the direction of force on a current-carrying conductor in a magnetic field. An electric generator converts mechanical energy into electrical energy.",
+    definitions: "Magnetic field: region around a magnet or current-carrying conductor where magnetic force can be experienced.\nSolenoid: coil of many circular turns of insulated wire.\nElectromagnetic induction: production of induced current due to changing magnetic field.\nFuse: safety device that melts when excessive current flows.",
+    question: "What is the principle of an electric motor?"
+  },
+  13: {
+    name: "Our Environment",
+    explanation: "The environment includes living organisms and their surroundings. Organisms interact with each other and with non-living components. Food chains and food webs show the transfer of energy between organisms in an ecosystem.",
+    topics: "Ecosystem, producers, consumers, decomposers, food chains, food webs, trophic levels, energy transfer, biological magnification, ozone layer and waste management.",
+    revision: "Only a small fraction of energy is transferred from one trophic level to the next. Decomposers break down dead organisms and return nutrients to the environment. Non-biodegradable substances may accumulate in food chains.",
+    definitions: "Ecosystem: system formed by living organisms and their physical environment.\nFood chain: sequence showing transfer of food and energy between organisms.\nTrophic level: position of an organism in a food chain.\nBiodegradable: substance that can be broken down by microorganisms.\nBiological magnification: increase in concentration of certain harmful substances at higher trophic levels.",
+    question: "What is biological magnification?"
+  }
+};
+
+const quizQuestions = [
+  {c:1,q:"Which gas is generally evolved when a metal reacts with a dilute acid?",o:["Oxygen","Hydrogen","Nitrogen","Carbon dioxide"],a:1,e:"Many metals react with dilute acids to form a salt and hydrogen gas."},
+  {c:1,q:"Which type of reaction is CaO + H2O → Ca(OH)2?",o:["Combination","Decomposition","Displacement","Neutralisation"],a:0,e:"Two reactants combine to form one product, so it is a combination reaction."},
+  {c:2,q:"A solution with pH 2 is:",o:["Basic","Neutral","Acidic","Always a salt"],a:2,e:"A pH below 7 indicates an acidic solution."},
+  {c:2,q:"Which indicator turns red in an acidic solution?",o:["Blue litmus","Red litmus","Turmeric only","Phenolphthalein"],a:0,e:"Blue litmus turns red in acidic solutions."},
+  {c:3,q:"Which property allows metals to be drawn into wires?",o:["Malleability","Ductility","Sonority","Brittleness"],a:1,e:"Ductility is the ability to draw a material into wires."},
+  {c:3,q:"Which metal is stored under kerosene?",o:["Copper","Iron","Sodium","Silver"],a:2,e:"Sodium is highly reactive and is stored under kerosene."},
+  {c:4,q:"Carbon has how many valence electrons?",o:["2","3","4","6"],a:2,e:"Carbon has four valence electrons and is tetravalent."},
+  {c:4,q:"The functional group of alcohols is:",o:["–COOH","–OH","–CHO","–CO–"],a:1,e:"Alcohols contain the hydroxyl functional group –OH."},
+  {c:5,q:"Which organ removes nitrogenous wastes from human blood?",o:["Lungs","Kidneys","Stomach","Pancreas"],a:1,e:"Kidneys filter blood and help remove nitrogenous wastes."},
+  {c:5,q:"The green pigment needed for photosynthesis is:",o:["Haemoglobin","Chlorophyll","Melanin","Insulin"],a:1,e:"Chlorophyll absorbs light energy for photosynthesis."},
+  {c:6,q:"The structural and functional unit of the nervous system is:",o:["Neuron","Nephron","Alveolus","Villus"],a:0,e:"A neuron is the basic unit of the nervous system."},
+  {c:6,q:"Which plant hormone promotes cell elongation?",o:["Auxin","Insulin","Thyroxine","Adrenaline"],a:0,e:"Auxin helps promote cell elongation in plants."},
+  {c:7,q:"Budding is commonly seen in:",o:["Hydra","Human","Mango","Earthworm"],a:0,e:"Hydra can reproduce asexually by budding."},
+  {c:7,q:"The transfer of pollen from anther to stigma is:",o:["Fertilisation","Pollination","Germination","Fragmentation"],a:1,e:"Pollination is the transfer of pollen grains from anther to stigma."},
+  {c:8,q:"The basic unit of heredity is:",o:["Cell","Tissue","Gene","Organ"],a:2,e:"Genes are units of heredity made of DNA."},
+  {c:8,q:"In humans, the usual sex chromosome combination in females is:",o:["XY","XX","YY","XO"],a:1,e:"Human females usually have XX sex chromosomes."},
+  {c:9,q:"Which mirror is used as a rear-view mirror in vehicles?",o:["Concave","Convex","Plane only","Cylindrical"],a:1,e:"A convex mirror gives a wide field of view and erect, diminished images."},
+  {c:9,q:"The SI unit of power of a lens is:",o:["Watt","Dioptre","Metre","Joule"],a:1,e:"Power of a lens is measured in dioptres."},
+  {c:10,q:"Myopia is corrected using a:",o:["Convex lens","Concave lens","Plane mirror","Prism only"],a:1,e:"A concave lens diverges light and helps focus distant images on the retina."},
+  {c:10,q:"The splitting of white light into colours is called:",o:["Reflection","Dispersion","Conduction","Diffusion"],a:1,e:"Dispersion is the splitting of white light into its component colours."},
+  {c:11,q:"The SI unit of electric current is:",o:["Volt","Ohm","Ampere","Watt"],a:2,e:"Electric current is measured in amperes."},
+  {c:11,q:"Ohm's law is expressed as:",o:["V = IR","P = mgh","F = ma","Q = mcT"],a:0,e:"Ohm's law states that V is directly proportional to I at constant temperature."},
+  {c:12,q:"Which device converts electrical energy into mechanical energy?",o:["Generator","Electric motor","Fuse","Voltmeter"],a:1,e:"An electric motor converts electrical energy into mechanical energy."},
+  {c:12,q:"Magnetic field lines outside a magnet travel from:",o:["South to north","North to south","East to west","No fixed direction"],a:1,e:"Outside a magnet, field lines go from north pole to south pole."},
+  {c:13,q:"Organisms that break down dead matter are called:",o:["Producers","Decomposers","Herbivores","Carnivores"],a:1,e:"Decomposers break down dead organisms and recycle nutrients."},
+  {c:13,q:"The first trophic level in a food chain is usually occupied by:",o:["Producers","Carnivores","Decomposers only","Top predators"],a:0,e:"Producers capture energy and form the first trophic level."}
+];
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function getSelectedChapter() {
+  const value = chapterSelect.value;
+  return value === "all" ? null : chapterData[value];
+}
+
+function getChapterNumber() {
+  return chapterSelect.value === "all" ? null : Number(chapterSelect.value);
+}
+
+function findQuestion(question) {
+  const q = question.toLowerCase();
+  const chapter = getSelectedChapter();
+  const number = getChapterNumber();
+
+  if (q.includes("practice") || q.includes("quiz") || q.includes("mcq")) {
+    return getPracticeQuestion(number);
+  }
+
+  if (q.includes("important topic") || q.includes("topics")) {
+    if (!chapter) {
+      return "Select a chapter first to see its important topics.";
+    }
+    return "Important topics of " + chapter.name + ":\n\n" + chapter.topics;
+  }
+
+  if (q.includes("revision") || q.includes("revise") || q.includes("quick")) {
+    if (!chapter) {
+      return "Select a chapter first for a focused quick revision.";
+    }
+    return "Quick revision – " + chapter.name + ":\n\n" + chapter.revision;
+  }
+
+  if (q.includes("definition") || q.includes("define")) {
+    if (!chapter) {
+      return "Select a chapter first to see its important definitions.";
+    }
+    return "Important definitions – " + chapter.name + ":\n\n" + chapter.definitions;
+  }
+
+  if (q.includes("explain") || q.includes("chapter summary") || q.includes("chapter")) {
+    if (!chapter) {
+      return "Please select a chapter from the chapter menu first.";
+    }
+    return chapter.name + "\n\n" + chapter.explanation + "\n\nImportant topics:\n" + chapter.topics;
+  }
+
+  if (q.includes("ohm")) {
+    return "Ohm's law: At constant temperature, the current flowing through a conductor is directly proportional to the potential difference across its ends.\n\nMathematically: V = IR\nV = potential difference, I = current, R = resistance.";
+  }
+
+  if (q.includes("photosynthesis")) {
+    return "Photosynthesis is the process by which green plants prepare food using sunlight, carbon dioxide and water in the presence of chlorophyll.\n\nWord equation:\nCarbon dioxide + Water → Glucose + Oxygen\n\nLight energy is converted into chemical energy.";
+  }
+
+  if (q.includes("respiration")) {
+    return "Respiration is the process of releasing energy from food.\n\nAerobic respiration uses oxygen and releases more energy. Anaerobic respiration takes place without oxygen and releases less energy.";
+  }
+
+  if (q.includes("reflex")) {
+    return "A reflex action is a quick and automatic response to a stimulus.\n\nExample: pulling your hand away from a hot object.\n\nThe pathway followed by nerve impulses during a reflex action is called a reflex arc.";
+  }
+
+  if (q.includes("myopia")) {
+    return "Myopia, or near-sightedness, is a defect in which nearby objects are seen clearly but distant objects appear blurred.\n\nIt is corrected using a concave lens.";
+  }
+
+  if (q.includes("hypermetropia")) {
+    return "Hypermetropia, or far-sightedness, is a defect in which distant objects are seen clearly but nearby objects appear blurred.\n\nIt is corrected using a convex lens.";
+  }
+
+  if (q.includes("heredity") || q.includes("gene")) {
+    return "Heredity is the transmission of traits from parents to offspring. Genes are segments of DNA that control inherited traits. Variations are differences among individuals of a species.";
+  }
+
+  if (q.includes("food chain") || q.includes("trophic")) {
+    return "A food chain is a sequence showing how food and energy pass from one organism to another.\n\nExample:\nGrass → Grasshopper → Frog → Snake\n\nProducers form the first trophic level.";
+  }
+
+  if (q.includes("acid") || q.includes("base") || q.includes("ph")) {
+    return "Acids produce H+ ions in aqueous solution, while bases produce OH− ions.\n\npH below 7: acidic\npH 7: neutral\npH above 7: basic\n\nAcid + Base → Salt + Water";
+  }
+
+  if (q.includes("carbon")) {
+    return "Carbon forms many compounds because of tetravalency and catenation. It forms covalent bonds by sharing electrons. Carbon compounds are important in fuels, food and many materials.";
+  }
+
+  if (q.includes("electric") || q.includes("current")) {
+    return "Electric current is the rate of flow of electric charge.\n\nFormula: I = Q/t\n\nSI unit: ampere (A)\n\nOhm's law: V = IR";
+  }
+
+  if (q.includes("magnetic") || q.includes("motor")) {
+    return "An electric current produces a magnetic field around a conductor. An electric motor uses the magnetic effect of current to convert electrical energy into mechanical energy.";
+  }
+
+  if (q.includes("environment") || q.includes("decomposer")) {
+    return "An ecosystem includes living organisms and their physical environment. Producers prepare food, consumers obtain food from other organisms, and decomposers break down dead matter and recycle nutrients.";
+  }
+
+  if (chapter) {
+    return "Here is a useful starting point for " + chapter.name + ":\n\n" +
+      chapter.explanation + "\n\nYou can also ask for:\n• Important topics\n• Quick revision\n• Important definitions\n• Practice question";
+  }
+
+  return "I have prepared answers for common Class 10 Science topics, but I do not understand every possible question like a live AI model.\n\nTry selecting a chapter and asking:\n• Explain this chapter\n• Important topics\n• Quick revision\n• Important definitions\n• Practice question\n\nYou can also ask about photosynthesis, Ohm's law, reflex action, myopia, acids and bases, heredity or food chains.";
+}
+
+function getPracticeQuestion(chapterNumber) {
+  let available = quizQuestions;
+
+  if (chapterNumber) {
+    available = quizQuestions.filter(q => q.c === chapterNumber);
+  }
+
+  if (!available.length) {
+    return "No practice question is available for this selection yet.";
+  }
+
+  const item = available[Math.floor(Math.random() * available.length)];
+
+  return "Practice MCQ – Chapter " + item.c + "\n\n" +
+    item.q + "\n\n" +
+    item.o.map((option, index) => String.fromCharCode(65 + index) + ") " + option).join("\n") +
+    "\n\nAnswer: " + String.fromCharCode(65 + item.a) + ") " + item.o[item.a] +
+    "\n\nExplanation: " + item.e;
+}
+
+function sendQuestion(questionText) {
+  const question = questionText.trim();
+
+  if (!question) return;
+
+  addMessage(question, "user");
+  questionInput.value = "";
+
+  const answer = findQuestion(question);
+
+  setTimeout(() => {
+    addMessage(answer, "bot");
+  }, 150);
+}
+
+sendButton.addEventListener("click", () => {
+  sendQuestion(questionInput.value);
+});
+
+questionInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    sendQuestion(questionInput.value);
+  }
+});
+
+document.querySelectorAll(".quick-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    sendQuestion(button.dataset.question);
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f8fc">
+<meta name="description" content="Edufix Class 10 Mathematics — NCERT textbooks, chapter notes, questions, PYQs and timed chapter tests.">
+<title>Class 10 Mathematics | Edufix</title>
+
+<style>
+:root{
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#64748b;
+  --primary:#2454f4;
+  --border:#e5eaf3;
+  --soft:#eef3ff;
+  --shadow:0 12px 35px rgba(25,45,90,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+body.dark{
+  --bg:#101522;
+  --card:#1a2232;
+  --text:#edf2ff;
+  --muted:#aab5c8;
+  --border:#2d374b;
+  --soft:#222e48;
+  --shadow:0 12px 35px rgba(0,0,0,.22);
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+
+.navbar{
+  position:sticky;top:0;z-index:100;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:13px 5%;
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px;color:var(--primary)}
+.logo span{color:#ffb52e}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-btn{
+  border:1px solid var(--border);background:var(--card);color:var(--text);
+  border-radius:12px;padding:9px 14px;font-weight:700;
+}
+.nav-btn:hover{background:var(--soft)}
+
+.hero{
+  margin:28px auto;width:90%;max-width:1200px;padding:48px 35px;
+  border-radius:28px;color:white;
+  background:linear-gradient(135deg,#2454f4,#7048e8);
+  display:flex;align-items:center;justify-content:space-between;gap:25px;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.hero-content{max-width:720px}
+.hero-badge{
+  display:inline-block;background:rgba(255,255,255,.17);
+  border:1px solid rgba(255,255,255,.25);
+  padding:7px 14px;border-radius:30px;font-size:13px;
+  font-weight:700;margin-bottom:16px;
+}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin-bottom:15px}
+.hero p{font-size:16px;opacity:.93;max-width:650px}
+.hero-visual{font-size:100px;min-width:140px;text-align:center}
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.hero-tags span{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);
+  padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700;
+}
+
+.container{width:90%;max-width:1200px;margin:0 auto 45px}
+.section-heading{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:15px;margin-bottom:20px;
+}
+.section-heading h2{font-size:27px;line-height:1.3}
+.section-heading p{color:var(--muted);margin-top:5px;font-size:14px}
+.chapter-count{
+  background:var(--soft);color:var(--primary);padding:8px 13px;
+  border-radius:12px;font-weight:800;white-space:nowrap;
+}
+.search-box{
+  display:flex;align-items:center;gap:10px;background:var(--card);
+  border:1px solid var(--border);border-radius:16px;padding:13px 17px;
+  margin-bottom:24px;box-shadow:var(--shadow);
+}
+.search-box span{font-size:20px}
+.search-box input{
+  border:none;outline:none;background:transparent;color:var(--text);
+  width:100%;font-size:15px;
+}
+.chapter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.chapter-card{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:21px;box-shadow:var(--shadow);transition:.2s;min-width:0;
+}
+.chapter-card:hover{transform:translateY(-4px);border-color:#b8c8ff}
+.chapter-top{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin-bottom:14px;
+}
+.chapter-icon{
+  width:47px;height:47px;display:grid;place-items:center;
+  border-radius:14px;background:var(--soft);font-size:24px;
+}
+.chapter-number{
+  font-size:12px;color:var(--muted);font-weight:800;
+  background:var(--bg);padding:6px 10px;border-radius:9px;
+}
+.chapter-card h3{font-size:19px;line-height:1.4;margin-bottom:8px}
+.chapter-description{font-size:13px;color:var(--muted);min-height:42px;margin-bottom:17px}
+.resource-label{
+  font-size:12px;font-weight:800;color:var(--muted);margin-bottom:9px;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+.resource-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resource-btn{
+  display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;
+  padding:10px 8px;border-radius:11px;font-size:12px;font-weight:800;
+  border:1px solid var(--border);background:var(--bg);color:var(--text);
+  transition:.2s;
+}
+.resource-btn:hover{background:var(--soft);transform:translateY(-2px)}
+.resource-btn.ncert{background:#eaf1ff;color:#2454f4;border-color:#d5e2ff}
+.resource-btn.notes{background:#e9f9ef;color:#16834b;border-color:#c9efd8}
+.resource-btn.questions{background:#fff4df;color:#a96800;border-color:#ffe4b2}
+.resource-btn.pyq{background:#f2eaff;color:#7541c8;border-color:#e2d3ff}
+.resource-btn.test{
+  grid-column:1/-1;background:#2454f4;color:white;border-color:#2454f4;
+}
+.resource-btn.test:hover{background:#183fc7}
+.dark .resource-btn.ncert{background:#202f55;color:#a9c2ff;border-color:#35466f}
+.dark .resource-btn.notes{background:#1d3a2d;color:#a5e6bd;border-color:#315c45}
+.dark .resource-btn.questions{background:#45351f;color:#ffd18a;border-color:#6a4d26}
+.dark .resource-btn.pyq{background:#34264e;color:#d0b3ff;border-color:#503b77}
+
+.study-tip{
+  margin-top:30px;background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:22px;display:flex;gap:15px;box-shadow:var(--shadow);
+}
+.tip-icon{font-size:28px}
+.study-tip h3{font-size:17px;margin-bottom:5px}
+.study-tip p{font-size:14px;color:var(--muted)}
+.no-results{
+  display:none;text-align:center;padding:35px 15px;color:var(--muted);
+  background:var(--card);border:1px dashed var(--border);
+  border-radius:18px;margin-top:15px;
+}
+.footer{
+  text-align:center;padding:27px 5%;border-top:1px solid var(--border);
+  color:var(--muted);font-size:13px;
+}
+.footer strong{color:var(--primary)}
+
+/* TEST MODAL */
+.test-overlay{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(8,15,32,.72);padding:15px;
+  align-items:center;justify-content:center;
+}
+.test-overlay.show{display:flex}
+.test-modal{
+  width:100%;max-width:760px;max-height:94vh;overflow:auto;
+  background:var(--card);color:var(--text);border:1px solid var(--border);
+  border-radius:22px;box-shadow:0 25px 80px rgba(0,0,0,.35);
+}
+.test-header{
+  padding:20px 23px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+}
+.test-header h2{font-size:20px;line-height:1.3}
+.test-subtitle{color:var(--muted);font-size:13px;margin-top:4px}
+.timer{
+  background:#fff0ed;color:#c43b2d;border:1px solid #ffd2cb;
+  padding:9px 13px;border-radius:12px;font-weight:900;
+  font-size:18px;white-space:nowrap;
+}
+.dark .timer{background:#482a2b;color:#ffb4aa;border-color:#6c3d3d}
+.test-progress{height:6px;background:var(--soft)}
+.test-progress-bar{height:100%;width:0;background:var(--primary);transition:width .2s}
+.test-body{padding:23px}
+.question-top{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin-bottom:14px;color:var(--muted);font-size:13px;font-weight:700;
+}
+.question-text{font-size:20px;font-weight:800;line-height:1.5;margin-bottom:20px}
+.options{display:grid;gap:11px}
+.option{
+  display:flex;align-items:flex-start;gap:12px;text-align:left;
+  width:100%;padding:14px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);border-radius:13px;
+  font-size:15px;line-height:1.45;
+}
+.option:hover{border-color:#9db4ff;background:var(--soft)}
+.option.selected{border:2px solid var(--primary);background:var(--soft)}
+.option-letter{
+  flex:0 0 28px;height:28px;display:grid;place-items:center;
+  border-radius:8px;background:var(--card);border:1px solid var(--border);
+  font-weight:800;color:var(--primary);
+}
+.test-footer{
+  padding:18px 23px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.test-footer button,.result-actions button{
+  border:0;border-radius:11px;padding:11px 17px;font-weight:800;
+}
+.btn-secondary{background:var(--soft);color:var(--text)}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:#183fc7}
+.test-footer button:disabled{opacity:.45;cursor:not-allowed}
+.test-result{display:none;padding:28px 23px;text-align:center}
+.test-result.show{display:block}
+.result-icon{font-size:55px;margin-bottom:10px}
+.test-result h2{font-size:27px;margin-bottom:8px}
+.result-score{font-size:42px;font-weight:900;color:var(--primary);margin:12px 0}
+.result-message{color:var(--muted);margin-bottom:22px}
+.result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.result-review{
+  text-align:left;margin-top:25px;border-top:1px solid var(--border);padding-top:18px;
+}
+.review-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.review-item strong{display:block;margin-bottom:6px}
+.review-item p{font-size:14px;color:var(--muted)}
+.correct-answer{color:#16834b!important}
+.wrong-answer{color:#d4483c!important}
+.test-close{
+  border:1px solid var(--border);background:var(--soft);color:var(--text);
+  border-radius:10px;width:35px;height:35px;font-size:20px;font-weight:700;
+}
+.test-note{font-size:12px;color:var(--muted);text-align:center;padding:0 20px 15px}
+
+@media(max-width:950px){
+  .chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-visual{font-size:75px;min-width:100px}
+}
+@media(max-width:600px){
+  .navbar{padding:12px 4%}
+  .logo{font-size:24px}
+  .nav-btn{padding:8px 10px;font-size:12px}
+  .hero{width:92%;margin:18px auto;padding:30px 22px;border-radius:22px}
+  .hero-visual{display:none}
+  .hero h1{font-size:34px}
+  .hero p{font-size:14px}
+  .container{width:92%}
+  .section-heading h2{font-size:22px}
+  .chapter-count{font-size:12px;padding:7px 10px}
+  .chapter-grid{grid-template-columns:1fr;gap:15px}
+  .chapter-card{padding:18px}
+  .chapter-description{min-height:0}
+  .study-tip{padding:17px}
+  .test-overlay{padding:8px}
+  .test-modal{max-height:96vh;border-radius:17px}
+  .test-header{padding:15px}
+  .test-header h2{font-size:17px}
+  .timer{font-size:16px;padding:8px 10px}
+  .test-body{padding:17px}
+  .question-text{font-size:18px}
+  .test-footer{padding:14px 15px}
+  .test-footer button{padding:10px 13px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">Edu<span>fix</span></a>
+  <div class="nav-actions">
+    <a href="index.html" class="nav-btn">← Home</a>
+    <button class="nav-btn" id="themeButton" type="button" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">📘 CBSE CLASS 10 • MATHEMATICS</span>
+    <h1>Mathematics</h1>
+    <p>
+      Learn concepts step by step with chapter-wise NCERT textbooks,
+      notes, practice questions and previous year questions.
+      Prepare smartly for your board examinations with Edufix.
+    </p>
+    <div class="hero-tags">
+      <span>📖 NCERT PDFs</span>
+      <span>📝 Chapter Notes</span>
+      <span>🎯 Practice Questions</span>
+      <span>🏆 Board PYQs</span>
+      <span>⏱️ Timed Tests</span>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">📐</div>
+</section>
+
+<main class="container">
+  <div class="section-heading">
+    <div>
+      <h2>Explore Mathematics Chapters</h2>
+      <p>Choose a chapter and open the study material or take a timed test.</p>
+    </div>
+    <div class="chapter-count"><span id="chapterCount">14</span> Chapters</div>
+  </div>
+
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="search" id="chapterSearch" placeholder="Search chapters..." aria-label="Search Mathematics chapters">
+  </div>
+
+  <section class="chapter-grid" id="chapterGrid"></section>
+
+  <div class="no-results" id="noResults">
+    <h3>No chapter found 🔍</h3>
+    <p>Try searching with a different chapter name.</p>
+  </div>
+
+  <div class="study-tip">
+    <div class="tip-icon">💡</div>
+    <div>
+      <h3>Edufix Study Tip</h3>
+      <p>
+        First understand the concept from NCERT, then solve the textbook
+        examples and exercises. After that, practise chapter questions
+        and previous year questions to strengthen your preparation.
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Made with ❤️ for students by <strong>Edufix</strong></p>
+  <p>Class 10 Mathematics • Learn with confidence</p>
+</footer>
+
+<!-- CHAPTER TEST MODAL -->
+<div class="test-overlay" id="testOverlay" role="dialog" aria-modal="true" aria-labelledby="testTitle">
+  <div class="test-modal">
+    <div class="test-header">
+      <div>
+        <h2 id="testTitle">Chapter Test</h2>
+        <p class="test-subtitle">5 MCQs • 10 minutes</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="timer" id="timer">10:00</div>
+        <button class="test-close" id="closeTest" type="button" aria-label="Close test">×</button>
+      </div>
+    </div>
+
+    <div class="test-progress">
+      <div class="test-progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="test-body" id="testBody">
+      <div class="question-top">
+        <span id="questionNumber">Question 1 of 5</span>
+        <span id="answeredCount">Answered: 0/5</span>
+      </div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="options"></div>
+    </div>
+
+    <div class="test-footer" id="testFooter">
+      <button class="btn-secondary" id="previousQuestion" type="button">← Previous</button>
+      <button class="btn-primary" id="nextQuestion" type="button">Next →</button>
+      <button class="btn-primary" id="submitTest" type="button" style="display:none">Submit Test</button>
+    </div>
+
+    <p class="test-note" id="testNote">Your test will be submitted automatically when the timer reaches zero.</p>
+
+    <div class="test-result" id="testResult">
+      <div class="result-icon" id="resultIcon">🎯</div>
+      <h2 id="resultHeading">Test Completed!</h2>
+      <div class="result-score" id="resultScore">0/5</div>
+      <p class="result-message" id="resultMessage"></p>
+      <div class="result-actions">
+        <button class="btn-secondary" id="reviewButton" type="button">Review Answers</button>
+        <button class="btn-primary" id="retryTest" type="button">Try Again</button>
+        <button class="btn-secondary" id="finishTest" type="button">Back to Chapters</button>
+      </div>
+      <div class="result-review" id="resultReview" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* MATHEMATICS CHAPTERS + RESOURCE LINKS + CHAPTER TEST QUESTIONS */
+const chapters = [
+{
+ number:1,title:"Real Numbers",icon:"🔢",
+ description:"Euclid's division lemma, HCF, LCM and fundamental theorem of arithmetic.",
+ search:"real numbers euclid division algorithm fundamental theorem arithmetic irrational numbers",
+ questions:[
+  ["The HCF of 26 and 91 is:",["7","13","26","3"],0],
+  ["The decimal expansion of 13/125 is:",["Non-terminating recurring","Terminating","Non-terminating non-recurring","An integer"],1],
+  ["If HCF(a,b)=1, then a and b are:",["Both even","Both odd","Coprime","Equal"],2],
+  ["The prime factorisation of 60 is:",["2×3×10","2²×3×5","2×5²","3²×5"],1],
+  ["The HCF of two numbers is 8 and their LCM is 48. Their product is:",["56","384","6","192"],1]
+ ]
+},
+{
+ number:2,title:"Polynomials",icon:"📈",
+ description:"Zeros of polynomials and relationship between zeros and coefficients.",
+ search:"polynomials zeros relationship coefficients quadratic polynomial",
+ questions:[
+  ["The sum of zeros of x²−5x+6 is:",["6","−5","5","−6"],2],
+  ["The product of zeros of x²+3x+2 is:",["3","2","−3","−2"],1],
+  ["A polynomial of degree 3 can have at most:",["2 zeros","3 zeros","4 zeros","1 zero"],1],
+  ["If α and β are zeros of x²−7x+10, then α+β is:",["10","−10","7","−7"],2],
+  ["The graph of a polynomial intersects the x-axis at its:",["Coefficients","Zeros","Degree","Constant term"],1]
+ ]
+},
+{
+ number:3,title:"Pair of Linear Equations in Two Variables",icon:"✖️",
+ description:"Graphical and algebraic methods for solving linear equations.",
+ search:"pair linear equations two variables graphical substitution elimination",
+ questions:[
+  ["The equations x+y=5 and x−y=1 have solution:",["(2,3)","(3,2)","(4,1)","(1,4)"],1],
+  ["If two lines intersect at one point, the equations have:",["No solution","One solution","Infinitely many solutions","No variables"],1],
+  ["For a₁/a₂ ≠ b₁/b₂, the pair has:",["No solution","Unique solution","Infinitely many solutions","Two solutions"],1],
+  ["The solution of 2x+y=7 and x+y=4 is:",["x=2,y=3","x=3,y=1","x=1,y=3","x=4,y=−1"],1],
+  ["The graph of a linear equation in two variables is a:",["Circle","Parabola","Straight line","Triangle"],2]
+ ]
+},
+{
+ number:4,title:"Quadratic Equations",icon:"🧮",
+ description:"Roots of quadratic equations, factorisation and quadratic formula.",
+ search:"quadratic equations roots factorisation completing square formula",
+ questions:[
+  ["The standard form of a quadratic equation is:",["ax+b=0","ax²+bx+c=0, a≠0","ax³+bx+c=0","x²+y²=0"],1],
+  ["The roots of x²−9=0 are:",["0,9","3,3","3,−3","9,−9"],2],
+  ["The discriminant of ax²+bx+c=0 is:",["b²+4ac","b²−4ac","4ac−b","a²−4bc"],1],
+  ["If the discriminant is zero, the roots are:",["Distinct real","Equal real","Not real","Always zero"],1],
+  ["The roots of x²−5x+6=0 are:",["1 and 6","2 and 3","−2 and −3","−1 and −6"],1]
+ ]
+},
+{
+ number:5,title:"Arithmetic Progressions",icon:"🔁",
+ description:"Common difference, nth term and sum of an arithmetic progression.",
+ search:"arithmetic progressions AP nth term sum",
+ questions:[
+  ["The common difference of 3, 7, 11, 15,... is:",["3","4","7","11"],1],
+  ["The nth term of an AP is:",["a+nd","a+(n−1)d","nd−a","a−(n+1)d"],1],
+  ["The 10th term of 2, 5, 8, 11,... is:",["27","29","30","32"],1],
+  ["The sum of first n terms of an AP is:",["n(a+d)","n/2[2a+(n−1)d]","a+(n−1)d","nd"],1],
+  ["If a=5 and d=0, the AP is:",["Increasing","Decreasing","Constant","Geometric"],2]
+ ]
+},
+{
+ number:6,title:"Triangles",icon:"🔺",
+ description:"Similarity of triangles, proportionality theorem and related results.",
+ search:"triangles similarity criteria basic proportionality theorem BPT",
+ questions:[
+  ["If two triangles are equiangular, they are:",["Congruent","Similar","Always equal in area","Right triangles"],1],
+  ["The Basic Proportionality Theorem is also called:",["Pythagoras theorem","Thales theorem","Euclid theorem","Remainder theorem"],1],
+  ["If corresponding sides of similar triangles are in ratio 2:3, their areas are in ratio:",["2:3","3:2","4:9","8:27"],2],
+  ["The Pythagoras theorem applies to:",["Every triangle","Right-angled triangle","Equilateral triangle only","Isosceles triangle only"],1],
+  ["If the sides of two triangles are proportional, the triangles are similar by:",["SSS similarity","AAA congruence","RHS congruence","None"],0]
+ ]
+},
+{
+ number:7,title:"Coordinate Geometry",icon:"📍",
+ description:"Distance formula and section formula for points in a plane.",
+ search:"coordinate geometry distance formula section formula",
+ questions:[
+  ["The distance between (0,0) and (3,4) is:",["5","7","1","12"],0],
+  ["The distance formula is:",["√(x₁+x₂)²","√[(x₂−x₁)²+(y₂−y₁)²]","x₁y₁+x₂y₂","(x₂−x₁)+(y₂−y₁)"],1],
+  ["The midpoint of (2,4) and (6,8) is:",["(4,6)","(8,12)","(2,2)","(3,4)"],0],
+  ["The x-coordinate of a point on the y-axis is:",["1","−1","0","Any number"],2],
+  ["The coordinates of the origin are:",["(1,1)","(0,0)","(0,1)","(1,0)"],1]
+ ]
+},
+{
+ number:8,title:"Introduction to Trigonometry",icon:"📐",
+ description:"Trigonometric ratios, standard angles and trigonometric identities.",
+ search:"introduction trigonometry trigonometric ratios identities sin cos tan",
+ questions:[
+  ["sin²θ + cos²θ equals:",["0","1","2","tan θ"],1],
+  ["tan θ is equal to:",["sin θ/cos θ","cos θ/sin θ","1/sin θ","1/cos θ"],0],
+  ["sin 30° is:",["1","√3/2","1/2","0"],2],
+  ["cos 0° is:",["0","1","1/2","√3/2"],1],
+  ["sec θ is the reciprocal of:",["sin θ","cos θ","tan θ","cot θ"],1]
+ ]
+},
+{
+ number:9,title:"Some Applications of Trigonometry",icon:"🏔️",
+ description:"Applications of trigonometric ratios in heights and distances.",
+ search:"applications trigonometry heights distances angle elevation depression",
+ questions:[
+  ["The angle of elevation is measured from the:",["Vertical line downward","Horizontal line upward","Ground to the object","Object to the ground"],1],
+  ["If height and horizontal distance are equal, angle of elevation is:",["30°","45°","60°","90°"],1],
+  ["In a right triangle, tan θ equals:",["Perpendicular/base","Base/perpendicular","Hypotenuse/base","Base/hypotenuse"],0],
+  ["The line of sight is the line from the observer to the:",["Ground only","Observed object","Centre of Earth","Horizontal"],1],
+  ["Angle of depression is measured below the:",["Vertical","Horizontal","Ground","Observer's feet"],1]
+ ]
+},
+{
+ number:10,title:"Circles",icon:"⭕",
+ description:"Tangents to a circle and important properties of tangents.",
+ search:"circles tangent radius perpendicular theorem",
+ questions:[
+  ["A tangent to a circle touches it at:",["Two points","One point","No point","Three points"],1],
+  ["The radius at the point of contact is:",["Parallel to tangent","Perpendicular to tangent","Equal to tangent","A tangent itself"],1],
+  ["The number of tangents from an external point to a circle is:",["1","2","3","0"],1],
+  ["Tangents drawn from an external point to a circle are:",["Unequal","Equal","Perpendicular","Parallel"],1],
+  ["A line intersecting a circle at two points is called:",["Tangent","Secant","Radius","Chord only"],1]
+ ]
+},
+{
+ number:11,title:"Areas Related to Circles",icon:"🟠",
+ description:"Areas of sectors and segments, and lengths of circular arcs.",
+ search:"areas related circles sector segment arc length",
+ questions:[
+  ["Area of a circle is:",["2πr","πr²","πd","πr"],1],
+  ["Circumference of a circle is:",["πr²","2πr","πr/2","r²"],1],
+  ["Area of a 90° sector of a circle is:",["πr²","πr²/2","πr²/4","2πr"],2],
+  ["The length of an arc of angle θ is:",["θ/360 × 2πr","θ/180 × πr²","πr²","2πr²"],0],
+  ["The area of a semicircle is:",["πr²","πr²/2","2πr","πr"],1]
+ ]
+},
+{
+ number:12,title:"Surface Areas and Volumes",icon:"🧊",
+ description:"Surface area and volume of combined solid shapes.",
+ search:"surface areas volumes cone cylinder sphere hemisphere combination solids",
+ questions:[
+  ["Volume of a cylinder is:",["πr²h","2πrh","πrl","4πr²"],0],
+  ["Volume of a sphere is:",["πr²h","4πr²","4/3 πr³","2/3 πr³"],2],
+  ["Curved surface area of a cone is:",["πr²","πrl","2πrh","4πr²"],1],
+  ["The volume of a cube of side a is:",["6a²","a²","a³","4a³"],2],
+  ["The total surface area of a sphere is:",["πr²","2πr²","3πr²","4πr²"],3]
+ ]
+},
+{
+ number:13,title:"Statistics",icon:"📊",
+ description:"Mean, median and mode of grouped frequency distributions.",
+ search:"statistics mean median mode grouped data cumulative frequency",
+ questions:[
+  ["The mean of 2, 4, 6, 8 is:",["4","5","6","20"],1],
+  ["The class mark of class interval 10–20 is:",["10","15","20","30"],1],
+  ["The median divides the data into:",["Three equal parts","Two equal parts","Four equal parts","Ten equal parts"],1],
+  ["The mode is the value that occurs:",["Least frequently","Most frequently","In the middle only","At the end"],1],
+  ["The formula for mean using class marks is:",["Σf/Σx","Σfx/Σf","Σx/Σf","Σf×Σx"],1]
+ ]
+},
+{
+ number:14,title:"Probability",icon:"🎲",
+ description:"Theoretical probability and probability of simple events.",
+ search:"probability theoretical probability random experiment outcomes",
+ questions:[
+  ["The probability of an impossible event is:",["0","1","1/2","−1"],0],
+  ["The probability of a sure event is:",["0","1","1/2","2"],1],
+  ["Probability of getting a head when a fair coin is tossed:",["0","1","1/2","2"],2],
+  ["The probability of an event lies between:",["−1 and 1","0 and 1","1 and 2","−2 and 0"],1],
+  ["A fair die is rolled. Probability of getting 6 is:",["1/2","1/3","1/6","1"],2]
+ ]
+}
+];
+
+/* CREATE CHAPTER CARDS */
+const chapterGrid = document.getElementById("chapterGrid");
+
+chapters.forEach(ch => {
+  const card = document.createElement("article");
+  card.className = "chapter-card";
+  card.dataset.search = ch.search;
+
+  const n = ch.number;
+  card.innerHTML = `
+    <div class="chapter-top">
+      <div class="chapter-icon">${ch.icon}</div>
+      <span class="chapter-number">CHAPTER ${String(n).padStart(2,"0")}</span>
+    </div>
+    <h3>${ch.title}</h3>
+    <p class="chapter-description">${ch.description}</p>
+    <div class="resource-label">Study Resources</div>
+    <div class="resource-buttons">
+      <a class="resource-btn ncert" href="https://ncert.nic.in/textbook/pdf/jemh${String(n).padStart(2,"0")}.pdf" target="_blank" rel="noopener">📖 NCERT</a>
+      <a class="resource-btn notes" href="notes/maths/chapter-${n}-notes.pdf" target="_blank" rel="noopener">📝 Notes</a>
+      <a class="resource-btn questions" href="sample-papers/maths/chapter-${n}-sample-paper.pdf" target="_blank" rel="noopener">✍️ Questions</a>
+      <a class="resource-btn pyq" href="pyq/maths/chapter-${n}-pyq.pdf" target="_blank" rel="noopener">🏆 PYQ</a>
+      <button class="resource-btn test" type="button" data-test="${n}">⏱️ Chapter Test • 10 min</button>
+    </div>
+  `;
+  chapterGrid.appendChild(card);
+});
+
+/* CHAPTER SEARCH */
+const searchInput = document.getElementById("chapterSearch");
+const chapterCount = document.getElementById("chapterCount");
+const noResults = document.getElementById("noResults");
+
+function searchChapters(){
+  const searchText = searchInput.value.toLowerCase().trim();
+  let visibleCount = 0;
+
+  document.querySelectorAll(".chapter-card").forEach(card => {
+    const chapterText = card.innerText.toLowerCase();
+    const searchData = card.dataset.search || "";
+    const matches = chapterText.includes(searchText) || searchData.includes(searchText);
+    card.style.display = matches ? "" : "none";
+    if(matches) visibleCount++;
+  });
+
+  chapterCount.textContent = visibleCount;
+  noResults.style.display = visibleCount === 0 ? "block" : "none";
+}
+searchInput.addEventListener("input",searchChapters);
+
+/* DARK MODE */
+const themeButton = document.getElementById("themeButton");
+
+function applyTheme(theme){
+  document.body.classList.toggle("dark",theme==="dark");
+  themeButton.textContent = theme==="dark" ? "☀️" : "🌙";
+}
+let savedTheme = "light";
+try{savedTheme=localStorage.getItem("edufix-theme")||"light"}catch(e){}
+applyTheme(savedTheme);
+
+themeButton.addEventListener("click",()=>{
+  const theme=document.body.classList.contains("dark")?"light":"dark";
+  applyTheme(theme);
+  try{localStorage.setItem("edufix-theme",theme)}catch(e){}
+});
+
+/* TIMED CHAPTER TEST */
+const overlay=document.getElementById("testOverlay");
+const testTitle=document.getElementById("testTitle");
+const timerElement=document.getElementById("timer");
+const questionNumber=document.getElementById("questionNumber");
+const answeredCount=document.getElementById("answeredCount");
+const questionText=document.getElementById("questionText");
+const optionsElement=document.getElementById("options");
+const progressBar=document.getElementById("progressBar");
+const previousButton=document.getElementById("previousQuestion");
+const nextButton=document.getElementById("nextQuestion");
+const submitButton=document.getElementById("submitTest");
+const testBody=document.getElementById("testBody");
+const testFooter=document.getElementById("testFooter");
+const testNote=document.getElementById("testNote");
+const testResult=document.getElementById("testResult");
+const resultReview=document.getElementById("resultReview");
+
+let activeChapter=null;
+let currentQuestion=0;
+let answers=[];
+let remainingSeconds=600;
+let timerInterval=null;
+let testFinished=false;
+
+function formatTime(seconds){
+  const mins=Math.floor(seconds/60);
+  const secs=seconds%60;
+  return `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
+}
+
+function updateTimer(){
+  timerElement.textContent=formatTime(remainingSeconds);
+  timerElement.style.color=remainingSeconds<=60?"#d4483c":"";
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  remainingSeconds=600;
+  updateTimer();
+
+  timerInterval=setInterval(()=>{
+    remainingSeconds--;
+    updateTimer();
+
+    if(remainingSeconds<=0){
+      clearInterval(timerInterval);
+      submitChapterTest(true);
+    }
+  },1000);
+}
+
+function openChapterTest(chapterNumber){
+  activeChapter=chapters.find(ch=>ch.number===chapterNumber);
+  if(!activeChapter)return;
+
+  currentQuestion=0;
+  answers=new Array(activeChapter.questions.length).fill(null);
+  testFinished=false;
+
+  testTitle.textContent=activeChapter.title+" — Chapter Test";
+  testBody.style.display="";
+  testFooter.style.display="flex";
+  testNote.style.display="";
+  testResult.classList.remove("show");
+  resultReview.style.display="none";
+
+  overlay.classList.add("show");
+  document.body.style.overflow="hidden";
+
+  renderQuestion();
+  startTimer();
+}
+
+function renderQuestion(){
+  if(!activeChapter)return;
+
+  const total=activeChapter.questions.length;
+  const q=activeChapter.questions[currentQuestion];
+
+  questionNumber.textContent=`Question ${currentQuestion+1} of ${total}`;
+  answeredCount.textContent=`Answered: ${answers.filter(a=>a!==null).length}/${total}`;
+  questionText.textContent=q[0];
+  progressBar.style.width=((currentQuestion+1)/total*100)+"%";
+
+  optionsElement.innerHTML="";
+  q[1].forEach((option,index)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="option"+(answers[currentQuestion]===index?" selected":"");
+
+    const letter=document.createElement("span");
+    letter.className="option-letter";
+    letter.textContent=String.fromCharCode(65+index);
+
+    const text=document.createElement("span");
+    text.textContent=option;
+
+    button.append(letter,text);
+    button.addEventListener("click",()=>{
+      if(testFinished)return;
+      answers[currentQuestion]=index;
+      renderQuestion();
+    });
+    optionsElement.appendChild(button);
+  });
+
+  previousButton.disabled=currentQuestion===0;
+  nextButton.style.display=currentQuestion===total-1?"none":"";
+  submitButton.style.display=currentQuestion===total-1?"":"none";
+}
+
+previousButton.addEventListener("click",()=>{
+  if(currentQuestion>0){
+    currentQuestion--;
+    renderQuestion();
+  }
+});
+
+nextButton.addEventListener("click",()=>{
+  if(activeChapter&&currentQuestion<activeChapter.questions.length-1){
+    currentQuestion++;
+    renderQuestion();
+  }
+});
+
+submitButton.addEventListener("click",()=>{
+  const unanswered=answers.filter(a=>a===null).length;
+  if(unanswered>0){
+    const confirmSubmit=confirm(`You have ${unanswered} unanswered question(s). Submit the test anyway?`);
+    if(!confirmSubmit)return;
+  }
+  submitChapterTest(false);
+});
+
+function submitChapterTest(autoSubmit){
+  if(testFinished||!activeChapter)return;
+  testFinished=true;
+  clearInterval(timerInterval);
+
+  const total=activeChapter.questions.length;
+  let score=0;
+  activeChapter.questions.forEach((q,index)=>{
+    if(answers[index]===q[2])score++;
+  });
+
+  testBody.style.display="none";
+  testFooter.style.display="none";
+  testNote.style.display="none";
+  testResult.classList.add("show");
+
+  document.getElementById("resultScore").textContent=`${score} / ${total}`;
+  document.getElementById("resultHeading").textContent=autoSubmit?"Time's Up!":"Test Completed!";
+  document.getElementById("resultIcon").textContent=score===total?"🏆":score>=3?"🎯":"📚";
+
+  let message="";
+  if(score===total)message="Excellent! You answered every question correctly.";
+  else if(score>=3)message="Good work! Review the answers you missed and practise once more.";
+  else message="Keep practising. Revise the chapter concepts and try the test again.";
+  document.getElementById("resultMessage").textContent=message;
+
+  resultReview.innerHTML="";
+  activeChapter.questions.forEach((q,index)=>{
+    const item=document.createElement("div");
+    item.className="review-item";
+
+    const title=document.createElement("strong");
+    title.textContent=`Q${index+1}. ${q[0]}`;
+
+    const yourAnswer=document.createElement("p");
+    const chosen=answers[index];
+    yourAnswer.textContent="Your answer: "+(chosen===null?"Not answered":q[1][chosen]);
+    yourAnswer.className=chosen===q[2]?"correct-answer":"wrong-answer";
+
+    const correct=document.createElement("p");
+    correct.textContent="Correct answer: "+q[1][q[2]];
+    correct.className="correct-answer";
+
+    item.append(title,yourAnswer,correct);
+    resultReview.appendChild(item);
+  });
+}
+
+document.getElementById("reviewButton").addEventListener("click",()=>{
+  const visible=resultReview.style.display==="block";
+  resultReview.style.display=visible?"none":"block";
+  document.getElementById("reviewButton").textContent=visible?"Review Answers":"Hide Review";
+});
+
+document.getElementById("retryTest").addEventListener("click",()=>{
+  if(activeChapter)openChapterTest(activeChapter.number);
+});
+
+function closeTest(){
+  if(!overlay.classList.contains("show"))return;
+
+  if(!testFinished){
+    const leave=confirm("Your test is in progress. Are you sure you want to exit?");
+    if(!leave)return;
+  }
+
+  clearInterval(timerInterval);
+  overlay.classList.remove("show");
+  document.body.style.overflow="";
+  activeChapter=null;
+}
+
+document.getElementById("closeTest").addEventListener("click",closeTest);
+document.getElementById("finishTest").addEventListener("click",()=>{
+  clearInterval(timerInterval);
+  overlay.classList.remove("show");
+  document.body.style.overflow="";
+  activeChapter=null;
+});
+
+overlay.addEventListener("click",event=>{
+  if(event.target===overlay)closeTest();
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&overlay.classList.contains("show"))closeTest();
+});
+
+/* CHAPTER TEST BUTTONS */
+chapterGrid.addEventListener("click",event=>{
+  const button=event.target.closest("[data-test]");
+  if(!button)return;
+  openChapterTest(Number(button.dataset.test));
+});
+</script>
+
+</body>
+</html>

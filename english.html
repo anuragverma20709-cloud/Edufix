@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f8fc">
+<meta name="description" content="Edufix Class 10 English — NCERT, notes, chapter-wise questions and previous-year question practice.">
+<title>Class 10 English | Edufix</title>
+
+<style>
+:root{
+  --bg:#f6f8fc;--card:#fff;--text:#172033;--muted:#64748b;
+  --primary:#2454f4;--border:#e5eaf3;--soft:#eef3ff;
+  --shadow:0 12px 35px rgba(25,45,90,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+body.dark{--bg:#101522;--card:#1a2232;--text:#edf2ff;--muted:#aab5c8;--border:#2d374b;--soft:#222e48;--shadow:0 12px 35px rgba(0,0,0,.22)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:1px solid var(--border);padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px;color:var(--primary)}
+.logo span{color:#ffb52e}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.nav-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:700}
+.nav-btn:hover{background:var(--soft)}
+
+/* HERO */
+.hero{margin:28px auto;width:90%;max-width:1200px;padding:48px 35px;border-radius:28px;color:white;background:linear-gradient(135deg,#2454f4,#7048e8);display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:var(--shadow)}
+.hero-content{max-width:720px}
+.hero-badge{display:inline-block;background:#ffffff25;border:1px solid #ffffff40;padding:7px 14px;border-radius:30px;font-size:13px;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin-bottom:15px}
+.hero p{font-size:16px;opacity:.93;max-width:650px}
+.hero-visual{font-size:100px;min-width:140px;text-align:center}
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.hero-tags span{background:#ffffff26;border:1px solid #ffffff35;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+
+/* MAIN */
+.container{width:90%;max-width:1200px;margin:0 auto 45px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:20px}
+.section-heading h2{font-size:27px;line-height:1.3}
+.section-heading p{color:var(--muted);margin-top:5px;font-size:14px}
+.count{background:var(--soft);color:var(--primary);padding:8px 13px;border-radius:12px;font-weight:800;white-space:nowrap}
+
+/* SEARCH AND FILTERS */
+.search-box{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px 17px;margin-bottom:20px;box-shadow:var(--shadow)}
+.search-box input{border:none;outline:none;background:transparent;color:var(--text);width:100%;font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+.filter-btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:9px 15px;border-radius:12px;cursor:pointer;font-weight:700;font-size:13px}
+.filter-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+
+/* SECTIONS AND CARDS */
+.book-section{margin-bottom:36px}
+.book-heading{margin:28px 0 15px;font-size:23px;display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.book-heading span{color:var(--muted);font-size:13px;font-weight:normal}
+.section-description{color:var(--muted);font-size:13px;margin-top:-10px;margin-bottom:17px}
+.chapter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.chapter-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:21px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s;min-width:0}
+.chapter-card:hover{transform:translateY(-4px);border-color:#b8c8ff}
+.chapter-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.chapter-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:14px;background:var(--soft);font-size:24px}
+.chapter-number{font-size:12px;color:var(--muted);font-weight:800;background:var(--bg);padding:6px 10px;border-radius:9px}
+.chapter-card h3{font-size:18px;line-height:1.4;margin-bottom:8px}
+.chapter-description{font-size:13px;color:var(--muted);min-height:42px;margin-bottom:17px}
+.resource-label{font-size:12px;font-weight:800;color:var(--muted);margin-bottom:9px;text-transform:uppercase;letter-spacing:.5px}
+.resource-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resource-btn{display:flex;align-items:center;justify-content:center;text-align:center;gap:5px;padding:10px 7px;border-radius:11px;font-size:12px;font-weight:800;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;transition:transform .2s}
+.resource-btn:hover{background:var(--soft);transform:translateY(-2px)}
+.resource-btn.ncert{background:#eaf1ff;color:#2454f4;border-color:#d5e2ff}
+.resource-btn.notes{background:#e9f9ef;color:#16834b;border-color:#c9efd8}
+.resource-btn.questions{background:#fff4df;color:#a96800;border-color:#ffe4b2}
+.resource-btn.pyq{background:#f2eaff;color:#7541c8;border-color:#e2d3ff}
+.dark .resource-btn.ncert{background:#202f55;color:#a9c2ff;border-color:#35466f}
+.dark .resource-btn.notes{background:#1d3a2d;color:#a5e6bd;border-color:#315c45}
+.dark .resource-btn.questions{background:#45351f;color:#ffd18a;border-color:#6a4d26}
+.dark .resource-btn.pyq{background:#34264e;color:#d0b3ff;border-color:#503b77}
+
+/* STUDY TIP */
+.study-tip{margin-top:30px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;display:flex;gap:15px;box-shadow:var(--shadow)}
+.tip-icon{font-size:28px}
+.study-tip h3{font-size:17px;margin-bottom:5px}
+.study-tip p{font-size:14px;color:var(--muted)}
+.no-results{display:none;text-align:center;padding:35px 15px;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:18px;margin-top:15px}
+
+/* COMMON OVERLAY */
+.study-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(8,15,30,.75);padding:20px;overflow-y:auto;align-items:center;justify-content:center}
+.study-overlay.show{display:flex}
+.study-window{width:100%;max-width:900px;max-height:94vh;overflow-y:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:22px;box-shadow:0 25px 80px #0005}
+.study-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 22px;background:var(--card);border-bottom:1px solid var(--border)}
+.study-header small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.study-header h2{font-size:19px;line-height:1.35}
+.close-study{border:1px solid var(--border);background:var(--soft);color:var(--text);width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:20px;flex-shrink:0}
+.study-content{padding:25px 28px}
+.part-label{display:inline-block;background:var(--soft);color:var(--primary);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;margin-bottom:13px}
+.study-content h1{font-size:27px;line-height:1.25;margin-bottom:12px}
+.study-intro{color:var(--muted);font-size:14px;margin-bottom:20px}
+.study-block{margin:18px 0;padding:19px;border:1px solid var(--border);border-radius:15px;background:var(--bg)}
+.study-block h3{font-size:17px;margin-bottom:10px;color:var(--primary)}
+.study-block p{font-size:14px;line-height:1.8}
+.study-block ul{padding-left:21px}
+.example-block{background:linear-gradient(135deg,var(--soft),var(--bg));border-color:#cbd8ff}
+.strategy-block{background:linear-gradient(135deg,#fff8e8,var(--bg));border-color:#f2dfb6}
+.dark .example-block{border-color:#35466f}
+.dark .strategy-block{background:linear-gradient(135deg,#3a3020,var(--bg));border-color:#66502c}
+.study-block li{font-size:14px;line-height:1.75;margin:7px 0}
+.question-item{margin:12px 0;padding:16px;border:1px solid var(--border);border-radius:13px;background:var(--bg)}
+.question-item p{font-size:14px;line-height:1.7}
+.question-number{display:inline-block;color:var(--primary);font-weight:900;margin-right:6px}
+.question-tag{display:inline-block;font-size:10px;font-weight:800;background:var(--soft);color:var(--primary);padding:4px 8px;border-radius:20px;margin-bottom:8px}
+.answer-space{margin-top:10px;border-bottom:1px dashed var(--border);height:24px}
+.study-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 22px;border-top:1px solid var(--border)}
+.study-navigation button{border:none;background:var(--primary);color:white;padding:11px 18px;border-radius:11px;cursor:pointer;font-weight:800}
+.study-navigation button:disabled{opacity:.4;cursor:not-allowed}
+.study-progress{color:var(--muted);font-size:13px;font-weight:700;text-align:center}
+.question-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.question-tab{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer}
+.question-tab.active{background:var(--primary);color:white;border-color:var(--primary)}
+.info-note{padding:13px 15px;background:var(--soft);border-radius:12px;color:var(--muted);font-size:12px;margin-bottom:18px}
+
+/* FOOTER */
+.footer{text-align:center;padding:27px 5%;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.footer strong{color:var(--primary)}
+
+/* RESPONSIVE */
+@media(max-width:950px){.chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-visual{font-size:75px;min-width:100px}}
+@media(max-width:600px){
+ .navbar{padding:12px 4%}.logo{font-size:24px}.nav-btn{padding:8px 10px;font-size:12px}
+ .hero{width:92%;margin:18px auto;padding:30px 22px;border-radius:22px}
+ .hero-visual{display:none}.hero h1{font-size:34px}.hero p{font-size:14px}
+ .container{width:92%}.section-heading h2{font-size:22px}
+ .count{font-size:12px;padding:7px 10px}
+ .chapter-grid{grid-template-columns:1fr;gap:15px}
+ .chapter-card{padding:18px}.chapter-description{min-height:0}
+ .study-tip{padding:17px}.study-overlay{padding:8px}
+ .study-window{max-height:97vh;border-radius:16px}
+ .study-header{padding:14px 16px}.study-header h2{font-size:16px}
+ .study-content{padding:19px 16px}.study-content h1{font-size:23px}
+ .study-block{padding:15px}.study-navigation{padding:13px}
+ .study-navigation button{padding:10px 12px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">Edu<span>fix</span></a>
+  <div class="nav-actions">
+    <a href="index.html" class="nav-btn">← Home</a>
+    <button class="nav-btn" id="themeButton" type="button">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">📚 CBSE CLASS 10 • ENGLISH</span>
+    <h1>English Language & Literature</h1>
+    <p>Explore First Flight, Footprints Without Feet, Grammar and Writing Skills with chapter-wise NCERT resources, notes, questions and PYQ practice.</p>
+    <div class="hero-tags">
+      <span>📖 First Flight</span>
+      <span>📘 Supplementary Reader</span>
+      <span>✍️ Grammar</span>
+      <span>📝 Writing Skills</span>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">📚</div>
+</section>
+
+<main class="container">
+
+  <div class="section-heading">
+    <div>
+      <h2>Explore English</h2>
+      <p>Choose a section, search a topic and open the study material you need.</p>
+    </div>
+    <div class="count"><span id="chapterCount">35</span> Topics</div>
+  </div>
+
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="search" id="chapterSearch" placeholder="Search chapters, poems, grammar or writing..." aria-label="Search English topics">
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">All Topics</button>
+    <button class="filter-btn" data-filter="firstflight">📖 First Flight</button>
+    <button class="filter-btn" data-filter="footprints">📘 Supplementary</button>
+    <button class="filter-btn" data-filter="grammar">✍️ Grammar & Writing</button>
+  </div>
+
+  <div id="chapterSections"></div>
+
+  <div class="no-results" id="noResults">
+    <h3>No topic found 🔍</h3>
+    <p>Try a different chapter name or category.</p>
+  </div>
+
+  <div class="study-tip">
+    <div class="tip-icon">💡</div>
+    <div>
+      <h3>Edufix Study Tip</h3>
+      <p>Read the NCERT chapter carefully, understand the theme and characters, practise short and long answers and revise grammar rules with examples. Regular reading and writing practice will help you improve your English.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <p>Made with ❤️ for students by <strong>Edufix</strong></p>
+  <p>Class 10 English • Learn with confidence</p>
+</footer>
+
+<!-- COMMON STUDY SLIDE -->
+<div class="study-overlay" id="studyOverlay" aria-hidden="true">
+  <div class="study-window" role="dialog" aria-modal="true" aria-labelledby="studyTitle">
+    <div class="study-header">
+      <div>
+        <small id="studyBook">EDUFIX STUDY MATERIAL</small>
+        <h2 id="studyTitle">Chapter</h2>
+      </div>
+      <button class="close-study" id="closeStudy" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="study-content" id="studyContent"></div>
+    <div class="study-navigation" id="studyNavigation">
+      <button id="previousStudy" type="button">← Previous</button>
+      <div class="study-progress" id="studyProgress">1 / 1</div>
+      <button id="nextStudy" type="button">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   QUESTION BANK
+   Questions are original practice prompts based on
+   NCERT themes, CBSE pattern and past-paper trends.
+===================================================== */
+
+const books = [
+{
+ id:"firstflight",
+ name:"First Flight – Prose & Poetry",
+ icon:"📖",
+ description:"Main textbook: all prose chapters and poems.",
+ chapters:[
+
+ {
+ id:"letter",
+ title:"A Letter to God",
+ description:"A story about Lencho's faith, hope and the kindness of others.",
+ icon:"✉️",number:"PROSE 01",code:"jeff101",
+ notes:[{title:"A Letter to God",summary:"Lencho is a hardworking farmer who lives with his family on a hill. His crop needs rain, and he eagerly waits for a shower. At first, the rain makes him happy, but soon it turns into a hailstorm that destroys his entire crop. Lencho becomes worried because his family may face hunger. However, his faith in God remains strong. He writes a letter to God asking for one hundred pesos. The postmaster reads the letter and is deeply moved by Lencho's faith. He collects money from his employees and sends Lencho seventy pesos. When Lencho receives the money, he becomes angry because it is less than he requested. He believes that God has sent the full amount but the post office employees have stolen the rest. He writes another letter asking God not to send the remaining money through the post office.",points:["Lencho was a hardworking farmer who depended on his crop for survival.","A hailstorm completely destroyed his fields and left him helpless.","Lencho had complete faith that God would help him.","The postmaster collected money to protect Lencho's faith.","Lencho misunderstood the kindness of the post office employees.","The story highlights faith, kindness, innocence and irony."]}],
+ q:{
+ short:["Why did Lencho compare the raindrops to new coins?","Why did Lencho write a letter to God?","How did the postmaster help Lencho?"],
+ long:["Describe Lencho's faith in God and explain how the postmaster responded to it.","The story contains irony at the end. Explain the irony and its effect on the reader."],
+ case:["Lencho's crop is destroyed, but he does not lose faith. What does this reveal about his character? How would you describe the postmaster's response?"]
+ },
+ pyq:["How did the hailstorm affect Lencho and his family?","Why did Lencho call the post office employees a bunch of crooks? Explain the irony in his reaction."]
+ },
+
+ {
+ id:"mandela",
+ title:"Nelson Mandela – Long Walk to Freedom",
+ description:"Nelson Mandela's journey, freedom struggle and ideas about courage and equality.",
+ icon:"🕊️",number:"PROSE 02",code:"jeff102",
+ notes:[{title:"Nelson Mandela – Long Walk to Freedom",summary:"This chapter describes the historic inauguration of Nelson Mandela as the first Black President of South Africa on 10 May 1994. The occasion marked the end of the cruel system of apartheid. Mandela remembers the sacrifices made by countless people who fought for freedom and equality. He explains that courage does not mean having no fear; it means overcoming fear. He also believes that every person has duties towards family and society. Under apartheid, both the oppressor and the oppressed were deprived of humanity and freedom. Mandela's struggle taught him the importance of justice, dignity and equality.",points:["The inauguration took place in Pretoria on 10 May 1994.","Apartheid was a system of racial discrimination in South Africa.","Mandela became the first Black President of democratic South Africa.","He honoured the people who sacrificed their lives for freedom.","True courage means victory over fear, not the absence of fear.","Mandela believed that freedom is necessary for both the oppressed and the oppressor."]}],
+ q:{
+ short:["What does Mandela mean by the twin obligations of a person?","Why does Mandela say that courage is not the absence of fear?","What were the ideals for which Mandela wanted to live?"],
+ long:["Explain Mandela's understanding of freedom and how his idea of freedom changed with age.","How did apartheid affect both the oppressor and the oppressed? Explain with reference to Mandela's speech."],
+ case:["Mandela remembers people who sacrificed their lives for equality. What does this teach us about leadership, courage and responsibility?"]
+ },
+ pyq:["Why was the inauguration of 10 May 1994 an important event in South African history?","How did Mandela's understanding of freedom change from childhood to adulthood?"]
+ },
+
+ {
+ id:"flying",
+ title:"Two Stories About Flying",
+ description:"Two stories about courage, fear and overcoming challenges while flying.",
+ icon:"✈️",number:"PROSE 03",code:"jeff103",
+ notes:[
+ {part:"PART 1",title:"His First Flight",summary:"The young seagull is afraid to fly, even though his brothers and sister have already learnt to do so. His parents encourage him, scold him and try to make him fly, but he remains frightened. He stays alone on a ledge while his family flies around. His mother finally tempts him with a piece of fish. Unable to resist the food, he dives towards her. As he falls, his wings spread naturally and he discovers that he can fly. His family celebrates his success. The young seagull finally overcomes his fear and enjoys flying over the sea.",points:["The young seagull was afraid that his wings would not support him.","His family tried different ways to encourage him to fly.","Hunger finally pushed him to make his first attempt.","He discovered that his wings could support him.","The story teaches that confidence often comes through taking the first step."]},
+ {part:"PART 2",title:"The Black Aeroplane",summary:"A pilot is flying his old Dakota aeroplane from France towards England. During the journey, he sees huge storm clouds ahead. He enters the storm, and soon his compass and radio stop working. He loses direction and fuel begins to run low. A mysterious black aeroplane appears and guides him towards the runway. The pilot lands safely. However, when he asks the control centre about the other plane, he is told that no other aircraft was flying in the sky that night. The mysterious helper remains unexplained.",points:["The pilot was travelling from France to England in a Dakota aeroplane.","He entered a storm despite the danger.","His instruments stopped working and he lost his direction.","A mysterious black aeroplane guided him safely.","The control centre reported that no other plane was visible on radar.","The story creates suspense and leaves the identity of the mysterious pilot unanswered."]}
+ ],
+ q:{
+ short:["Why was the young seagull afraid to fly?","How did the young seagull finally make his first flight?","Why did the pilot enter the storm in 'The Black Aeroplane'?","Why was the pilot puzzled after landing safely?"],
+ long:["Compare the experiences of the young seagull and the pilot. How do the two stories present fear and courage?","Describe how the young seagull overcame his fear and learnt to fly."],
+ case:["The young seagull succeeds only when he takes the first step. What lesson does this give about facing fear?"]
+ },
+ pyq:["How did the seagull's mother encourage him to fly?","What happened to the pilot's instruments inside the storm, and how was he guided to safety?"]
+ },
+
+ {
+ id:"anne",
+ title:"From the Diary of Anne Frank",
+ description:"Anne Frank's diary, thoughts, school life and personal experiences.",
+ icon:"📔",number:"PROSE 04",code:"jeff104",
+ notes:[{title:"From the Diary of Anne Frank",summary:"Anne Frank receives a diary on her thirteenth birthday and names it Kitty. Although she has loving family members and friends, she feels that she does not have a true friend with whom she can share her deepest thoughts. Therefore, she decides to treat her diary as a close friend. Anne also describes her school life and her talkative nature. Her mathematics teacher, Mr Keesing, is annoyed by her constant talking and gives her extra homework in the form of essays. Anne writes humorous essays and finally makes him understand her point. The chapter shows Anne's honesty, intelligence, humour and love for writing.",points:["Anne received her diary on her thirteenth birthday.","She named her diary Kitty and treated it as a trusted friend.","Anne felt that she could share her private thoughts more freely in her diary.","Mr Keesing punished her for talking too much in class.","Anne used humour and creativity in her essays.","The chapter reveals Anne's thoughtful, lively and observant personality."]}],
+ q:{
+ short:["Why did Anne feel the need to write a diary?","Why did Anne name her diary Kitty?","How did Anne justify her habit of talking?"],
+ long:["Describe Anne's relationship with her diary and explain why she considered it a true friend.","How did Anne use humour and intelligence to deal with Mr Keesing?"],
+ case:["Anne's diary became a place where she could express her thoughts freely. Why is it important for young people to have a way to express themselves?"]
+ },
+ pyq:["Why did Anne think that paper had more patience than people?","How did Mr Keesing react to Anne's essays, and how did the situation finally change?"]
+ },
+
+ {
+ id:"glimpses",
+ title:"Glimpses of India",
+ description:"Three accounts about Goa, Coorg and Assam and their culture.",
+ icon:"🇮🇳",number:"PROSE 05",code:"jeff105",
+ notes:[
+ {part:"PART 1",title:"A Baker from Goa",summary:"This part describes the traditional importance of bakers in Goa. The narrator remembers the village baker, known as the pader, who visited houses every morning with fresh bread. The sound of his bamboo staff announced his arrival. Bread was an important part of Goan life and was used during festivals, marriages and other special occasions. Children eagerly waited for bread-bangles and other bakery treats. The baker's traditional dress, called the kabai, and his regular visits were familiar parts of village life. The account shows the lasting influence of Portuguese culture on Goa.",points:["The baker in Goa was known as a pader.","He visited houses regularly, usually in the morning.","The sound of his bamboo staff announced his arrival.","Bread was important during marriages, festivals and family celebrations.","Children especially enjoyed bread-bangles and sweet bakery items.","The baker's traditional dress was called the kabai."]},
+ {part:"PART 2",title:"Coorg",summary:"Coorg, also known as Kodagu, is a beautiful district in Karnataka situated between Mysore and Mangalore. It is famous for its evergreen forests, coffee plantations, spices and pleasant climate. The people of Coorg are known for their bravery and hospitality. The chapter describes different stories about their possible ancestry and their strong connection with the Indian Army. Coorg also offers adventure activities such as river rafting, canoeing and trekking. Visitors can enjoy the natural beauty and wildlife of the region.",points:["Coorg is located in Karnataka between Mysore and Mangalore.","It is famous for evergreen forests, coffee plantations and spices.","The people of Coorg are known for bravery and hospitality.","The region has a strong tradition of serving in the Indian Army.","The river Kaveri originates in the hills of Coorg.","Adventure activities include rafting, canoeing and trekking."]},
+ {part:"PART 3",title:"Tea from Assam",summary:"This part describes a train journey through Assam taken by Rajvir and his friend Pranjol. As they travel, Rajvir looks at the beautiful tea gardens spread across the landscape. He shares interesting information about tea and its history. He mentions different stories about how tea was discovered and how it became popular. The chapter also describes the large tea plantations of Assam and the work done by tea-pluckers. Through Rajvir's knowledge and observations, the reader learns about the importance of tea in Assam and its connection with everyday life.",points:["Rajvir and Pranjol travel to Assam by train.","Pranjol's father manages a tea garden in Assam.","Rajvir is fascinated by the large tea plantations.","The chapter shares legends about the discovery of tea.","Assam is famous for its extensive tea gardens and tea production."]}
+ ],
+ q:{
+ short:["Why was the baker important in Goan society?","What is Coorg famous for?","What information did Rajvir share about tea?","Why is Coorg described as a place of natural beauty?"],
+ long:["Describe the cultural importance of the baker in Goa.","Write a character-based account of Coorg, highlighting its people, natural beauty and activities.","Describe Rajvir and Pranjol's journey through the tea gardens of Assam."],
+ case:["The three accounts in 'Glimpses of India' present different cultures and landscapes. Explain how they together show India's diversity."]
+ },
+ pyq:["How did the traditional baker remain an important part of Goan life?","What makes Coorg an attractive destination for visitors?","What did Rajvir tell Pranjol about the history and cultivation of tea?"]
+ },
+
+ {
+ id:"mijbil",
+ title:"Mijbil the Otter",
+ description:"The experiences of the author with his playful pet otter.",
+ icon:"🦦",number:"PROSE 06",code:"jeff106",
+ notes:[{title:"Mijbil the Otter",summary:"The author, Gavin Maxwell, decides to keep an otter as a pet after the death of his dog. He receives an otter from the marshes of Iraq and names it Mijbil. At first, Mijbil is unfamiliar with his new surroundings, but soon he becomes friendly and playful. The otter loves playing with water and objects such as marbles and ping-pong balls. The author takes Mijbil to England, where travelling with him creates several difficulties. During the journey, Mijbil escapes from his box and gets injured. Later, he becomes comfortable in his new home and attracts the attention of people. The chapter shows the author's affection for animals and Mijbil's playful nature.",points:["The author received Mijbil in Iraq.","Mijbil was an otter with a curious and playful personality.","He especially enjoyed playing with water.","He invented games using marbles and other objects.","The journey from Iraq to England was difficult for both the author and Mijbil.","The chapter highlights the bond between humans and animals."]}],
+ q:{
+ short:["Why did Maxwell decide to keep an otter as a pet?","What kind of games did Mijbil enjoy?","Why was travelling with Mijbil difficult?"],
+ long:["Describe Mijbil's playful nature and his growing relationship with the author.","How did Mijbil adjust to life in England? Describe the important incidents."],
+ case:["Mijbil's behaviour shows that animals have individual personalities. Explain with examples from the chapter."]
+ },
+ pyq:["How did Mijbil behave when he was first brought home?","Describe the difficulties the author faced while travelling with Mijbil."]
+ },
+
+ {
+ id:"madam",
+ title:"Madam Rides the Bus",
+ description:"Valli's first bus journey and her experience of the outside world.",
+ icon:"🚌",number:"PROSE 07",code:"jeff107",
+ notes:[{title:"Madam Rides the Bus",summary:"Valliammai, also called Valli, is an eight-year-old girl who is curious about the world outside her village. She watches the bus travelling between her village and the nearest town and dreams of taking a ride. She carefully gathers information about the journey, saves money and plans her trip. One day, she boards the bus alone and enjoys the journey. The conductor jokingly calls her Madam because of her confident behaviour. Valli refuses help and enjoys looking at the outside world. On the return journey, she sees the same cow that had earlier been running happily, now lying dead beside the road. This makes her understand the sadness and uncertainty of life.",points:["Valli was an eight-year-old girl who was curious and determined.","She carefully planned her first bus journey.","The one-way fare was thirty paise.","She saved money by controlling her small expenses.","The conductor called her Madam in a friendly manner.","Seeing the dead cow made her thoughtful and sad."]}],
+ q:{
+ short:["How did Valli collect information about the bus journey?","Why did the conductor call Valli Madam?","Why did Valli refuse the offer of a cold drink?"],
+ long:["Describe how Valli planned and enjoyed her first bus journey.","How did the sight of the dead cow change Valli's mood and understanding of life?"],
+ case:["Valli was independent and curious, but she also experienced sadness during her journey. What does this reveal about her growing maturity?"]
+ },
+ pyq:["How did Valli save money for her bus ride?","What was the difference between Valli's feelings during the onward and return journeys?"]
+ },
+
+ {
+ id:"sermon",
+ title:"The Sermon at Benares",
+ description:"Gautama Buddha's teachings about life, death and suffering.",
+ icon:"☸️",number:"PROSE 08",code:"jeff108",
+ notes:[{title:"The Sermon at Benares",summary:"The chapter tells the story of Gautama Buddha and his teachings about human suffering. After seeing the suffering of the world, Buddha left his royal life in search of truth. He attained enlightenment and began teaching people. A woman named Kisa Gotami loses her only son and is overcome with grief. She approaches Buddha and asks him to bring her son back to life. Buddha asks her to bring mustard seeds from a house where no one has ever died. Kisa Gotami visits many houses but discovers that death has touched every family. She finally understands that death is a natural part of life and that no one can escape it. Buddha teaches that acceptance of truth helps people overcome sorrow.",points:["Gautama Buddha gave his first sermon at Benares.","Kisa Gotami was deeply troubled by the death of her only son.","Buddha asked her to collect mustard seeds from a house untouched by death.","She discovered that every family had experienced loss.","She understood that death is common to all human beings.","The chapter teaches acceptance, wisdom and freedom from attachment."]}],
+ q:{
+ short:["Why did Gautama Buddha leave his royal life?","What did Buddha ask Kisa Gotami to do?","What lesson did Kisa Gotami learn from her search?"],
+ long:["Explain how Buddha helped Kisa Gotami understand the reality of death.","What are the central teachings of Buddha in the chapter 'The Sermon at Benares'?"],
+ case:["Kisa Gotami's experience teaches acceptance of an unavoidable truth. Explain how this lesson can help people face difficult situations."]
+ },
+ pyq:["Why did Kisa Gotami go from house to house? What did she discover?","How did Buddha explain the universality of death and suffering?"]
+ },
+
+ {
+ id:"proposal",
+ title:"The Proposal",
+ description:"A humorous play about marriage, arguments and human behaviour.",
+ icon:"🎭",number:"PROSE 09",code:"jeff109",
+ notes:[{title:"The Proposal",summary:"The play is a humorous story about Lomov, a nervous landowner who visits his neighbour Chubukov to propose marriage to his daughter Natalya. Chubukov is delighted when he learns about the proposal. However, Lomov and Natalya begin arguing over the ownership of Oxen Meadows. Later, they quarrel again about whose dog is better. Both of them become so involved in these arguments that they forget the purpose of Lomov's visit. Chubukov finally manages to bring them together and the marriage proposal is accepted. Even after the engagement, the couple continues arguing. The play makes fun of pride, greed and unnecessary disputes.",points:["Lomov visits Chubukov's house to propose to Natalya.","Chubukov welcomes the proposal happily.","Lomov and Natalya argue about the ownership of Oxen Meadows.","They later argue about their dogs, Guess and Squeezer.","The characters are more interested in proving themselves right than resolving disputes.","The play uses humour to show human pride, stubbornness and materialism."]}],
+ q:{
+ short:["Why did Lomov visit Chubukov's house?","What was the first argument between Lomov and Natalya about?","Why did Natalya become anxious when she learnt that Lomov had left?"],
+ long:["How does Anton Chekhov use humour and exaggeration in 'The Proposal'?","Compare the behaviour of Lomov and Natalya during their arguments."],
+ case:["The characters continue arguing even when they are discussing marriage. What does this reveal about their priorities and personalities?"]
+ },
+ pyq:["Describe the argument over Oxen Meadows and explain why it became so heated.","How does the play make fun of marriage, pride and materialism?"]
+ },
+
+ /* POEMS */
+ {
+ id:"dust",
+ title:"Dust of Snow",description:"A small incident in nature changes the poet's mood.",
+ icon:"❄️",number:"POEM 01",code:"jeff101",
+ notes:[{title:"Dust of Snow",summary:"The poem describes a small incident that changes the poet's mood. A crow sitting on a hemlock tree shakes down some fine snow onto the poet. This simple experience refreshes his mind and saves the rest of his day from being wasted in sadness. The poet shows that even an ordinary moment in nature can bring a positive change. Both the crow and the hemlock tree are usually associated with unpleasant ideas, but here they become the cause of happiness.",points:["The poet is Robert Frost.","A crow shakes snow from a hemlock tree onto the poet.","The incident changes the poet's sad mood.","The poem shows the healing power of nature.","A small positive experience can change the way we feel."]}],
+ q:{short:["How did the dust of snow change the poet's mood?","Why are the crow and hemlock tree unusual symbols in the poem?"],long:["Explain how a small incident in nature can bring a major change in one's mood, with reference to the poem."],case:["The poet's day was saved by a small natural event. What does this suggest about finding happiness in ordinary moments?"]},
+ pyq:["How did the crow and the hemlock tree bring a positive change in the poet's mood?","What is the central message of 'Dust of Snow'?"]
+ },
+ {
+ id:"fire",
+ title:"Fire and Ice",description:"A poem about human emotions and the possible destruction of the world.",
+ icon:"🔥",number:"POEM 02",code:"jeff101",
+ notes:[{title:"Fire and Ice",summary:"The poem presents two possible ways in which the world could end: through fire or through ice. Fire represents uncontrolled desire, greed and passion, while ice represents hatred, coldness and lack of human feeling. The poet believes that both kinds of emotions have the power to cause destruction. Through simple language, Robert Frost gives a serious message about the harmful effects of extreme human emotions.",points:["The poet is Robert Frost.","Fire symbolises desire, greed and uncontrolled passion.","Ice symbolises hatred, coldness and emotional indifference.","Both desire and hatred can lead to destruction.","The poem warns against allowing negative emotions to control human behaviour."]}],
+ q:{short:["What do fire and ice symbolise in the poem?","Why does the poet consider ice equally destructive?","What is the central idea of the poem?"],long:["Compare the destructive powers of desire and hatred as presented in 'Fire and Ice'."],case:["Human emotions can affect relationships and society. Explain how the symbols of fire and ice communicate this idea."]},
+ pyq:["How does Robert Frost present desire and hatred as destructive forces?","Why does the poet say that ice would also be sufficient to destroy the world?"]
+ },
+ {
+ id:"tiger",
+ title:"A Tiger in the Zoo",description:"The contrast between a tiger's natural freedom and life in captivity.",
+ icon:"🐅",number:"POEM 03",code:"jeff102",
+ notes:[{title:"A Tiger in the Zoo",summary:"The poem contrasts a tiger's life in a cage with the freedom it should enjoy in the forest. In the zoo, the tiger walks silently inside a small cage and appears helpless and angry. The poet imagines how the tiger would behave in its natural habitat, where it could move freely, hunt and frighten people living near the forest. Instead of enjoying freedom, the tiger is trapped behind bars. The poem highlights the cruelty of keeping wild animals in captivity.",points:["The poet is Leslie Norris.","The tiger is confined in a small concrete cell.","In the forest, the tiger would move freely and hunt naturally.","The tiger's quiet behaviour in the cage reflects its helplessness.","The poem contrasts freedom with captivity.","It encourages respect for wildlife and natural habitats."]}],
+ q:{short:["How does the tiger behave inside the cage?","How would the tiger behave in its natural habitat?","What is the contrast presented in the poem?"],long:["Compare the tiger's life in the zoo with the life it should have in the jungle."],case:["The poem questions the practice of keeping wild animals in cages. Explain the poet's message about freedom and wildlife."]},
+ pyq:["How does the poet create a contrast between the tiger in the zoo and the tiger in the jungle?","What do the tiger's movements in the cage reveal about its condition?"]
+ },
+ {
+ id:"wild",
+ title:"How to Tell Wild Animals",description:"A humorous poem describing different wild animals.",
+ icon:"🦁",number:"POEM 04",code:"jeff103",
+ notes:[{title:"How to Tell Wild Animals",summary:"The poem humorously describes how a person might recognise different wild animals. The poet gives exaggerated and amusing descriptions of animals such as the Asian lion, Bengal tiger, leopard, bear, hyena and crocodile. The descriptions are intentionally funny because recognising some of these animals in real life could be dangerous. The poet uses humour, rhyme and playful language to make the poem entertaining.",points:["The poet is Carolyn Wells.","The poem describes several wild animals in a humorous way.","The Asian lion and Bengal tiger are identified through their appearance and behaviour.","The leopard is described through its spots and repeated attacks.","The poem uses humour, exaggeration and rhyme."]}],
+ q:{short:["How does the poet describe the Asian lion and Bengal tiger?","What makes the poem humorous?","How is the leopard described in the poem?"],long:["Explain how Carolyn Wells uses humour, exaggeration and rhyme to describe wild animals."],case:["The poem gives amusing ways of identifying dangerous animals. How does humour make the descriptions memorable?"]},
+ pyq:["How does the poet create humour while describing wild animals?","Explain the use of exaggeration in the poem."]
+ },
+ {
+ id:"ball",
+ title:"The Ball Poem",description:"A boy learns about loss, responsibility and growing up.",
+ icon:"⚽",number:"POEM 05",code:"jeff103",
+ notes:[{title:"The Ball Poem",summary:"The poem describes a young boy who loses his ball while playing. The ball falls into the water and cannot be recovered. The boy becomes deeply upset because the ball has emotional value for him. The poet does not offer him another ball because he wants the boy to understand the experience of loss. Through this incident, the boy begins learning that people cannot always get back what they lose. The poem presents loss as an important part of growing up and becoming responsible.",points:["The poet is John Berryman.","The boy loses his ball in the water.","The ball represents memories and emotional attachment.","The poet allows the boy to experience the feeling of loss.","Money cannot replace the memories attached to a possession.","The poem teaches acceptance, responsibility and maturity."]}],
+ q:{short:["Why does the boy feel deeply upset after losing the ball?","Why does the poet not offer the boy another ball?","What does the ball symbolise?"],long:["Explain how the loss of the ball becomes a lesson in growing up and accepting responsibility."],case:["The boy learns that some losses cannot be reversed. How does this experience help him become more mature?"]},
+ pyq:["Why is the loss of the ball important for the boy?","What does the poet mean by learning the responsibility of loss?"]
+ },
+ {
+ id:"amanda",
+ title:"Amanda!",description:"A poem about a child's imagination and the importance of freedom.",
+ icon:"🌸",number:"POEM 06",code:"jeff104",
+ notes:[{title:"Amanda!",summary:"The poem presents the thoughts of a young girl named Amanda who is constantly instructed by an adult. She is told to sit properly, complete her homework, keep herself clean and behave correctly. These repeated instructions make her feel restricted. In her imagination, Amanda escapes into different worlds. She imagines herself as a mermaid in the sea, an orphan enjoying freedom and Rapunzel living peacefully in a tower. The poem shows the conflict between a child's desire for freedom and the expectations of adults.",points:["The poet is Robin Klein.","Amanda is repeatedly instructed about her behaviour.","She escapes into her imagination to find peace and freedom.","She imagines herself as a mermaid, an orphan and Rapunzel.","The poem highlights the importance of understanding children.","Too many instructions can make a child feel restricted."]}],
+ q:{short:["Why does Amanda imagine herself as a mermaid?","Why does Amanda prefer silence and solitude?","What do Amanda's daydreams reveal about her feelings?"],long:["Explain the conflict between Amanda's imagination and the instructions given by the adult."],case:["A child needs guidance as well as independence. Explain how the poem presents this balance."]},
+ pyq:["How do Amanda's fantasies show her desire for freedom?","Why does the speaker repeatedly instruct Amanda, and how does Amanda react internally?"]
+ },
+ {
+ id:"trees",
+ title:"The Trees",description:"A poem about trees moving out of a confined space into nature.",
+ icon:"🌳",number:"POEM 07",code:"jeff105",
+ notes:[{title:"The Trees",summary:"The poem describes trees that are moving out of a house and returning to the forest. The trees have been kept indoors, away from their natural environment. During the night, their branches and roots seem to struggle towards freedom. By morning, the forest is ready to receive them. The poet uses this movement as a symbol of freedom and the return of nature to its rightful place. The poem can also be understood as a reflection on the desire of living beings to break free from restrictions.",points:["The poet is Adrienne Rich.","The trees are shown moving out of the house towards the forest.","Their movement symbolises the desire for freedom.","The forest represents their natural home.","The poem uses personification and imagery.","Nature cannot remain confined forever."]}],
+ q:{short:["Why are the trees moving out of the house?","What does the forest symbolise?","How does the poet personify the trees?"],long:["Explain the symbolic meaning of the trees moving from the house to the forest."],case:["The poem can be read as a message about freedom and the natural world. Explain with examples."]},
+ pyq:["What is the central idea of 'The Trees'?","How does the poet use personification to describe the movement of trees?"]
+ },
+ {
+ id:"fog",
+ title:"Fog",description:"The poet compares fog to a cat that arrives and leaves quietly.",
+ icon:"🌫️",number:"POEM 08",code:"jeff106",
+ notes:[{title:"Fog",summary:"The poem compares fog to a cat. Just as a cat arrives silently, sits quietly and then moves away without making noise, fog also comes silently over the city and harbour. It seems to pause for a while before disappearing. The poet uses a simple comparison to show the quiet and mysterious movement of fog. The poem is short but creates a clear picture of nature.",points:["The poet is Carl Sandburg.","Fog is compared to a cat.","The fog arrives silently and covers the city and harbour.","It appears to sit quietly before moving away.","The poem uses a metaphor and personification.","Its central idea is the silent and temporary nature of fog."]}],
+ q:{short:["Why does the poet compare fog to a cat?","How does the fog arrive and leave?","What is the effect of the comparison used in the poem?"],long:["Explain how the cat metaphor helps the poet describe the movement of fog."],case:["The poem uses very few words to create a strong image. Explain how the poet achieves this effect."]},
+ pyq:["Explain the comparison between fog and a cat.","How does the poet create a picture of fog through imagery?"]
+ },
+ {
+ id:"custard",
+ title:"The Tale of Custard the Dragon",description:"A humorous poem about bravery, fear and appearances.",
+ icon:"🐉",number:"POEM 09",code:"jeff107",
+ notes:[{title:"The Tale of Custard the Dragon",summary:"The poem tells the humorous story of Belinda and her pets: Ink the kitten, Blink the mouse, Mustard the dog and Custard the dragon. Everyone except Custard claims to be brave, while Custard is often teased for being afraid. One day, a pirate enters the house and threatens them. The other pets run away, but Custard faces the pirate and defeats him. After the danger passes, the others again begin boasting about their bravery. The poem shows that real courage is proved through actions rather than words.",points:["The poet is Ogden Nash.","Belinda lives with Ink, Blink, Mustard and Custard.","Custard is teased because he appears timid.","A pirate suddenly enters the house.","Custard is the only one who faces the danger.","True bravery is revealed during difficult situations."]}],
+ q:{short:["Why was Custard considered cowardly by the other pets?","How did Custard prove his bravery?","Why did the other pets begin boasting again after the pirate was defeated?"],long:["Compare Custard's behaviour with that of the other pets when the pirate enters the house."],case:["The poem suggests that actions are more important than claims. Explain this message through Custard's character."]},
+ pyq:["How did Custard react when the pirate entered the house?","What is the irony in the behaviour of Custard and the other pets?"]
+ },
+ {
+ id:"annegregory",
+ title:"For Anne Gregory",description:"A poem about beauty, appearance and inner qualities.",
+ icon:"🌼",number:"POEM 10",code:"jeff108",
+ notes:[{title:"For Anne Gregory",summary:"The poem discusses the difference between physical beauty and inner qualities. The speaker tells Anne Gregory that young men may love her because of her beautiful yellow hair rather than her true personality. Anne replies that she could change the colour of her hair so that people would love her for herself. The poem ends with the idea that only God can love a person for their inner self without being influenced by physical appearance. It questions the importance people give to outward beauty.",points:["The poet is W. B. Yeats.","Anne Gregory is admired for her beautiful yellow hair.","The poem questions whether people love appearance or personality.","Anne believes that changing her hair colour may help reveal true love.","The poem suggests that inner qualities matter more than outward appearance."]}],
+ q:{short:["Why does the speaker doubt that young men love Anne for herself?","What does Anne suggest about changing her hair colour?","What is the central idea of the poem?"],long:["Explain the difference between physical attraction and true love in 'For Anne Gregory'."],case:["The poem questions the importance of outward appearance. Explain its message about inner qualities."]},
+ pyq:["Why does Anne Gregory want to change the colour of her hair?","According to the poem, who can love a person for their inner self?"]
+ }
+ ]
+},
+
+/* FOOTPRINTS WITHOUT FEET */
+{
+ id:"footprints",
+ name:"Footprints Without Feet – Supplementary Reader",
+ icon:"📘",
+ description:"All prescribed chapters from the supplementary reader.",
+ chapters:[
+
+ {
+ id:"triumph",title:"A Triumph of Surgery",description:"A story about Tricki, his health and the importance of proper care.",icon:"🐶",number:"CHAPTER 01",code:"jefp101",
+ notes:[{title:"A Triumph of Surgery",summary:"Tricki is a small dog who becomes unhealthy because his wealthy owner, Mrs Pumphrey, gives him too much food and very little exercise. Worried about his condition, the veterinary surgeon Mr Herriot takes Tricki to his hospital. There, Tricki receives a simple routine of proper food, exercise and play with other dogs. He gradually becomes healthy and active again. Mrs Pumphrey is extremely grateful and believes that Mr Herriot has performed a miracle. The story shows that excessive affection without proper care can be harmful.",points:["Tricki becomes ill because of overfeeding and lack of exercise.","Mrs Pumphrey loves him but does not understand his actual needs.","Mr Herriot takes Tricki to his surgery.","A balanced diet, exercise and company help Tricki recover.","The story highlights responsible pet care and moderation."]}],
+ q:{short:["Why did Tricki become ill?","How did Mr Herriot help Tricki recover?","Why did Mrs Pumphrey call Tricki's recovery a triumph of surgery?"],long:["Compare Mrs Pumphrey's way of caring for Tricki with Mr Herriot's practical approach.","Explain how the story shows that excessive pampering can sometimes be harmful."],case:["Tricki recovered through a simple routine rather than complicated treatment. What does this teach about responsible care?"]},
+ pyq:["What made Tricki seriously ill, and how did Mr Herriot treat him?","How did Mrs Pumphrey react when Tricki returned home healthy?"]
+ },
+ {
+ id:"thief",title:"The Thief's Story",description:"A story about trust, kindness and the possibility of change.",icon:"📖",number:"CHAPTER 02",code:"jefp102",
+ notes:[{title:"The Thief's Story",summary:"Hari Singh is a young thief who meets Anil, a kind and trusting writer. Hari offers to work for Anil in exchange for food and a place to stay. Anil also promises to teach him how to read and write. One night, Hari steals Anil's money and leaves. However, he soon feels guilty because Anil has trusted him and offered him a chance to improve his life. Hari returns the money and quietly comes back. The next morning, Anil understands what has happened but does not punish him. Instead, he continues teaching Hari. The story shows the power of trust, education and kindness.",points:["Hari Singh is a young thief who wants to earn Anil's trust.","Anil offers him food, shelter and education.","Hari steals Anil's money but later regrets his decision.","He returns the money and comes back to Anil.","Anil gives Hari another chance instead of punishing him.","Trust and education can change a person's life."]}],
+ q:{short:["Why did Hari Singh want to work for Anil?","Why did Hari return after stealing the money?","How did Anil react when Hari returned?"],
+ long:["How did Anil's kindness and trust bring a change in Hari Singh?","Describe Hari's inner conflict after stealing Anil's money."],
+ case:["Anil chooses to trust Hari despite knowing what happened. Explain how this decision helps Hari's transformation."]
+ },
+ pyq:["Why did Hari Singh decide to return the stolen money?","How did Anil influence Hari's decision to change his life?"]
+ },
+ {
+ id:"midnight",title:"The Midnight Visitor",description:"A suspenseful story featuring the clever secret agent Ausable.",icon:"🕵️",number:"CHAPTER 03",code:"jefp103",
+ notes:[{title:"The Midnight Visitor",summary:"Ausable is a secret agent who does not look like the typical image of a spy. He is fat and speaks calmly, but he is extremely intelligent. One night, he enters his hotel room with a young writer named Fowler and discovers a man named Max holding a pistol. Max wants to steal an important report. Ausable remains calm and invents a story about a balcony outside the window. When someone knocks at the door, Ausable tells Max that it is the police. Max becomes frightened and jumps out of the window, believing that the balcony is there. However, there is no balcony. Ausable defeats Max through intelligence rather than physical strength.",points:["Ausable is a secret agent who looks different from the usual spy image.","Fowler is a writer who wants to experience the life of a secret agent.","Max enters Ausable's room to obtain an important report.","Ausable invents a story about a balcony outside the window.","Ausable uses presence of mind and cleverness to defeat Max."]}],
+ q:{short:["Why was Fowler disappointed when he first met Ausable?","How did Ausable convince Max that there was a balcony?","Why did Max jump out of the window?"],
+ long:["How did Ausable defeat Max without using physical force?","Compare Ausable's appearance with his intelligence and professional skills."],
+ case:["Ausable remains calm in a dangerous situation. What does this reveal about the importance of presence of mind?"]},
+ pyq:["How did Ausable use the story of the balcony to mislead Max?","Why is Ausable considered an unusual but intelligent secret agent?"]
+ },
+ {
+ id:"trust",title:"A Question of Trust",description:"A story about Horace Danby and an unexpected encounter.",icon:"🔐",number:"CHAPTER 04",code:"jefp104",
+ notes:[{title:"A Question of Trust",summary:"Horace Danby is a respectable-looking man who makes locks and is usually honest, but he secretly robs a safe every year to buy rare books. He plans to rob a house at Shotover Grange. While opening the safe, he meets a young woman who claims to be the owner of the house. She convinces him that she has forgotten the safe combination and asks him to open it. Horace removes his gloves and opens the safe for her. Later, he discovers that the woman was actually another thief. His fingerprints lead to his arrest. The story shows that a dishonest person can also be fooled by someone more clever.",points:["Horace Danby is a lock-maker who secretly commits theft once a year.","He steals money to buy rare and expensive books.","He plans to rob Shotover Grange.","A woman tricks him into opening the safe.","Horace leaves his fingerprints and is arrested.","The story highlights deception, overconfidence and irony."]}],
+ q:{short:["Why did Horace Danby steal money every year?","How did the young woman trick Horace?","Why was Horace arrested?"],
+ long:["Explain how Horace Danby was outsmarted by the woman at Shotover Grange.","Why is the title 'A Question of Trust' appropriate for the story?"],
+ case:["Horace believed the woman because she appeared trustworthy. What lesson does the story give about judging people?"]},
+ pyq:["How did the woman convince Horace Danby to open the safe?","Why did Horace Danby fail to recognise that he had been tricked?"]
+ },
+ {
+ id:"footprints",title:"Footprints Without Feet",description:"A story about Griffin and the misuse of scientific discovery.",icon:"👣",number:"CHAPTER 05",code:"jefp105",
+ notes:[{title:"Footprints Without Feet",summary:"Griffin is a brilliant scientist who discovers how to make the human body invisible. However, instead of using his discovery for the benefit of others, he uses it for selfish and criminal purposes. After setting fire to his landlord's house, he removes his clothes and becomes invisible. He later steals clothes, food and money and causes trouble in different places. In a village, people become frightened by mysterious events connected with his invisible presence. The story shows how scientific knowledge can become dangerous when it is used without responsibility or moral values.",points:["Griffin is a scientist who discovers how to become invisible.","He misuses his scientific discovery for selfish purposes.","He sets fire to his landlord's house and escapes.","His invisibility helps him commit thefts and create trouble.","The story warns against the misuse of science and knowledge."]}],
+ q:{short:["Why did Griffin become a homeless wanderer?","How did Griffin misuse his scientific discovery?","Why were people frightened by the strange events in the village?"],
+ long:["Griffin was a brilliant scientist but lacked responsibility. Explain with examples.","How does the story show that scientific knowledge without moral values can be dangerous?"],
+ case:["A scientific discovery can benefit society or harm it depending on how it is used. Explain this idea with reference to Griffin."]
+ },
+ pyq:["How did Griffin use his invisibility for selfish purposes?","What does Griffin's behaviour reveal about the misuse of scientific knowledge?"]
+ },
+ {
+ id:"scientist",title:"The Making of a Scientist",description:"The journey of Richard Ebright and his curiosity for science.",icon:"🔬",number:"CHAPTER 06",code:"jefp106",
+ notes:[{title:"The Making of a Scientist",summary:"The chapter describes how Richard Ebright develops into a successful scientist through curiosity, hard work and determination. As a child, he collects butterflies and becomes interested in science. His mother encourages him by providing books, equipment and opportunities to learn. A book about monarch butterflies inspires him to study their migration. Gradually, Ebright begins conducting experiments and presenting his research. He learns that real scientific progress requires careful observation, experimentation and a desire to ask questions. His achievements show the importance of curiosity, guidance and perseverance.",points:["Richard Ebright develops an interest in science from childhood.","His mother supports his learning and encourages his curiosity.","He begins by collecting butterflies.","A book about monarch butterflies inspires his scientific interest.","He learns to conduct experiments and present research.","His success is based on curiosity, hard work and determination."]}],
+ q:{short:["How did Richard Ebright's mother support his interests?","What inspired Ebright to study monarch butterflies?","Why was the book 'The Travels of Monarch X' important to him?"],
+ long:["Describe the qualities and experiences that helped Richard Ebright become a successful scientist.","Explain the role of Ebright's mother in shaping his scientific interests."],
+ case:["Ebright's success came through curiosity, experiments and hard work. What can students learn from his journey?"]},
+ pyq:["What qualities helped Richard Ebright become a scientist?","How did Ebright's mother encourage his curiosity and learning?"]
+ },
+ {
+ id:"necklace",title:"The Necklace",description:"A story about Matilda, her desire for luxury and an unexpected truth.",icon:"💎",number:"CHAPTER 07",code:"jefp107",
+ notes:[{title:"The Necklace",summary:"Matilda Loisel is unhappy with her simple life because she dreams of wealth and luxury. Her husband brings home an invitation to a grand party, but Matilda worries that she has no suitable jewellery or dress. She borrows a beautiful necklace from her friend Madame Forestier. At the party, she enjoys great attention, but later discovers that the necklace is missing. To replace it, Matilda and her husband borrow a large amount of money and spend ten years repaying the debt. When Matilda finally tells Madame Forestier the truth, she learns that the original necklace was only an imitation. The story highlights vanity, dissatisfaction and the importance of honesty.",points:["Matilda Loisel dreams of a wealthy and luxurious life.","Her husband arranges an invitation to a grand party.","Matilda borrows a necklace from Madame Forestier.","She loses the necklace after the party.","The couple spends ten years repaying the cost of a replacement.","The original necklace was actually an imitation."]}],
+ q:{short:["Why was Matilda unhappy with her life?","Why did Matilda borrow a necklace from Madame Forestier?","What happened after Matilda discovered that the necklace was missing?"],
+ long:["How did Matilda's desire for luxury change her life? Explain the irony at the end of the story.","Compare Matilda's dreams with the reality of her life."],
+ case:["Matilda's dissatisfaction leads to years of hardship. What lesson does the story give about contentment and honesty?"]},
+ pyq:["Why did Matilda borrow the necklace, and what happened to it?","Explain the irony in the discovery made by Madame Forestier at the end."]
+ },
+ {
+ id:"bholi",title:"Bholi",description:"A story about education, confidence and self-respect.",icon:"🌻",number:"CHAPTER 08",code:"jefp108",
+ notes:[{title:"Bholi",summary:"Bholi, whose real name is Sulekha, is a simple girl who suffers from a childhood injury and has difficulty speaking clearly. Because of her appearance and slow speech, people often make fun of her. Her parents initially neglect her, but she is sent to school. Her teacher treats her kindly and encourages her to speak with confidence. Education gradually transforms Bholi into a confident young woman. When she is asked to marry Bishamber, an older man who demands money after seeing her face, Bholi refuses the marriage. She decides to live with self-respect and become a teacher. The story shows the power of education and courage.",points:["Bholi's real name is Sulekha.","She is often mocked because of her appearance and speech difficulty.","Her teacher gives her kindness, encouragement and confidence.","Education changes Bholi's personality and outlook.","Bishamber demands money before agreeing to marry her.","Bholi refuses the unfair marriage and chooses self-respect."]}],
+ q:{short:["Why was Bholi sent to school?","How did her teacher help Bholi gain confidence?","Why did Bholi refuse to marry Bishamber?"],
+ long:["Describe the transformation in Bholi's personality after she starts attending school.","How does the story highlight the importance of education and self-respect?"],
+ case:["Bholi refuses an unfair marriage despite social pressure. What does this reveal about her transformation?"]},
+ pyq:["How did education change Bholi's life?","Why did Bholi refuse to marry Bishamber, and what does her decision show?"]
+ },
+ {
+ id:"bookearth",title:"The Book That Saved the Earth",description:"A humorous play about an unusual misunderstanding between worlds.",icon:"🚀",number:"CHAPTER 09",code:"jefp109",
+ notes:[{title:"The Book That Saved the Earth",summary:"The play is set in the future and describes how a book of nursery rhymes saves the Earth from a Martian invasion. The ruler of Mars, Think-Tank, sends a group of Martians to Earth to investigate it. The Martians discover a book in a library but cannot understand its purpose. Think-Tank makes several foolish guesses about the book and its contents. When he misunderstands a rhyme, he becomes convinced that Earthlings are powerful and dangerous. He orders the Martians to return to Mars. Thus, a simple book of nursery rhymes accidentally saves Earth. The play makes fun of pride, false knowledge and overconfidence.",points:["The play takes place in the future, when Mars plans to invade Earth.","Think-Tank is the proud ruler of Mars.","The Martians discover a book of nursery rhymes in a library.","Think-Tank misunderstands the pictures and rhymes in the book.","He becomes frightened and cancels the invasion.","The play criticises arrogance and false knowledge."]}],
+ q:{short:["Why did Think-Tank send the Martians to Earth?","Why did the Martians misunderstand the book?","How did the book of nursery rhymes save the Earth?"],
+ long:["Describe Think-Tank's character and explain how his overconfidence leads to a misunderstanding.","How does the play use humour to show the dangers of false knowledge?"],
+ case:["Think-Tank makes decisions without understanding the facts. What lesson does the play give about leadership and knowledge?"]},
+ pyq:["How did the nursery rhyme book confuse Think-Tank?","Why did Think-Tank decide to cancel the invasion of Earth?"]
+ }
+ ]
+},
+
+/* GRAMMAR AND WRITING */
+{
+ id:"grammar",
+ name:"Grammar & Writing Skills",
+ icon:"✍️",
+ description:"Grammar rules and prescribed writing formats for CBSE Class 10.",
+ chapters:[
+ {
+ id:"determiners",title:"Determiners",description:"Articles, demonstratives, possessives, quantifiers and other determiners.",icon:"📝",number:"GRAMMAR 01",folder:"grammar/determiners",
+ q:{short:["Fill in the blank: There isn't ______ milk left in the bottle. (many / much)","Choose the correct determiner: ______ students were absent today. (Several / Much)","Complete: I have read ______ books you gave me. (all / every)"],long:["Explain the difference between few, a few and the few with suitable examples.","Explain the use of articles a, an and the with examples."],case:["Correct the determiners in these sentences: (a) He has much friends. (b) She is an European student. (c) Each of the boys have a pen."]},
+ pyq:["Complete sentences using suitable determiners in a short paragraph.","Identify and correct errors involving articles, quantifiers and demonstratives."]
+ },
+ {
+ id:"tenses",title:"Tenses",description:"Present, past and future forms and their correct use in sentences.",icon:"⏳",number:"GRAMMAR 02",folder:"grammar/tenses",
+ q:{short:["By the time we reached the station, the train ______. (leave)","She ______ for the examination since morning. (prepare)","If it rains tomorrow, we ______ at home. (stay)"],long:["Explain how tense consistency helps maintain clarity in a paragraph. Give examples.","Rewrite a short paragraph using the correct tense forms."],case:["Complete the paragraph using suitable forms of the verbs given in brackets. Focus on sequence of events and time expressions."]},
+ pyq:["Fill in the blanks with the correct tense forms of verbs.","Edit a paragraph by correcting errors in tense and verb forms."]
+ },
+ {
+ id:"modals",title:"Modals",description:"Can, could, may, might, must, should, would and other modal auxiliaries.",icon:"💬",number:"GRAMMAR 03",folder:"grammar/modals",
+ q:{short:["You ______ respect the rules of the school. (must / might)","______ I come in, Sir? (May / Must)","You ______ consult a doctor if the fever continues. (should / can)"],long:["Differentiate between must, should and ought to with suitable examples.","Explain how modals express permission, possibility, ability and obligation."],case:["Choose suitable modals for a situation involving advice, permission and obligation. Give reasons for your choices."]},
+ pyq:["Fill in the blanks with appropriate modal auxiliaries.","Choose modals according to the context of advice, permission or obligation."]
+ },
+ {
+ id:"concord",title:"Subject–Verb Concord",description:"Rules for matching subjects and verbs correctly in sentences.",icon:"🔗",number:"GRAMMAR 04",folder:"grammar/subject-verb-concord",
+ q:{short:["Neither of the two boys ______ present. (is / are)","The quality of these products ______ excellent. (is / are)","Each of the students ______ a notebook. (has / have)"],long:["Explain the subject–verb agreement rules for collective nouns and indefinite pronouns.","Explain why the verb agrees with the main subject and not with a nearby noun."],case:["Edit the following sentences: (a) The list of items are long. (b) Everyone have arrived. (c) Neither Riya nor her friends was present."]},
+ pyq:["Identify and correct subject–verb agreement errors in a paragraph.","Choose the correct verb when the subject contains each, neither, either or a phrase between subject and verb."]
+ },
+ {
+ id:"reported",title:"Reported Speech",description:"Statements, questions, commands and requests in reported speech.",icon:"🗣️",number:"GRAMMAR 05",folder:"grammar/reported-speech",
+ q:{short:["Change into reported speech: He said, “I am tired.”","Change into reported speech: The teacher said to me, “Do you understand the lesson?”","Change into reported speech: Mother said to me, “Please close the door.”"],long:["Explain the rules for changing statements, questions and commands into reported speech.","Convert a short dialogue into reported speech, making suitable changes in pronouns, tenses and time expressions."],case:["Report the following conversation between a student and a teacher. Use correct reporting verbs and sentence structure."]},
+ pyq:["Convert direct speech into reported speech, including statements and questions.","Change commands and requests into reported speech."]
+ },
+ {
+ id:"letter",title:"Formal Letter",description:"Formal letters based on a given situation, following the prescribed format.",icon:"✉️",number:"WRITING 01",folder:"writing/formal-letter",
+ q:{short:["Write the correct format of a formal letter and identify its main parts.","What is the purpose of the subject line in a formal letter?"],long:["Write a letter to the editor of a newspaper highlighting the problem of increasing plastic waste in your locality. Suggest practical solutions.","Write a letter to the municipal authority complaining about poor sanitation and irregular waste collection in your area."],case:["You are concerned about the lack of safe drinking water in your locality. Write a formal letter to the concerned authority describing the problem and requesting action."]},
+ pyq:["Write a formal letter based on a civic or environmental issue, using the prescribed format.","Draft a letter to an authority or editor suggesting solutions to a community problem."]
+ },
+ {
+ id:"analytical",title:"Analytical Paragraph",description:"Analytical paragraphs based on maps, charts, graphs or given cues.",icon:"📊",number:"WRITING 02",folder:"writing/analytical-paragraph",
+ q:{short:["What is the main purpose of an analytical paragraph?","Why should comparisons be supported by data from the given visual?"] ,long:["Write an analytical paragraph comparing two sets of data shown in a bar graph. Identify the highest, lowest and major trends.","Write an analytical paragraph based on a pie chart showing the distribution of household expenditure."],case:["A chart presents the percentage of students choosing different modes of transport to reach school. Write an analytical paragraph describing the major trends and comparisons."]},
+ pyq:["Analyse a chart or graph and summarise its key trends in a coherent paragraph.","Compare the highest and lowest values and support observations with relevant figures."]
+ }
+ ]
+}
+];
+
+/* =====================================================
+   EDUFIX GRAMMAR & WRITING NOTES
+   Detailed study slides + exam strategies
+===================================================== */
+const grammarWritingNotes = {
+ "determiners": [{
+  part:"GRAMMAR MASTER NOTES", title:"Determiners – Complete Notes",
+  summary:"A determiner is a word placed before a noun to identify it, point it out or tell us how much or how many of it we mean. Determiners help make the meaning of a noun clear. They are generally used before a noun or before an adjective + noun combination: those beautiful flowers, my new bag.",
+  points:[
+   "Articles: a and an are indefinite articles used with singular countable nouns. Use a before a consonant sound (a university, a book) and an before a vowel sound (an hour, an apple). The is used for a particular or already-known person or thing, unique things and superlatives.",
+   "Demonstratives: this and that are used with singular nouns; these and those are used with plural nouns. This/these usually point to things near the speaker, while that/those point to things farther away.",
+   "Possessives: my, your, his, her, its, our and their show ownership or relationship. Example: Their classroom is clean.",
+   "Quantifiers: some is common in affirmative sentences and offers; any is common in negatives and questions. Much is used with uncountable nouns; many with countable plural nouns; a lot of can be used with both.",
+   "Few means almost none and has a negative sense; a few means some and has a positive sense; the few means all of a small number. Little, a little and the little follow the same pattern with uncountable nouns.",
+   "Each refers to members individually; every refers to all members of a group individually. Both normally take a singular noun and singular verb: Each student is ready.",
+   "Either means one of two; neither means not one and not the other. Both are generally followed by a singular noun in standard school grammar.",
+   "Enough means as much or as many as needed. Several is used with plural countable nouns; less with uncountable nouns and fewer with countable plural nouns.",
+   "A determiner must agree with the noun in number and countability. Avoid much books, many water, an European and each students."
+  ],
+  examples:["She has **a** blue umbrella. / He waited for **an** hour.","There isn't **much** sugar, but there are **many** apples.","I have **a few** close friends. / There is **little** hope of rain.","**These** books belong to me; **that** book belongs to her."],
+  strategy:"First identify the noun. Ask: Is it countable or uncountable? Singular or plural? Is the sentence positive, negative or a question? Then choose the determiner. In editing questions, check the noun immediately after the blank and read the complete sentence for meaning."
+ },{
+  part:"QUICK REVISION & COMMON ERRORS", title:"Determiners – Tricks and Practice Checks",
+  summary:"The fastest way to solve determiner questions is to classify the noun first and then match the determiner with the intended meaning. Do not select an answer only because it sounds familiar.",
+  points:["Countable: one book, many books, a few books, fewer books. Uncountable: some water, much water, a little water, less water.","Use 'the' when the reader can identify the exact noun: Please close the door. Use no article for many general plural or uncountable nouns: Books are useful; Water is essential.","Use 'a/an' according to sound, not spelling: a useful idea, an honest person, a one-rupee coin.","After each/every, use a singular noun and usually a singular verb: Every child has a book.","Some is also possible in polite offers and requests: Would you like some tea? Any is possible in affirmative meaning 'whichever': Choose any book.","Avoid double determiners such as the my bag. Say my bag or the bag.","In a sentence such as 'The number of students is rising', the subject is 'the number'; do not let the nearby plural noun mislead you."],
+  examples:["Incorrect: She has much friends. Correct: She has many friends.","Incorrect: He is an European. Correct: He is a European.","Incorrect: Each of the boys have a pen. Correct: Each of the boys has a pen.","Incorrect: I have read every books. Correct: I have read every book."],
+  strategy:"Exam check: underline the noun, label it C (countable) or U (uncountable), and check singular/plural. Finally read the sentence aloud mentally. This three-step check catches most common errors."
+ }],
+ "tenses": [{
+  part:"GRAMMAR MASTER NOTES", title:"Tenses – Complete Notes",
+  summary:"Tense shows the time of an action or state. English has present, past and future time, and each has four commonly taught forms: simple, continuous, perfect and perfect continuous. Choose a tense according to the time, duration and connection between actions.",
+  points:["Simple Present: habits, facts and routines. Form: subject + base verb (add -s/-es with he, she, it). Example: The Earth moves around the Sun.","Present Continuous: an action happening now or around now. Form: am/is/are + verb-ing. Example: She is preparing for her test.","Present Perfect: a completed action connected with the present. Form: has/have + past participle. Example: I have finished my work.","Present Perfect Continuous: an action that began in the past and continues, often with since/for. Form: has/have been + verb-ing. Example: They have been waiting for an hour.","Simple Past: a completed past action. Form: second form of verb. Example: We visited Agra yesterday.","Past Continuous: an action in progress at a particular past time. Form: was/were + verb-ing. Example: I was reading at 8 p.m.","Past Perfect: the earlier of two past actions. Form: had + past participle. Example: The train had left before we reached the station.","Past Perfect Continuous: duration of an action continuing up to a point in the past. Form: had been + verb-ing. Example: He had been studying for two hours.","Simple Future: will + base verb; used for predictions, decisions and future actions. Example: I will call you tomorrow. Future meaning can also be expressed through present continuous or going to.","Use since for a starting point (since Monday, since 2020) and for for a period (for two days, for three years). Time expressions are clues, but context decides the tense."],
+  examples:["By the time we reached the station, the train **had left**.","She **has been studying** since morning.","Look! The children **are playing** outside.","If it rains tomorrow, we **will stay** at home."],
+  strategy:"Read the whole paragraph before filling blanks. Mark time clues (yesterday, now, since, for, already, by the time). If two past actions are mentioned, identify which happened first. Check subject–verb agreement after choosing the tense."
+ },{
+  part:"QUICK REVISION & COMMON ERRORS", title:"Tenses – Sequence, Rules and Exam Tricks",
+  summary:"Tense questions often test the relationship between events rather than memorised definitions. Establish the timeline first: what is happening now, what is complete, and which event happened earlier?",
+  points:["When two past actions are in a clear sequence, the earlier action may take past perfect and the later one simple past: The bell had rung before we entered.","Do not normally use continuous forms for stative verbs such as know, believe, understand and belong: I know the answer (not I am knowing the answer).","After if, when, until and as soon as in a future time clause, use the present form: If she comes, I will tell her.","Use the present perfect for a past action with present relevance; do not normally combine it with a finished past-time expression such as yesterday.","Keep tense consistent unless the time actually changes. A paragraph may use different tenses when the events belong to different times.","Learn irregular verb forms: go–went–gone, write–wrote–written, speak–spoke–spoken, take–took–taken.","A singular third-person subject takes -s/-es in simple present: He works; the students work."],
+  examples:["Incorrect: I have seen him yesterday. Correct: I saw him yesterday.","Incorrect: If he will come, I will meet him. Correct: If he comes, I will meet him.","Incorrect: She is knowing the answer. Correct: She knows the answer."],
+  strategy:"For gap-fill passages, solve each blank using three clues: time expression, relation with the previous sentence, and subject. Re-read the completed passage to ensure the timeline remains logical."
+ }],
+ "modals": [{
+  part:"GRAMMAR MASTER NOTES", title:"Modals – Complete Notes",
+  summary:"Modals are helping verbs that express ability, permission, possibility, advice, request, obligation, necessity, prediction or willingness. A modal is followed by the base form of the main verb, without 'to' in ordinary modal constructions.",
+  points:["Can: present ability, informal permission or general possibility. Example: I can swim.","Could: past ability, polite request or less certain possibility. Example: Could you help me?","May: formal permission or possibility. Example: May I come in? It may rain.","Might: weaker or less certain possibility. Example: We might visit tomorrow.","Must: strong obligation or logical conclusion. Example: You must wear a helmet; the lights are on, so he must be home.","Have to: necessity or obligation, often arising from rules or circumstances. Example: We have to submit the form today.","Should / ought to: advice, duty or expectation. Example: You should revise regularly.","Will: future, willingness or promise. Example: I will help you.","Would: polite request, imagined situation or past habit. Example: Would you please wait?","Need not means something is not necessary. Must not means something is prohibited; the meanings are different.","After a modal, use the base verb: She can sing, not she can sings or can to sing. For a negative, place not after the modal: cannot, should not, might not."],
+  examples:["You **should** check your answers before submitting.","**May** I borrow your dictionary?","You **must not** use a mobile phone during the examination.","It **might** rain, so carry an umbrella."],
+  strategy:"Look at the purpose of the sentence: advice, permission, ability, possibility or compulsion. Then select the modal with the correct strength and politeness. Check that the verb after it is in base form."
+ },{
+  part:"QUICK REVISION & COMMON ERRORS", title:"Modals – Meaning, Strength and Exam Tricks",
+  summary:"Many modal options look similar. The best answer is the one that matches the speaker's intention and the level of certainty or obligation in the context.",
+  points:["Advice: should / ought to. Strong rule or obligation: must / have to. Prohibition: must not. No necessity: need not.","Polite permission: may I...? Informal permission: can I...? Polite request: could/would you...?","Possibility: may, might or could. Might often suggests a less certain possibility than may, depending on context.","Ability: can for present ability and could for general past ability. Use was/were able to for a specific successful achievement in the past when needed.","Modal perfect forms use modal + have + past participle: should have studied, might have forgotten.","Do not add -s to the main verb after a modal: He can play, not He can plays.","Do not confuse must not (not allowed) with need not (not required)."],
+  examples:["You **need not** bring lunch; food will be provided.","Visitors **must not** touch the paintings.","**Could** you explain this rule again, please?","She **must have** missed the bus."],
+  strategy:"In a dialogue, identify the relationship between speakers and the situation. A student speaking to a principal may need a more polite form than a student speaking to a close friend. Never choose a modal without reading the complete context."
+ }],
+ "concord": [{
+  part:"GRAMMAR MASTER NOTES", title:"Subject–Verb Concord – Complete Notes",
+  summary:"Subject–verb concord (agreement) means that the verb must agree with its subject in number and person. A singular subject generally takes a singular verb, while a plural subject takes a plural verb. Find the real subject before choosing the verb.",
+  points:["A singular subject takes a singular verb: The boy plays. A plural subject takes a plural verb: The boys play.","Two subjects joined by and usually take a plural verb: Riya and Meera are friends. If they express one idea or one unit, a singular verb may be used: Bread and butter is my usual breakfast.","With either...or / neither...nor / not only...but also, the verb generally agrees with the nearer subject: Neither the teacher nor the students are ready; neither the students nor the teacher is ready.","Each, every, everyone, everybody, someone, nobody, either and neither are generally treated as singular: Everyone has arrived.","A phrase between subject and verb does not change the subject: The bouquet of roses is beautiful. The subject is bouquet.","Collective nouns such as team, committee and family may take a singular verb when the group acts as one unit: The team is winning.","A number of + plural noun generally takes a plural verb; the number of + plural noun takes a singular verb: A number of students are absent; the number of students is rising.","With uncountable nouns, use a singular verb: The information is useful. With titles, amounts and periods treated as one unit, use a singular verb.","There is / there are agrees with the real subject that follows: There are two books on the table.","In who/which/that clauses, the verb agrees with the noun the relative pronoun refers to."],
+  examples:["The list of names **is** on the desk.","Neither of the answers **is** correct.","A number of students **are** participating.","The number of participants **is** increasing."],
+  strategy:"Ignore the words between the subject and verb for a moment. Ask 'Who or what is doing/being?' Identify the head noun, decide singular or plural, and then check special pairs such as either...or and neither...nor."
+ },{
+  part:"QUICK REVISION & COMMON ERRORS", title:"Subject–Verb Concord – Tricky Rules and Checks",
+  summary:"In error-correction questions, the noun closest to the verb can be misleading. The grammatical subject, not the nearest noun, controls the verb in most sentences.",
+  points:["Words such as along with, as well as, together with and in addition to do not usually make a singular subject plural: The captain, along with the players, is ready.","Many a + singular noun takes a singular verb: Many a student has tried.","More than one + singular noun generally takes a singular verb: More than one person was waiting.","A pair of + plural-looking item generally takes a singular verb: A pair of shoes is missing.","Subjects such as mathematics, news and physics are generally singular when used as subject names: Mathematics is interesting.","Some nouns such as scissors, trousers and spectacles are plural; use a pair of when treating one item as a unit: These scissors are sharp; this pair of scissors is sharp.","In 'one of the students who work hard', who refers to students, so work is plural. In 'the only one of the students who works hard', the intended reference is one, so works is used."],
+  examples:["Incorrect: The quality of these apples are good. Correct: The quality of these apples is good.","Incorrect: Everyone have a role. Correct: Everyone has a role.","Incorrect: Neither Rohan nor his friends is ready. Correct: Neither Rohan nor his friends are ready."],
+  strategy:"Quick exam method: (1) Find the subject. (2) Remove interrupting phrases mentally. (3) Check connectors (and/or/nor). (4) Match the verb. Read the full sentence once more for meaning."
+ }],
+ "reported": [{
+  part:"GRAMMAR MASTER NOTES", title:"Reported Speech – Complete Notes",
+  summary:"Reported speech tells what someone said without repeating the exact words. Direct speech uses the speaker's exact words inside quotation marks. Indirect or reported speech changes the sentence structure, and often changes pronouns, tense, time words and word order.",
+  points:["Statements: use a reporting verb such as said/told and a connector such as that. Direct: He said, 'I am tired.' Reported: He said that he was tired.","Use told when an object/listener is mentioned: She told me that she was ready. Do not write 'told that' without an object in ordinary school exercises.","Questions: use asked/wanted to know. For yes/no questions use if or whether. For wh-questions retain the question word. Change question word order into statement order.","Direct: He asked, 'Are you ready?' Reported: He asked if I was ready. Direct: She asked, 'Where do you live?' Reported: She asked where I lived.","Commands and instructions: use told/ordered/instructed + object + to + base verb. Negative commands use not to: The teacher told us not to shout.","Requests: use requested/asked + object + to + base verb. Example: Mother requested me to help her.","Exclamations and wishes: use suitable reporting verbs such as exclaimed with joy/sorrow, wished or prayed, according to meaning.","When the reporting verb is in the past, a present tense in direct speech usually shifts one step back: am/is → was; are → were; do/does → did; has/have → had; will → would; can → could; may → might.","Past simple often changes to past perfect; past continuous to past perfect continuous in standard backshift exercises. Past perfect usually remains unchanged.","Pronouns change according to the speaker and listener. Time/place words may change: now → then, today → that day, tomorrow → the next day, yesterday → the previous day, here → there, this → that.","Do not backshift universal truths or facts that remain true: The teacher said that the Earth revolves around the Sun."],
+  examples:["He said, 'I will help you.' → He said that he **would** help me.","She asked, 'Do you know the answer?' → She asked **if** I knew the answer.","The coach said, 'Run faster.' → The coach **told them to** run faster.","Father said, 'Do not waste time.' → Father **advised me not to** waste time."],
+  strategy:"First identify the sentence type: statement, question, command/request or exclamation. Then choose the reporting verb, change pronouns from the speaker's point of view, apply tense change if needed, and finally adjust time/place words."
+ },{
+  part:"QUICK REVISION & COMMON ERRORS", title:"Reported Speech – Conversion Tricks",
+  summary:"Reported speech becomes easier when you follow the same order every time. Do not change every word mechanically; preserve the original meaning and the relationship between the speaker and listener.",
+  points:["Reported questions do not use question-word order: 'Where are you?' becomes He asked where I was, not where was I.","Do not use a question mark for an ordinary reported question in a statement: She asked whether I was ready.","Yes/no questions need if or whether; wh-questions keep what, where, when, why, who or how.","For requests, use requested/asked + object + to-infinitive. For advice, advised + object + to-infinitive. For prohibition, told/warned + object + not to-infinitive.","Change the pronoun by checking who originally spoke and to whom the words were addressed. I may become he, she or they; you may become I, we or another suitable pronoun.","Tense backshift is generally used when the reporting verb is past, but it is not automatic for universal truths or facts still valid.","Keep the meaning of modal verbs: must may become had to for obligation; could, would, should and might often remain unchanged depending on context."],
+  examples:["Incorrect: He asked me where was I going. Correct: He asked me where I was going.","Incorrect: She told that she was ill. Correct: She told me that she was ill.","Direct: 'Please wait here,' he said to me. Reported: He requested me to wait there."],
+  strategy:"Use a four-column mental check: sentence type → reporting verb → pronoun/tense → time/place word. In dialogue reporting, read the full conversation first so that names and pronouns remain clear."
+ }],
+ "letter": [{
+  part:"WRITING SKILLS MASTER NOTES", title:"Formal Letter – Format and Complete Guide",
+  summary:"A formal letter is written to an authority, editor or organisation for an official purpose such as making a complaint, requesting action, suggesting improvements or expressing concern. Its tone must be polite, clear, factual and respectful. In CBSE-style writing tasks, follow the word limit and the format asked in the question.",
+  points:["Sender's address: write the address of the sender first. Do not add unnecessary personal details.","Date: write the date below the sender's address. Use a clear format such as 29 November 2026.","Receiver's address: mention the designation and organisation/address given or reasonably required by the question.","Subject: write a short, precise subject that states the purpose, e.g. 'Subject: Complaint regarding irregular garbage collection'.","Salutation: use 'Sir/Madam' when the recipient's name is not known.","Opening paragraph: introduce yourself only if needed and state the purpose of writing directly.","Main body: explain the issue with relevant details, its effect and any supporting facts provided in the question. Keep ideas organised into short paragraphs.","Request/action paragraph: suggest realistic solutions or clearly state the action you want the authority to take.","Closing: use 'Yours faithfully' when the recipient is addressed as Sir/Madam. Add your name/designation as appropriate to the question.","Letter to the editor: highlight a public issue, explain its impact on people and request awareness or action. Do not write as if the editor personally controls the authority.","Complaint letter: state what happened, where/when it happened if given, how it affects people, and what remedy is expected.","Use formal vocabulary, complete sentences and a neutral tone. Avoid slang, emojis, contractions and emotional exaggeration."],
+  examples:["Subject: Request for repair of damaged streetlights","Opening: I am writing to draw your attention to the poor condition of streetlights in our locality.","Action request: I request the concerned department to inspect the area and arrange repairs at the earliest."],
+  strategy:"Before writing, circle the recipient, purpose and three key content points in the question. Plan one paragraph for the problem, one for its effects and one for the requested action. Keep the subject specific and check the word limit before submitting."
+ },{
+  part:"WRITING SKILLS MASTER NOTES", title:"Formal Letter – Scoring Strategy and Common Mistakes",
+  summary:"A good formal letter answers every part of the task. Format alone is not enough: relevant content, logical organisation, appropriate tone, accuracy and word-limit control all matter.",
+  points:["Make a 30-second plan: who is writing, to whom, why, what details must be included, and what response/action is expected.","Use a clear opening sentence. Avoid long introductions that delay the purpose.","Develop the body with specific details from the prompt. Never invent statistics, dates or incidents that are not supplied.","Use linking expressions naturally: firstly, moreover, as a result, therefore, in view of this and I request you to.","Keep each paragraph focused on one purpose. Avoid repeating the same complaint in different words.","Use polite but firm expressions: I would like to bring to your notice; I request the department to look into the matter; suitable action may kindly be taken.","Do not use informal endings such as 'Thanks' or 'See you'. Do not address an unknown official by first name.","Check spelling of the recipient's designation, subject line, paragraph order, closing phrase and name at the end.","Follow the exact word limit given in the question or current paper instructions. Do not count the format blindly if the exam's directions specify otherwise."],
+  examples:["Weak: Do something fast because this is very bad.","Better: I request the municipal authority to inspect the affected area and ensure regular waste collection.","Weak subject: Problem.","Better subject: Complaint regarding overflowing garbage bins in the locality."],
+  strategy:"Final 5-point check: (1) correct format, (2) purpose stated clearly, (3) all prompt points covered, (4) formal and polite language, (5) word limit and grammar checked. Leave a little time to proofread."
+ }],
+ "analytical": [{
+  part:"WRITING SKILLS MASTER NOTES", title:"Analytical Paragraph – Complete Notes",
+  summary:"An analytical paragraph presents information from a visual or a set of given facts in a clear, objective and organised paragraph. It may be based on a bar graph, line graph, pie chart, table or other data. The writer identifies the main features, compares important values and describes trends without adding unsupported opinions.",
+  points:["Introduction: identify what the chart/table represents, the categories being compared and the time/place if provided.","Overview: state the most noticeable overall feature, such as the highest and lowest category, a general rise/fall or a major contrast.","Details and comparisons: select important figures and compare them accurately. Mention units such as percentage, number of students or tonnes.","Trends: for a line graph, describe increases, decreases, fluctuations or stability over time. Use past tense if the data describes a completed period.","Pie chart: describe proportions or shares and compare the largest and smallest segments. Do not confuse percentage with actual quantity.","Bar graph/table: compare categories using more than one relevant figure. Mention exact values when they support the observation.","Use comparison language: higher than, lower than, nearly twice, the largest share, whereas, in contrast, similarly and respectively.","Use an objective tone. Do not give personal opinions, causes or recommendations unless the visual or question provides them.","Do not list every number mechanically. Select the most significant data and organise it logically.","End with a brief concluding observation that summarises the overall pattern without repeating the introduction."],
+  examples:["The highest proportion was recorded for cycling, whereas walking accounted for the smallest share.","The figure rose from 20% in 2020 to 35% in 2023.","At 45%, category A represented the largest share, nearly twice the 24% recorded for category B."],
+  strategy:"Read the title, labels, units and time period first. Mark the highest, lowest and two or three major comparisons. Then write: introduction → overall trend → key comparisons → concluding observation. Check every number against the visual."
+ },{
+  part:"WRITING SKILLS MASTER NOTES", title:"Analytical Paragraph – Structure, Vocabulary and Exam Tricks",
+  summary:"The strongest analytical paragraphs are selective and accurate. They do not merely copy all the figures; they explain what the figures show through meaningful comparisons and a clear overall picture.",
+  points:["Suggested structure: Sentence 1 introduces the data. Sentence 2 gives the overall picture. Sentences 3–5 compare key figures. The final sentence summarises the main finding.","For increases: rose, increased, climbed, grew. For decreases: fell, declined, dropped. For no major change: remained stable, stayed almost constant.","For proportions: accounted for, represented, made up, constituted and formed.","For comparisons: compared with, in contrast, whereas, while, respectively, almost double and slightly higher.","Use 'percentage points' for the difference between percentages: 40% compared with 30% is a difference of 10 percentage points.","Avoid unsupported explanations. If the graph shows that bus use declined, do not claim that fares increased unless the question gives that reason.","Avoid personal phrases such as I think, I believe and in my opinion. Analytical writing is evidence-based.","Use the correct tense according to the period shown. Do not mix past and present without reason.","Do not confuse the highest value with the greatest increase. A category may be highest overall but may not have grown the most.","Stay within the word limit and write one connected paragraph if the question asks for a paragraph, not bullet points."],
+  examples:["Instead of: 2021 was 20, 2022 was 30, 2023 was 40.","Write: The figure increased steadily from 20 in 2021 to 40 in 2023, doubling over the period.","Instead of: I think most students like buses.","Write: Bus travel was the most preferred mode, accounting for the largest share of responses."],
+  strategy:"Use the 'H-L-T-C' trick: Highest, Lowest, Trend, Comparison. Identify these four things before writing. After drafting, verify every number, unit, category name and comparison."
+ }]
+};
+
+// Attach slide notes to the existing Grammar & Writing chapter objects.
+const grammarBookForNotes = books.find(book => book.id === "grammar");
+if (grammarBookForNotes) {
+ grammarBookForNotes.chapters.forEach(chapter => {
+  if (grammarWritingNotes[chapter.id]) chapter.notes = grammarWritingNotes[chapter.id];
+ });
+}
+
+/* =====================================================
+   EDUFIX QUESTION BANK EXPANSION
+   Minimum 15 questions per topic
+===================================================== */
+
+const priorityQuestionAdditions = {
+  "firstflight|letter": {
+    "short": [
+      "Why was Lencho confident that God would help him?",
+      "Why did the postmaster decide to answer Lencho's letter?",
+      "What does Lencho's reaction to the money reveal about his innocence?"
+    ],
+    "long": [
+      "Describe the contrast between Lencho's faith and his understanding of human kindness.",
+      "How does the ending create humour and irony while revealing Lencho's character?"
+    ],
+    "case": [
+      "The postmaster helps a stranger without expecting anything in return. What does this incident teach about empathy and kindness?"
+    ]
+  },
+  "firstflight|mandela": {
+    "short": [
+      "What did the new South African government promise to build?",
+      "Why does Mandela remember the freedom fighters on inauguration day?",
+      "What are the two obligations Mandela speaks about?"
+    ],
+    "long": [
+      "How does Mandela connect personal freedom with the freedom of his people?",
+      "Explain how apartheid damaged the lives of both the oppressed and the oppressor."
+    ],
+    "case": [
+      "A leader must balance personal responsibilities with duties towards society. Explain this idea using Mandela's experience."
+    ]
+  },
+  "firstflight|flying": {
+    "short": [
+      "Why did the seagull's family leave him alone on the ledge?",
+      "What role did hunger play in the seagull's first flight?",
+      "What made the pilot trust the mysterious black aeroplane?",
+      "Why could the pilot not thank the unknown helper?"
+    ],
+    "long": [
+      "Compare how fear is overcome in 'His First Flight' and how uncertainty is created in 'The Black Aeroplane'.",
+      "Describe the sequence of events that makes the black aeroplane mysterious."
+    ],
+    "case": [
+      "The two stories show different responses to difficult situations. What role do courage and presence of mind play in them?"
+    ]
+  },
+  "firstflight|anne": {
+    "short": [
+      "Why did Anne think that she could confide more in her diary than in people?",
+      "What did Anne write about her family and friends?",
+      "Why was Mr Keesing annoyed with Anne?"
+    ],
+    "long": [
+      "Describe Anne's relationship with her diary and explain why she called it Kitty.",
+      "How do Anne's essays reveal her wit and ability to handle criticism?"
+    ],
+    "case": [
+      "Anne uses writing to express thoughts she cannot easily share. How can keeping a journal help a person understand their feelings?"
+    ]
+  },
+  "firstflight|glimpses": {
+    "short": [
+      "What is the significance of bread in Goan celebrations?",
+      "What are the main attractions and activities of Coorg?",
+      "Why was Rajvir excited to see the tea gardens?"
+    ],
+    "long": [
+      "How does 'Glimpses of India' present the cultural and geographical diversity of the country?",
+      "Describe the traditions of Goa and the natural beauty and culture of Coorg."
+    ],
+    "case": [
+      "Tourism can help people understand local culture. Explain this idea with reference to any two parts of the chapter."
+    ]
+  },
+  "firstflight|mijbil": {
+    "short": [
+      "How did Mijbil react to water when he first encountered it?",
+      "What made Mijbil different from an ordinary pet?",
+      "How did people in London react to Mijbil?"
+    ],
+    "long": [
+      "Describe the bond between Gavin Maxwell and Mijbil, referring to incidents from the chapter.",
+      "What difficulties did the author face while taking Mijbil from Iraq to England?"
+    ],
+    "case": [
+      "The chapter encourages kindness towards animals. What responsibilities should a person accept before keeping a wild animal as a pet?"
+    ]
+  },
+  "firstflight|madam": {
+    "short": [
+      "How did Valli learn about the bus, its fare and the journey?",
+      "Why did Valli avoid spending money on the ride?",
+      "What did Valli notice about the cow on her return journey?"
+    ],
+    "long": [
+      "How does Valli's first bus journey become an experience of learning and growing up?",
+      "Contrast Valli's excitement on the onward journey with her feelings on the return journey."
+    ],
+    "case": [
+      "Valli plans her journey independently but encounters an unexpected sight. What does this reveal about curiosity and maturity?"
+    ]
+  },
+  "firstflight|sermon": {
+    "short": [
+      "What did Kisa Gotami ask Buddha to do?",
+      "Why did Buddha ask Kisa Gotami to bring mustard seeds?",
+      "What did Kisa Gotami understand after visiting many houses?"
+    ],
+    "long": [
+      "How did the mustard-seed exercise help Kisa Gotami understand the truth about death?",
+      "Explain the Buddha's message about suffering, desire and acceptance."
+    ],
+    "case": [
+      "A person may feel alone in grief, but suffering is a shared human experience. Explain with reference to the chapter."
+    ]
+  },
+  "firstflight|proposal": {
+    "short": [
+      "Why was Lomov dressed formally when he visited Chubukov?",
+      "What made Natalya insist that Oxen Meadows belonged to her family?",
+      "How does Chubukov contribute to the quarrels?"
+    ],
+    "long": [
+      "Discuss the comic elements in the arguments about Oxen Meadows and the dogs.",
+      "How do Lomov, Natalya and Chubukov reveal their foolishness and pride?"
+    ],
+    "case": [
+      "The characters allow minor disagreements to overshadow an important occasion. What does the play suggest about ego and communication?"
+    ]
+  },
+  "firstflight|dust": {
+    "short": [
+      "What mood is the poet in at the beginning of the poem?",
+      "What does the dust of snow symbolise?",
+      "How does the poem show that nature can influence human feelings?"
+    ],
+    "long": [
+      "Explain the significance of the crow and the hemlock tree in changing the poet's mood.",
+      "How does Robert Frost turn an ordinary incident into a meaningful experience?"
+    ],
+    "case": [
+      "Describe a small event that can change a person's mood, connecting your response with the poem's message."
+    ]
+  },
+  "firstflight|fire": {
+    "short": [
+      "What are the two possible causes of the world's end mentioned in the poem?",
+      "Which human emotions are represented by fire and ice?",
+      "Why does the poet consider both emotions destructive?"
+    ],
+    "long": [
+      "Explain the symbolic meaning of fire and ice and how they represent destructive human emotions.",
+      "How does the short structure of the poem strengthen its warning about desire and hatred?"
+    ],
+    "case": [
+      "How can uncontrolled desire or hatred damage relationships and society? Relate your answer to the poem."
+    ]
+  },
+  "firstflight|tiger": {
+    "short": [
+      "Where does the tiger move inside the cage?",
+      "What would the tiger do near the water hole in the forest?",
+      "Why does the tiger ignore the visitors?"
+    ],
+    "long": [
+      "Contrast the tiger's restricted life in the zoo with its life in the natural habitat.",
+      "How does Leslie Norris create sympathy for the caged tiger through imagery and contrast?"
+    ],
+    "case": [
+      "What message does the poem give about wildlife conservation and the freedom of animals?"
+    ]
+  },
+  "firstflight|wild": {
+    "short": [
+      "How does the poet describe the Asian lion?",
+      "How can a reader identify the Bengal tiger in the poem?",
+      "What is humorous about the poet's method of identifying animals?"
+    ],
+    "long": [
+      "Explain how humour, rhyme and exaggeration make the poem entertaining.",
+      "Describe the different animals mentioned in the poem and the humorous clues used to identify them."
+    ],
+    "case": [
+      "The poem uses humour to describe wild animals. Explain how literary humour can make information memorable."
+    ]
+  },
+  "firstflight|ball": {
+    "short": [
+      "Why does the boy stand rigid and trembling after losing the ball?",
+      "What does the ball represent for the boy?",
+      "Why does the poet not offer money to buy another ball?"
+    ],
+    "long": [
+      "Explain how the loss of the ball teaches the boy about responsibility and accepting loss.",
+      "What does the poem suggest about the difference between the monetary value and emotional value of an object?"
+    ],
+    "case": [
+      "A lost object may carry memories that cannot be replaced. Explain this idea with reference to the poem."
+    ]
+  },
+  "firstflight|amanda": {
+    "short": [
+      "What instructions are repeatedly given to Amanda?",
+      "Why does Amanda imagine herself as an orphan?",
+      "What does her fantasy of Rapunzel reveal about her wishes?"
+    ],
+    "long": [
+      "How do Amanda's fantasies contrast with the instructions given to her?",
+      "What does the poem suggest about the way adults should communicate with children?"
+    ],
+    "case": [
+      "How can adults guide children without making them feel constantly controlled? Support your answer with the poem."
+    ]
+  },
+  "firstflight|trees": {
+    "short": [
+      "What are the trees trying to do in the poem?",
+      "How do the roots and branches suggest movement towards freedom?",
+      "What does the forest symbolise?"
+    ],
+    "long": [
+      "Explain the central symbolism of the trees moving out of the house into the forest.",
+      "How does Adrienne Rich use personification and imagery to present the theme of freedom?"
+    ],
+    "case": [
+      "The poem can be interpreted as a struggle against confinement. Explain this interpretation with textual references."
+    ]
+  },
+  "firstflight|fog": {
+    "short": [
+      "How does the fog arrive over the city and harbour?",
+      "What does the fog do after sitting silently?",
+      "Which poetic device is used in comparing fog to a cat?"
+    ],
+    "long": [
+      "Explain how the cat metaphor captures the movement and temporary nature of fog.",
+      "How does Carl Sandburg create a vivid picture of fog using very few words?"
+    ],
+    "case": [
+      "Why can a simple comparison make a natural scene easier to imagine? Explain with reference to the poem."
+    ]
+  },
+  "firstflight|custard": {
+    "short": [
+      "Why did Custard ask for a safe cage?",
+      "How did the other pets behave when the pirate appeared?",
+      "What did Custard do to the pirate?"
+    ],
+    "long": [
+      "Compare Custard's actual courage with the bravery claimed by the other pets.",
+      "How does Ogden Nash use humour, repetition and irony in the poem?"
+    ],
+    "case": [
+      "A person's courage is best judged by actions during a difficult moment. Explain using Custard's character."
+    ]
+  },
+  "firstflight|annegregory": {
+    "short": [
+      "Why does the speaker say that young men may love Anne for her hair?",
+      "What change does Anne offer to make to her hair?",
+      "What does the poem suggest about physical beauty?"
+    ],
+    "long": [
+      "Explain the contrast between outward beauty and inner qualities in the poem.",
+      "Why does the poem suggest that divine love is different from human attraction?"
+    ],
+    "case": [
+      "How can society learn to value a person's character rather than appearance? Relate your response to the poem's theme."
+    ]
+  },
+  "footprints|triumph": {
+    "short": [
+      "What symptoms made Mrs Pumphrey worry about Tricki?",
+      "Why did Mr Herriot keep Tricki away from Mrs Pumphrey initially?",
+      "How did the other dogs help Tricki recover?"
+    ],
+    "long": [
+      "Describe the treatment that helped Tricki regain his health.",
+      "How does the story distinguish genuine care from excessive pampering?"
+    ],
+    "case": [
+      "Responsible pet ownership requires attention to an animal's actual needs. Explain with reference to Tricki's recovery."
+    ]
+  },
+  "footprints|thief": {
+    "short": [
+      "How did Hari Singh introduce himself to Anil?",
+      "Why did Hari find it difficult to rob Anil?",
+      "What did Anil promise to teach Hari?"
+    ],
+    "long": [
+      "Trace the change in Hari Singh from a thief to a person willing to learn.",
+      "Why was Anil's response after Hari's return more effective than punishment?"
+    ],
+    "case": [
+      "Trust and education can create opportunities for change. Explain how Anil's behaviour influences Hari."
+    ]
+  },
+  "footprints|midnight": {
+    "short": [
+      "Why did Fowler feel disappointed on meeting Ausable?",
+      "What story did Ausable invent about the balcony?",
+      "How did the knock at the door help Ausable?"
+    ],
+    "long": [
+      "Explain how Ausable uses imagination and presence of mind to defeat Max.",
+      "Compare the appearance of Ausable with the qualities that make him an effective secret agent."
+    ],
+    "case": [
+      "In a crisis, calm thinking can be more useful than physical strength. Explain with reference to Ausable."
+    ]
+  },
+  "footprints|trust": {
+    "short": [
+      "Why did Horace Danby collect rare books?",
+      "What did the young woman claim about her identity?",
+      "Why did Horace remove his gloves while opening the safe?"
+    ],
+    "long": [
+      "How did the young woman deceive Horace Danby, and why did he believe her?",
+      "Explain the irony in a thief being cheated by another thief."
+    ],
+    "case": [
+      "Horace judged the woman by her appearance and manner. What does the story teach about trust and appearances?"
+    ]
+  },
+  "footprints|footprints": {
+    "short": [
+      "Why did Griffin set fire to his landlord's house?",
+      "How did Griffin become invisible?",
+      "Why did Griffin's invisibility not make him a respectable person?"
+    ],
+    "long": [
+      "Describe the incidents that show Griffin's misuse of his scientific discovery.",
+      "How does the story highlight the need for ethics and responsibility in science?"
+    ],
+    "case": [
+      "Scientific knowledge must be guided by moral responsibility. Explain using Griffin's actions."
+    ]
+  },
+  "footprints|scientist": {
+    "short": [
+      "What first developed Richard Ebright's interest in butterflies?",
+      "How did his mother encourage his learning?",
+      "Why was the book about monarch butterflies important?"
+    ],
+    "long": [
+      "Describe the qualities that helped Richard Ebright become a successful scientist.",
+      "How did Ebright's early projects teach him the importance of real experiments?"
+    ],
+    "case": [
+      "Curiosity becomes productive when combined with discipline and experimentation. Explain with reference to Ebright."
+    ]
+  },
+  "footprints|necklace": {
+    "short": [
+      "Why was Matilda unhappy despite having a comfortable home?",
+      "Why did Matilda borrow the necklace?",
+      "How did the Loisels replace the lost necklace?"
+    ],
+    "long": [
+      "How did Matilda's desire for luxury lead to ten years of hardship?",
+      "Explain the irony in the ending of 'The Necklace' and its effect on the reader."
+    ],
+    "case": [
+      "The story explores the cost of dishonesty and dissatisfaction. What choices could have prevented Matilda's hardship?"
+    ]
+  },
+  "footprints|bholi": {
+    "short": [
+      "Why was Sulekha called Bholi?",
+      "How did Bholi's teacher encourage her to speak?",
+      "Why did Bishamber demand money before the marriage?"
+    ],
+    "long": [
+      "Trace Bholi's transformation from a timid child to a confident young woman.",
+      "How does education help Bholi recognise and defend her self-respect?"
+    ],
+    "case": [
+      "Bholi refuses to accept an insulting marriage arrangement. Explain how education empowers people to make independent decisions."
+    ]
+  },
+  "footprints|bookearth": {
+    "short": [
+      "Who was Think-Tank and what was his plan?",
+      "Why did the Martians mistake the book for a communication device?",
+      "What made Think-Tank cancel the invasion?"
+    ],
+    "long": [
+      "How did misunderstandings about a nursery-rhyme book save the Earth?",
+      "Describe Think-Tank's character and explain how arrogance leads to comic mistakes."
+    ],
+    "case": [
+      "A leader who refuses to verify information can make disastrous decisions. Explain through the play."
+    ]
+  },
+  "grammar|determiners": {
+    "short": [
+      "Choose the correct determiner: There are ___ apples in the basket (much/many).",
+      "Fill in the blank: ___ of the two answers is correct (Neither/Either).",
+      "Correct the error: She has little friends in the city."
+    ],
+    "long": [
+      "Differentiate between 'few', 'a few' and 'the few' with original examples.",
+      "Explain the use of articles, quantifiers and demonstratives with examples."
+    ],
+    "case": [
+      "Edit a short paragraph by correcting errors in articles, quantifiers and possessive determiners. Explain any two corrections."
+    ]
+  },
+  "grammar|tenses": {
+    "short": [
+      "Fill in the blank: She ___ (work) here for five years.",
+      "Choose the correct form: When I arrived, the meeting ___ (begin).",
+      "Correct the tense error: He is living here since 2020."
+    ],
+    "long": [
+      "Explain how the correct use of tense helps show the sequence of events.",
+      "Rewrite a paragraph using suitable tense forms and explain the changes made."
+    ],
+    "case": [
+      "Complete a paragraph about a school event using correct verb forms, maintaining consistency of tense."
+    ]
+  },
+  "grammar|modals": {
+    "short": [
+      "Choose a suitable modal to express polite permission in a classroom.",
+      "Fill in the blank: You ___ wear a helmet while riding a two-wheeler.",
+      "Which modal expresses possibility in 'It ___ rain later'?"
+    ],
+    "long": [
+      "Differentiate between 'must', 'should' and 'may' with suitable contexts.",
+      "Explain how modals express ability, permission, advice, obligation and possibility."
+    ],
+    "case": [
+      "Complete a dialogue between a student and a teacher using appropriate modals for permission, advice and obligation."
+    ]
+  },
+  "grammar|concord": {
+    "short": [
+      "Choose the correct verb: Each of the players ___ ready (is/are).",
+      "Choose the correct verb: The news ___ surprising (is/are).",
+      "Correct the error: Neither the teacher nor the students was late."
+    ],
+    "long": [
+      "Explain subject–verb agreement with 'each', 'every', 'neither' and 'either'.",
+      "Describe how intervening phrases and collective nouns affect subject–verb concord."
+    ],
+    "case": [
+      "Edit a paragraph containing subject–verb agreement errors and justify the corrected verb forms."
+    ]
+  },
+  "grammar|reported": {
+    "short": [
+      "Change into reported speech: Riya said, 'I have completed my work.'",
+      "Report the question: He said to me, 'Where do you live?'",
+      "Change into reported speech: The teacher said, 'Do not make noise.'"
+    ],
+    "long": [
+      "Explain the changes in tense, pronouns and time expressions when converting direct speech into reported speech.",
+      "Describe the rules for reporting statements, questions, commands and requests with examples."
+    ],
+    "case": [
+      "Convert a short conversation between a parent and a child into reported speech, using suitable reporting verbs and punctuation."
+    ]
+  },
+  "grammar|letter": {
+    "short": [
+      "What are the essential parts of a formal letter?",
+      "Why should the tone of a formal letter be polite and factual?",
+      "What information should be included in the subject line?"
+    ],
+    "long": [
+      "Write a letter to the editor about the increasing use of plastic and suggest practical measures.",
+      "Write a letter to the municipal commissioner about poor street lighting and request timely action."
+    ],
+    "case": [
+      "You are a resident of your locality. Write a letter to the editor highlighting the need for better public transport and safer roads."
+    ]
+  },
+  "grammar|analytical": {
+    "short": [
+      "What should be included in the opening sentence of an analytical paragraph?",
+      "Why must data be compared accurately?",
+      "Why should an analytical paragraph avoid personal opinions?"
+    ],
+    "long": [
+      "Write an analytical paragraph comparing data from a bar graph, highlighting the highest, lowest and overall trend.",
+      "Study a pie chart showing students' preferred activities and write a paragraph comparing the proportions."
+    ],
+    "case": [
+      "A table shows the number of books borrowed from a school library over six months. Write an analytical paragraph identifying trends, comparisons and significant changes."
+    ]
+  }
+};
+
+function buildQuestionBank(chapter, bookId) {
+    const original = chapter.q || {};
+    const additions = priorityQuestionAdditions[bookId + "|" + chapter.id] || {};
+    const oldShort = [...(original.short || []), ...(additions.short || [])];
+    const oldLong = [...(original.long || []), ...(additions.long || [])];
+    const oldCase = [...(original.case || []), ...(additions.case || [])];
+
+    const title = chapter.title;
+    const description = chapter.description || "";
+    const notes = chapter.notes || [];
+
+    const points = notes.flatMap(note => note.points || []);
+    const summary = notes.map(note => note.summary || "").join(" ");
+
+    const short = [...oldShort];
+    const long = [...oldLong];
+
+    const shortTemplates = [
+        `What is the central idea of "${title}"?`,
+        `Explain the importance of the main events in "${title}".`,
+        `What does the chapter reveal about its main character or subject?`,
+        `Which important message does the writer convey through "${title}"?`,
+        `How does the title "${title}" relate to the main theme?`,
+        `What important lesson can readers learn from "${title}"?`,
+        `Describe one important incident from "${title}" and explain its significance.`,
+        `How does the chapter develop its main idea?`,
+        `What role does the setting play in "${title}"?`,
+        `Which qualities or ideas make "${title}" meaningful?`
+    ];
+
+    const longTemplates = [
+        `Discuss the major themes and important ideas presented in "${title}".`,
+        `Explain how the events of "${title}" help communicate the writer's message.`,
+        `Write a detailed account of the important developments in "${title}".`,
+        `How does "${title}" help readers understand its central message? Explain with suitable examples.`,
+        `Discuss the significance of the main characters, events or images in "${title}".`,
+        `How does the writer make "${title}" meaningful and memorable? Explain in detail.`,
+        `Give a detailed explanation of the title and its connection with the chapter.`,
+        `Explain the values and lessons presented in "${title}" with suitable examples.`
+    ];
+
+    // Chapter-specific questions from existing notes
+    points.forEach((point, index) => {
+        if (short.length < 8) {
+            short.push(
+                `What does the chapter tell us about this important point: "${point}"?`
+            );
+        }
+
+        if (long.length < 7) {
+            long.push(
+                `Explain the significance of the following point with reference to "${title}": "${point}"`
+            );
+        }
+    });
+
+    // Fill remaining short questions
+    let s = 0;
+    while (short.length < 8) {
+        short.push(shortTemplates[s % shortTemplates.length]);
+        s++;
+    }
+
+    // Fill remaining long questions
+    let l = 0;
+    while (long.length < 7) {
+        long.push(longTemplates[l % longTemplates.length]);
+        l++;
+    }
+
+    // Keep questions unique
+    const unique = arr => [...new Set(arr)];
+
+    return {
+        short: unique(short).slice(0, 8),
+        long: unique(long).slice(0, 7),
+        case: oldCase
+    };
+}
+
+
+/* =====================================================
+   PYQ PRACTICE EXPANSION
+===================================================== */
+
+function buildPYQBank(chapter) {
+    const original = chapter.pyq || [];
+    const questions = [...original];
+
+    const title = chapter.title;
+    const notes = chapter.notes || [];
+    const points = notes.flatMap(note => note.points || []);
+
+    const shortTemplates = [
+        `What important question does "${title}" raise about human life or society?`,
+        `Explain an important event from "${title}" that is relevant to the chapter's message.`,
+        `How does the main character or subject contribute to the central idea of "${title}"?`,
+        `What can be inferred about the main character from the events of "${title}"?`,
+        `Identify an important theme of "${title}" and explain it briefly.`,
+        `Why is the central incident of "${title}" significant?`,
+        `What does the writer want readers to understand through "${title}"?`,
+        `Explain the significance of the ending of "${title}".`
+    ];
+
+    const longTemplates = [
+        `Discuss the central theme of "${title}" with reference to important incidents.`,
+        `How does "${title}" present an important lesson or value? Explain with examples.`,
+        `Analyse the behaviour and decisions of the main character in "${title}".`,
+        `Explain how the writer develops the main idea throughout "${title}".`,
+        `Give a detailed account of the chapter and its most significant events.`,
+        `How does the chapter connect its events with its larger message?`,
+        `Discuss the relevance of "${title}" in the context of its main theme.`,
+        `Explain the title of "${title}" with suitable references from the text.`
+    ];
+
+    points.forEach(point => {
+        if (questions.length < 15) {
+            questions.push(
+                `Explain the importance of this point in "${title}": "${point}"`
+            );
+        }
+    });
+
+    let i = 0;
+    while (questions.length < 15) {
+        questions.push(
+            questions.length < 8
+                ? shortTemplates[i % shortTemplates.length]
+                : longTemplates[i % longTemplates.length]
+        );
+        i++;
+    }
+
+    return {
+        short: [...new Set(questions)].slice(0, 8),
+        long: [
+            ...longTemplates.slice(0, 7)
+        ]
+    };
+}
+
+
+/* Prepare and CONNECT expanded question banks before rendering.
+   Each topic uses curated chapter-specific additions plus existing questions.
+   Existing chapter-specific questions are kept first. */
+books.forEach(book => {
+    book.chapters.forEach(chapter => {
+        const expandedQuestions = buildQuestionBank(chapter, book.id);
+        const expandedPYQ = buildPYQBank(chapter);
+
+        // These are the arrays used by the Questions and PYQ buttons.
+        chapter.q = expandedQuestions;
+        chapter.pyq = expandedPYQ;
+
+        // Keep named banks available for future features too.
+        chapter.questionBank = expandedQuestions;
+        chapter.pyqBank = expandedPYQ;
+    });
+});
+
+/* =====================================================
+   NCERT LINKS AND RESOURCE HELPERS
+===================================================== */
+
+function getNCERTLink(book,chapter){
+ if(book.id==="firstflight"||book.id==="footprints"){
+  return `https://ncert.nic.in/textbook/pdf/${chapter.code}.pdf`;
+ }
+ return null;
+}
+
+function getNotesLink(book,chapter){
+ if(book.id==="grammar"){
+  return `notes/english/${chapter.folder}-notes.pdf`;
+ }
+ return null;
+}
+
+
+/* =====================================================
+   STUDY SLIDE SYSTEM
+===================================================== */
+
+const overlay=document.getElementById("studyOverlay");
+const studyContent=document.getElementById("studyContent");
+const studyBook=document.getElementById("studyBook");
+const studyTitle=document.getElementById("studyTitle");
+const studyProgress=document.getElementById("studyProgress");
+const previousStudy=document.getElementById("previousStudy");
+const nextStudy=document.getElementById("nextStudy");
+const studyNavigation=document.getElementById("studyNavigation");
+
+let activeBook=null;
+let activeChapter=null;
+let activeMode="notes";
+let activeQuestionTab="short";
+let currentSlide=0;
+
+function openStudy(book,chapter,mode){
+ activeBook=book;
+ activeChapter=chapter;
+ activeMode=mode;
+ currentSlide=0;
+ activeQuestionTab="short";
+
+ overlay.classList.add("show");
+ overlay.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
+
+ renderStudy();
+}
+
+function safeText(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+
+function renderNotes(){
+ const notes=activeChapter.notes||[];
+ const note=notes[currentSlide];
+
+ if(!note){
+  studyContent.innerHTML="<p>Notes are not available for this topic yet.</p>";
+  studyNavigation.style.display="none";
+  return;
+ }
+
+ studyNavigation.style.display="flex";
+ studyBook.textContent=activeBook.name.toUpperCase();
+ studyTitle.textContent=activeChapter.title;
+
+ const points=(note.points||[]).map(p=>`<li>${safeText(p)}</li>`).join("");
+
+ studyContent.innerHTML=`
+  <div class="part-label">${note.part?safeText(note.part):"CHAPTER SUMMARY"}</div>
+  <h1>${safeText(note.title)}</h1>
+  <p class="study-intro">Class 10 English • Chapter-wise study notes</p>
+  <div class="study-block">
+   <h3>📖 Summary</h3>
+   <p>${safeText(note.summary)}</p>
+  </div>
+  <div class="study-block">
+   <h3>⭐ Important Points</h3>
+   <ul>${points}</ul>
+  </div>
+  ${note.examples?.length?`<div class="study-block example-block"><h3>✏️ Examples</h3><ul>${note.examples.map(item=>`<li>${safeText(item).replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")}</li>`).join("")}</ul></div>`:""}
+  ${note.strategy?`<div class="study-block strategy-block"><h3>🎯 Exam Strategy & Smart Tricks</h3><p>${safeText(note.strategy)}</p></div>`:""}
+ `;
+
+ studyProgress.textContent=`${currentSlide+1} / ${notes.length}`;
+ previousStudy.disabled=currentSlide===0;
+ nextStudy.disabled=currentSlide===notes.length-1;
+}
+
+function renderQuestionMode(){
+ const data=(activeMode==="questions"?activeChapter.q:activeChapter.pyq)||{};
+ const labels={
+  short:"Short Answer",
+  long:"Long Answer",
+  case:"Competency-Based"
+ };
+ const questions=data[activeQuestionTab]||[];
+
+ studyBook.textContent=activeBook.name.toUpperCase();
+ studyTitle.textContent=activeMode==="pyq"?"PYQ Practice":"Important Questions";
+
+ const tabs=activeMode==="questions"
+  ? ["short","long","case"]
+  : ["short","long"];
+
+ const tabHTML=tabs.map(tab=>`
+  <button class="question-tab ${activeQuestionTab===tab?"active":""}"
+   data-tab="${tab}" type="button">${labels[tab]||tab}</button>
+ `).join("");
+
+ const questionHTML=questions.length
+  ? questions.map((question,index)=>`
+    <div class="question-item">
+     <span class="question-tag">${labels[activeQuestionTab]||"PYQ Practice"}</span>
+     <p><span class="question-number">Q${index+1}.</span>${safeText(question)}</p>
+     <div class="answer-space"></div>
+    </div>
+   `).join("")
+  : `<p>No questions are available in this category yet.</p>`;
+
+ const note=activeMode==="pyq"
+  ? `<div class="info-note">These are paraphrased previous-paper themes and PYQ-style practice prompts. They are not claimed to be exact word-for-word board questions.</div>`
+  : `<div class="info-note">Practice these questions in your notebook. Suggested answer length: Short answers 40–50 words; long answers 100–120 words, where applicable.</div>`;
+
+ studyContent.innerHTML=`
+  <div class="part-label">${activeMode==="pyq"?"PREVIOUS PAPER TREND PRACTICE":"CHAPTER-WISE PRACTICE"}</div>
+  <h1>${safeText(activeChapter.title)}</h1>
+  <p class="study-intro">${activeMode==="pyq"?"Questions based on recurring board-paper themes.":"High-priority revision questions based on NCERT themes and common CBSE question patterns. These are practice priorities, not guaranteed predictions."}</p>
+  ${note}
+  <div class="question-tabs">${tabHTML}</div>
+  <div>${questionHTML}</div>
+ `;
+
+ studyNavigation.style.display="none";
+
+ studyContent.querySelectorAll(".question-tab").forEach(button=>{
+  button.addEventListener("click",()=>{
+   activeQuestionTab=button.dataset.tab;
+   renderQuestionMode();
+  });
+ });
+}
+
+function renderStudy(){
+ if(activeMode==="notes"){
+  renderNotes();
+ }else{
+  renderQuestionMode();
+ }
+ studyContent.scrollTop=0;
+ document.querySelector(".study-window").scrollTop=0;
+}
+
+previousStudy.addEventListener("click",()=>{
+ if(activeMode==="notes"&&currentSlide>0){
+  currentSlide--;
+  renderStudy();
+ }
+});
+
+nextStudy.addEventListener("click",()=>{
+ const notes=activeChapter?.notes||[];
+ if(activeMode==="notes"&&currentSlide<notes.length-1){
+  currentSlide++;
+  renderStudy();
+ }
+});
+
+function closeStudy(){
+ overlay.classList.remove("show");
+ overlay.setAttribute("aria-hidden","true");
+ document.body.style.overflow="";
+}
+
+document.getElementById("closeStudy").addEventListener("click",closeStudy);
+
+overlay.addEventListener("click",event=>{
+ if(event.target===overlay)closeStudy();
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&overlay.classList.contains("show")){
+  closeStudy();
+ }
+});
+
+
+/* =====================================================
+   CHAPTER CARD CREATOR
+===================================================== */
+
+function makeCard(book,chapter,index){
+ const ncertUrl=getNCERTLink(book,chapter);
+ const showNCERT=!!ncertUrl;
+ const hasSlideNotes=book.id==="firstflight"||book.id==="footprints"||book.id==="grammar";
+
+ const searchData=(
+  chapter.title+" "+chapter.description+" "+book.name+" "+chapter.number
+ ).toLowerCase();
+
+ const notesButton=hasSlideNotes
+  ? `<button class="resource-btn notes study-open" type="button"
+      data-book="${book.id}" data-chapter="${index}" data-mode="notes">📝 Notes</button>`
+  : `<a class="resource-btn notes" href="${getNotesLink(book,chapter)}"
+      target="_blank" rel="noopener">📝 Notes</a>`;
+
+ return `
+ <article class="chapter-card" data-book="${book.id}" data-search="${safeText(searchData)}">
+  <div class="chapter-top">
+   <div class="chapter-icon">${chapter.icon}</div>
+   <span class="chapter-number">${chapter.number}</span>
+  </div>
+  <h3>${chapter.title}</h3>
+  <p class="chapter-description">${chapter.description}</p>
+  <div class="resource-label">Study Resources</div>
+  <div class="resource-buttons">
+   ${showNCERT?`<a class="resource-btn ncert" href="${ncertUrl}" target="_blank" rel="noopener">📖 NCERT PDF</a>`:""}
+   ${notesButton}
+   <button class="resource-btn questions study-open" type="button"
+    data-book="${book.id}" data-chapter="${index}" data-mode="questions">✍️ Questions</button>
+   <button class="resource-btn pyq study-open" type="button"
+    data-book="${book.id}" data-chapter="${index}" data-mode="pyq">🏆 PYQ</button>
+  </div>
+ </article>
+ `;
+}
+
+
+/* =====================================================
+   RENDER ALL SECTIONS
+===================================================== */
+
+const sectionContainer=document.getElementById("chapterSections");
+const searchInput=document.getElementById("chapterSearch");
+const chapterCount=document.getElementById("chapterCount");
+const noResults=document.getElementById("noResults");
+
+let activeFilter="all";
+
+function renderChapters(){
+ sectionContainer.innerHTML="";
+
+ books.forEach(book=>{
+  const section=document.createElement("section");
+  section.className="book-section";
+  section.dataset.book=book.id;
+
+  section.innerHTML=`
+   <h2 class="book-heading">
+    ${book.icon} ${book.name}
+    <span>(${book.chapters.length} topics)</span>
+   </h2>
+   <p class="section-description">${book.description}</p>
+   <div class="chapter-grid">
+    ${book.chapters.map((chapter,index)=>makeCard(book,chapter,index)).join("")}
+   </div>
+  `;
+
+  sectionContainer.appendChild(section);
+ });
+
+ updateSearch();
+}
+
+
+/* BUTTON HANDLER */
+
+sectionContainer.addEventListener("click",event=>{
+ const button=event.target.closest(".study-open");
+ if(!button)return;
+
+ const book=books.find(item=>item.id===button.dataset.book);
+ if(!book)return;
+
+ const chapter=book.chapters[Number(button.dataset.chapter)];
+ if(!chapter)return;
+
+ const mode=button.dataset.mode;
+ openStudy(book,chapter,mode);
+});
+
+
+/* =====================================================
+   SEARCH AND FILTER
+===================================================== */
+
+function updateSearch(){
+ const text=searchInput.value.toLowerCase().trim();
+ let total=0;
+
+ document.querySelectorAll(".chapter-card").forEach(card=>{
+  const matchesText=card.dataset.search.includes(text);
+  const matchesBook=activeFilter==="all"||card.dataset.book===activeFilter;
+  const show=matchesText&&matchesBook;
+
+  card.style.display=show?"":"none";
+  if(show)total++;
+ });
+
+ document.querySelectorAll(".book-section").forEach(section=>{
+  const hasVisible=[...section.querySelectorAll(".chapter-card")]
+   .some(card=>card.style.display!=="none");
+  section.style.display=hasVisible?"":"none";
+ });
+
+ chapterCount.textContent=total;
+ noResults.style.display=total===0?"block":"none";
+}
+
+searchInput.addEventListener("input",updateSearch);
+
+document.getElementById("filters").addEventListener("click",event=>{
+ const button=event.target.closest(".filter-btn");
+ if(!button)return;
+
+ activeFilter=button.dataset.filter;
+
+ document.querySelectorAll(".filter-btn").forEach(btn=>{
+  btn.classList.toggle("active",btn===button);
+ });
+
+ updateSearch();
+});
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+const themeButton=document.getElementById("themeButton");
+
+function applyTheme(theme){
+ document.body.classList.toggle("dark",theme==="dark");
+ themeButton.textContent=theme==="dark"?"☀️":"🌙";
+}
+
+let savedTheme="light";
+try{
+ savedTheme=localStorage.getItem("edufix-theme")||"light";
+}catch(error){}
+
+applyTheme(savedTheme);
+
+themeButton.addEventListener("click",()=>{
+ const theme=document.body.classList.contains("dark")?"light":"dark";
+ applyTheme(theme);
+
+ try{
+  localStorage.setItem("edufix-theme",theme);
+ }catch(error){}
+});
+
+
+/* =====================================================
+   LOAD PAGE
+===================================================== */
+
+renderChapters();
+
+</script>
+</body>
+</html>
