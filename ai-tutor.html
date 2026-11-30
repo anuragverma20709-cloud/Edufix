@@ -1,771 +1,320 @@
+from pathlib import Path
 
-<!DOCTYPE html>
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edufix Study Tutor</title>
-
+<meta name="theme-color" content="#f4f7fb">
+<meta name="description" content="Edufix Annu offline study tutor for Class 10 Science, Mathematics, Social Science, English, Hindi and Information Technology.">
+<title>Annu | Edufix Offline Study Tutor</title>
 <style>
-:root {
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --bg: #f4f7fb;
-  --card: #ffffff;
-  --text: #172033;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --user: #dbeafe;
-  --bot: #ffffff;
+:root{
+  --primary:#2563eb;--primary-dark:#1d4ed8;--bg:#f4f7fb;--card:#fff;
+  --text:#172033;--muted:#64748b;--border:#e2e8f0;--user:#dbeafe;
+  --bot:#fff;--soft:#eff6ff;--shadow:0 12px 35px rgba(15,23,42,.06)
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-}
-
-.navbar {
-  background: white;
-  border-bottom: 1px solid var(--border);
-  padding: 15px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-  color: var(--primary);
-}
-
-.nav-link {
-  text-decoration: none;
-  color: var(--text);
-  background: #eff6ff;
-  padding: 10px 15px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.hero {
-  text-align: center;
-  padding: 35px 15px 25px;
-}
-
-.hero h1 {
-  font-size: clamp(28px, 5vw, 42px);
-  margin-bottom: 12px;
-}
-
-.hero h1 span {
-  color: var(--primary);
-}
-
-.hero p {
-  color: var(--muted);
-  line-height: 1.6;
-  max-width: 650px;
-  margin: auto;
-}
-
-.container {
-  width: min(1100px, 94%);
-  margin: 0 auto 35px;
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 20px;
-}
-
-.sidebar,
-.chat-panel {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  overflow: hidden;
-}
-
-.sidebar {
-  padding: 20px;
-  height: fit-content;
-}
-
-.sidebar h3 {
-  margin-bottom: 15px;
-}
-
-select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: white;
-  color: var(--text);
-  font-size: 14px;
-  outline: none;
-}
-
-.quick-title {
-  margin: 22px 0 10px;
-  font-size: 14px;
-  color: var(--muted);
-  font-weight: 700;
-}
-
-.quick-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.quick-btn {
-  border: 1px solid var(--border);
-  background: #f8fafc;
-  color: var(--text);
-  padding: 11px;
-  border-radius: 10px;
-  cursor: pointer;
-  text-align: left;
-  font-size: 14px;
-  transition: 0.2s;
-}
-
-.quick-btn:hover {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-}
-
-.sidebar-note {
-  margin-top: 20px;
-  padding: 12px;
-  border-radius: 12px;
-  background: #eff6ff;
-  color: #1e40af;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.chat-panel {
-  display: flex;
-  flex-direction: column;
-  min-height: 620px;
-}
-
-.chat-header {
-  padding: 17px 20px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.bot-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #eef2ff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.bot-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-
-.bot-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-
-.chat-header h3 {
-  font-size: 16px;
-  margin-bottom: 4px;
-}
-
-.status {
-  font-size: 12px;
-  color: #16a34a;
-}
-
-.chat-messages {
-  flex: 1;
-  padding: 20px;
-  overflow-y: auto;
-  max-height: 520px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.message {
-  max-width: 90%;
-  padding: 14px 16px;
-  border-radius: 15px;
-  line-height: 1.65;
-  font-size: 14px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.message.bot {
-  background: var(--bot);
-  border: 1px solid var(--border);
-  align-self: flex-start;
-  border-bottom-left-radius: 4px;
-}
-
-.message.user {
-  background: var(--user);
-  align-self: flex-end;
-  border-bottom-right-radius: 4px;
-}
-
-.message strong {
-  color: var(--primary);
-}
-
-.chat-input-area {
-  border-top: 1px solid var(--border);
-  padding: 15px;
-  background: #fbfdff;
-}
-
-.input-row {
-  display: flex;
-  gap: 10px;
-}
-
-#questionInput {
-  flex: 1;
-  min-width: 0;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
-  font-size: 14px;
-  outline: none;
-}
-
-#questionInput:focus {
-  border-color: var(--primary);
-}
-
-.send-btn {
-  border: none;
-  background: var(--primary);
-  color: white;
-  border-radius: 12px;
-  padding: 0 20px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.send-btn:hover {
-  background: var(--primary-dark);
-}
-
-.input-hint {
-  margin-top: 9px;
-  font-size: 11px;
-  color: var(--muted);
-  text-align: center;
-}
-
-.footer {
-  text-align: center;
-  color: var(--muted);
-  padding: 20px;
-  font-size: 13px;
-}
-
-@media (max-width: 800px) {
-  .container {
-    grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    order: 1;
-  }
-
-  .chat-panel {
-    order: 2;
-    min-height: 550px;
-  }
-
-  .chat-messages {
-    max-height: 450px;
-  }
-}
-
-@media (max-width: 480px) {
-  .navbar {
-    padding: 13px 4%;
-  }
-
-  .logo {
-    font-size: 21px;
-  }
-
-  .nav-link {
-    padding: 9px 11px;
-    font-size: 12px;
-  }
-
-  .chat-messages {
-    padding: 13px;
-  }
-
-  .message {
-    max-width: 96%;
-  }
-
-  .send-btn {
-    padding: 0 14px;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.navbar{background:#fff;border-bottom:1px solid var(--border);padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:25px;font-weight:800;color:var(--primary)}
+.nav-link{text-decoration:none;color:var(--text);background:var(--soft);padding:10px 15px;border-radius:10px;font-weight:600;font-size:14px}
+.hero{text-align:center;padding:35px 15px 25px}
+.hero h1{font-size:clamp(28px,5vw,42px);margin-bottom:12px}
+.hero h1 span{color:var(--primary)}
+.hero p{color:var(--muted);line-height:1.6;max-width:720px;margin:auto}
+.container{width:min(1120px,94%);margin:0 auto 35px;display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start}
+.sidebar,.chat-panel{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.sidebar{padding:20px}
+.sidebar h3{margin-bottom:15px}
+.field-label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 7px}
+select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-size:14px;outline:none}
+select:focus,#questionInput:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+.quick-title{margin:22px 0 10px;font-size:14px;color:var(--muted);font-weight:700}
+.quick-buttons{display:flex;flex-direction:column;gap:9px}
+.quick-btn{border:1px solid var(--border);background:#f8fafc;color:var(--text);padding:11px;border-radius:10px;cursor:pointer;text-align:left;font-size:14px;transition:.2s}
+.quick-btn:hover{background:var(--soft);border-color:#bfdbfe}
+.sidebar-note{margin-top:20px;padding:12px;border-radius:12px;background:var(--soft);color:#1e40af;font-size:12px;line-height:1.6}
+.chat-panel{display:flex;flex-direction:column;min-height:650px}
+.chat-header{padding:17px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.bot-avatar{width:44px;height:44px;border-radius:50%;background:#eef2ff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:23px}
+.bot-avatar img{width:100%;height:100%;object-fit:contain;display:block}
+.chat-header h3{font-size:16px;margin-bottom:4px}
+.status{font-size:12px;color:#16a34a}
+.chat-messages{flex:1;padding:20px;overflow-y:auto;max-height:560px;display:flex;flex-direction:column;gap:15px}
+.message{max-width:92%;padding:14px 16px;border-radius:15px;line-height:1.68;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.bot{background:var(--bot);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px}
+.message.user{background:var(--user);align-self:flex-end;border-bottom-right-radius:4px}
+.chat-input-area{border-top:1px solid var(--border);padding:15px;background:#fbfdff}
+.input-row{display:flex;gap:10px}
+#questionInput{flex:1;min-width:0;border:1px solid var(--border);border-radius:12px;padding:14px;font-size:14px;outline:none}
+.send-btn{border:0;background:var(--primary);color:white;border-radius:12px;padding:0 20px;font-weight:700;cursor:pointer}
+.send-btn:hover{background:var(--primary-dark)}
+.input-hint{margin-top:9px;font-size:11px;color:var(--muted);text-align:center}
+.footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+@media(max-width:800px){.container{grid-template-columns:1fr}.sidebar{order:1}.chat-panel{order:2;min-height:560px}.chat-messages{max-height:470px}}
+@media(max-width:480px){.navbar{padding:13px 4%}.logo{font-size:21px}.nav-link{padding:9px 11px;font-size:12px}.chat-messages{padding:13px}.message{max-width:97%}.send-btn{padding:0 14px}}
 </style>
 </head>
-
 <body>
-
 <nav class="navbar">
   <div class="logo">Edufix</div>
-  <a class="nav-link" href="science.html">← Back to Science</a>
+  <a class="nav-link" href="index.html">← Back to Edufix</a>
 </nav>
 
 <section class="hero">
-  <h1>Edufix <span>Study Tutor</span></h1>
-  <p>
-    Your offline Science study helper. Select a chapter and ask
-    questions to revise important Class 10 Science concepts.
-  </p>
+  <h1>Meet <span>Annu</span> — Your Study Assistant</h1>
+  <p>Choose a subject and chapter, then ask questions. Annu works offline using a built-in collection of study explanations, revision points and practice prompts.</p>
 </section>
 
 <main class="container">
-
   <aside class="sidebar">
-    <h3>Choose a Chapter</h3>
-
-    <select id="chapterSelect">
-      <option value="all">All Science Chapters</option>
-      <option value="1">1. Chemical Reactions and Equations</option>
-      <option value="2">2. Acids, Bases and Salts</option>
-      <option value="3">3. Metals and Non-metals</option>
-      <option value="4">4. Carbon and its Compounds</option>
-      <option value="5">5. Life Processes</option>
-      <option value="6">6. Control and Coordination</option>
-      <option value="7">7. How do Organisms Reproduce?</option>
-      <option value="8">8. Heredity</option>
-      <option value="9">9. Light – Reflection and Refraction</option>
-      <option value="10">10. The Human Eye and the Colourful World</option>
-      <option value="11">11. Electricity</option>
-      <option value="12">12. Magnetic Effects of Electric Current</option>
-      <option value="13">13. Our Environment</option>
+    <h3>Personalise your study</h3>
+    <label class="field-label" for="subjectSelect">Choose Subject</label>
+    <select id="subjectSelect">
+      <option value="science">Science</option>
+      <option value="math">Mathematics</option>
+      <option value="sst">Social Science</option>
+      <option value="english">English</option>
+      <option value="hindi">Hindi</option>
+      <option value="it">Information Technology (402)</option>
     </select>
+    <label class="field-label" for="chapterSelect">Choose Chapter / Topic</label>
+    <select id="chapterSelect"><option value="all">All topics</option></select>
 
-    <div class="quick-title">Quick Questions</div>
-
+    <div class="quick-title">Quick Study Tools</div>
     <div class="quick-buttons">
-      <button class="quick-btn" data-question="Explain this chapter in simple language">
-        📘 Explain chapter
-      </button>
-      <button class="quick-btn" data-question="Give me important topics of this chapter">
-        ⭐ Important topics
-      </button>
-      <button class="quick-btn" data-question="Give me a quick revision of this chapter">
-        📝 Quick revision
-      </button>
-      <button class="quick-btn" data-question="Give me important definitions from this chapter">
-        📖 Important definitions
-      </button>
-      <button class="quick-btn" data-question="Give me a practice question">
-        🎯 Practice question
-      </button>
+      <button class="quick-btn" data-action="explain">📘 Explain selected chapter</button>
+      <button class="quick-btn" data-action="topics">⭐ Important topics</button>
+      <button class="quick-btn" data-action="revision">📝 Quick revision</button>
+      <button class="quick-btn" data-action="definitions">📖 Key terms & definitions</button>
+      <button class="quick-btn" data-action="practice">🎯 Practice question</button>
+      <button class="quick-btn" data-action="help">💡 What can you ask?</button>
     </div>
 
     <div class="sidebar-note">
-      <strong>Offline Study Helper</strong><br>
-      This tutor uses prepared educational content and matching logic.
-      It does not connect to a live AI model.
+      <strong>Offline mode</strong><br>
+      No API key or internet connection is used for answers. Annu uses prepared content and keyword matching, so it may not understand every new or differently worded question.
     </div>
   </aside>
 
   <section class="chat-panel">
-
     <div class="chat-header">
-      <div class="bot-avatar">
-  <img src="annu-logo.png.jpg" alt="Annu AI Logo">
-</div>
-      <div>
-        <h3>Edufix Study Assistant</h3>
-        <div class="status">● Offline helper ready</div>
-      </div>
+      <div class="bot-avatar"><img src="annu-logo.png.jpg" alt="Annu AI Logo" onerror="this.style.display='none';this.parentElement.textContent='🤖'"></div>
+      <div><h3>Annu • Edufix Study Assistant</h3><div class="status">● Offline study library ready</div></div>
     </div>
-
     <div class="chat-messages" id="chatMessages">
-      <div class="message bot">
-        Hello! Welcome to Edufix Study Tutor. 👋
-
-        I can help you revise Class 10 Science using prepared explanations.
-
-        Select a chapter from the left and ask me a question.
-
-        Try asking:
-        • Explain this chapter
-        • Important topics
-        • Quick revision
-        • Important definitions
-        • Practice question
-      </div>
+      <div class="message bot">Hello! I’m Annu. 👋.I can help you study Science, Mathematics, Social Science, English, Hindi and IT. Choose a subject. Select a chapter or choose “All topics”. Ask a question or use a Quick Study Tool.......Tip: Ask one clear question at a time for the best answer.</div>
     </div>
-
     <div class="chat-input-area">
       <div class="input-row">
-        <input
-          type="text"
-          id="questionInput"
-          placeholder="Ask your Science question..."
-          autocomplete="off"
-        >
+        <input type="text" id="questionInput" placeholder="Ask Annu a question..." autocomplete="off">
         <button class="send-btn" id="sendButton">Send</button>
       </div>
-      <div class="input-hint">
-        Prepared offline answers • No API key required
-      </div>
+      <div class="input-hint">Prepared offline answers • No API key required</div>
     </div>
-
   </section>
 </main>
-
-<footer class="footer">
-  © 2026 Edufix | Learn • Practise • Improve
-</footer>
+<footer class="footer">© 2026 Edufix | Learn • Practise • Improve</footer>
 
 <script>
-const chapterSelect = document.getElementById("chapterSelect");
-const chatMessages = document.getElementById("chatMessages");
-const questionInput = document.getElementById("questionInput");
-const sendButton = document.getElementById("sendButton");
+const subjectSelect=document.getElementById("subjectSelect");
+const chapterSelect=document.getElementById("chapterSelect");
+const chatMessages=document.getElementById("chatMessages");
+const questionInput=document.getElementById("questionInput");
+const sendButton=document.getElementById("sendButton");
 
-const chapterData = {
-  1: {
-    name: "Chemical Reactions and Equations",
-    explanation: "A chemical reaction is a process in which one or more substances change into new substances. The substances that take part are called reactants, and the new substances formed are called products. A chemical equation represents a reaction using chemical formulae.",
-    topics: "Chemical equations, balancing equations, combination reactions, decomposition reactions, displacement reactions, double displacement reactions, oxidation, reduction and corrosion.",
-    revision: "Remember the law of conservation of mass: atoms are neither created nor destroyed in a chemical reaction. A balanced equation has the same number of atoms of each element on both sides. Oxidation involves gain of oxygen or loss of hydrogen, while reduction involves loss of oxygen or gain of hydrogen.",
-    definitions: "Reactants: substances that take part in a reaction.\nProducts: substances formed in a reaction.\nOxidation: gain of oxygen or loss of hydrogen.\nReduction: loss of oxygen or gain of hydrogen.\nCorrosion: gradual damage of metals due to reaction with air, moisture or other substances.",
-    question: "What is a balanced chemical equation and why is it necessary?"
-  },
-  2: {
-    name: "Acids, Bases and Salts",
-    explanation: "Acids produce hydrogen ions in aqueous solution, while bases produce hydroxide ions in aqueous solution. Indicators help us identify acidic and basic substances. The reaction between an acid and a base is called neutralisation.",
-    topics: "Acids and bases, indicators, pH scale, neutralisation, reactions of acids, salts, common salt, baking soda, washing soda, bleaching powder and plaster of Paris.",
-    revision: "The pH scale generally ranges from 0 to 14. A pH below 7 is acidic, 7 is neutral and above 7 is basic. Acids react with metals to produce salt and hydrogen gas. Acid + base gives salt and water.",
-    definitions: "Acid: a substance that produces H+ ions in aqueous solution.\nBase: a substance that produces OH− ions in aqueous solution.\nIndicator: a substance that changes colour in acidic or basic solutions.\nNeutralisation: reaction between an acid and a base to form salt and water.\npH: a measure of how acidic or basic a solution is.",
-    question: "What happens when an acid reacts with a metal?"
-  },
-  3: {
-    name: "Metals and Non-metals",
-    explanation: "Metals are generally lustrous, malleable, ductile and good conductors of heat and electricity. Non-metals are generally brittle in the solid state and poor conductors. There are exceptions to these general properties.",
-    topics: "Physical properties, chemical properties, reaction with oxygen, water and acids, reactivity series, ionic compounds, extraction of metals, refining and corrosion.",
-    revision: "More reactive metals can displace less reactive metals from their compounds. Ionic compounds are formed by transfer of electrons. Metals low in the reactivity series can often be obtained by reduction of their oxides, while highly reactive metals require electrolytic reduction.",
-    definitions: "Malleability: ability to be beaten into thin sheets.\nDuctility: ability to be drawn into wires.\nMineral: naturally occurring substance containing a metal or its compound.\nOre: mineral from which a metal can be extracted conveniently and profitably.\nAlloy: homogeneous mixture of two or more metals, or a metal and a non-metal.",
-    question: "Why do ionic compounds have high melting points?"
-  },
-  4: {
-    name: "Carbon and its Compounds",
-    explanation: "Carbon forms a large number of compounds because of its tetravalency and ability to form bonds with other carbon atoms. This property is called catenation. Carbon compounds are important in fuels, food, medicines and many materials.",
-    topics: "Covalent bonding, tetravalency, catenation, saturated and unsaturated compounds, homologous series, functional groups, ethanol, ethanoic acid, soaps and detergents.",
-    revision: "Carbon usually forms covalent bonds by sharing electrons. Saturated hydrocarbons contain single carbon-carbon bonds. Unsaturated hydrocarbons contain double or triple bonds. Members of a homologous series have the same functional group and similar chemical properties.",
-    definitions: "Catenation: ability of an element to form bonds with atoms of the same element.\nTetravalency: ability of carbon to form four covalent bonds.\nCovalent bond: bond formed by sharing of electrons.\nHomologous series: family of compounds with the same functional group and a common general formula.",
-    question: "Why does carbon form a large number of compounds?"
-  },
-  5: {
-    name: "Life Processes",
-    explanation: "Life processes are the basic activities performed by living organisms to maintain life. These include nutrition, respiration, transportation and excretion. Organisms need energy and materials for growth, repair and maintenance.",
-    topics: "Nutrition in plants and animals, photosynthesis, human digestive system, respiration, transportation in humans and plants, heart, blood vessels, xylem, phloem and excretion.",
-    revision: "Photosynthesis uses carbon dioxide, water and sunlight to produce glucose and oxygen. Aerobic respiration releases energy using oxygen. The human heart pumps blood through the circulatory system. Kidneys filter blood and help remove wastes.",
-    definitions: "Nutrition: process of obtaining and using food.\nPhotosynthesis: process by which green plants prepare food using sunlight, carbon dioxide and water.\nRespiration: process of releasing energy from food.\nExcretion: removal of metabolic waste from the body.",
-    question: "What is the difference between aerobic and anaerobic respiration?"
-  },
-  6: {
-    name: "Control and Coordination",
-    explanation: "Control and coordination help organisms respond to changes in their surroundings. In animals, the nervous system and hormones coordinate activities. Plants respond to stimuli through growth movements and chemical signals.",
-    topics: "Neuron, nervous system, reflex action, reflex arc, brain, spinal cord, endocrine glands, hormones, plant hormones, tropisms and coordination in plants.",
-    revision: "A neuron is the structural and functional unit of the nervous system. A reflex action is a quick, automatic response to a stimulus. Hormones are chemical messengers released by endocrine glands and transported through blood.",
-    definitions: "Neuron: structural and functional unit of the nervous system.\nReflex action: quick and automatic response to a stimulus.\nHormone: chemical messenger produced by endocrine glands.\nTropism: directional growth response of a plant to a stimulus.",
-    question: "What is a reflex action? Give one example."
-  },
-  7: {
-    name: "How do Organisms Reproduce?",
-    explanation: "Reproduction is the biological process by which organisms produce new individuals of their own kind. It may occur through asexual or sexual reproduction. Reproduction helps maintain the continuity of a species.",
-    topics: "Asexual reproduction, fission, budding, fragmentation, regeneration, vegetative propagation, sexual reproduction, reproductive systems, fertilisation and reproductive health.",
-    revision: "Asexual reproduction involves one parent and usually produces genetically similar offspring. Sexual reproduction involves the formation and fusion of gametes. In flowering plants, pollination transfers pollen grains from anther to stigma.",
-    definitions: "Reproduction: process of producing new individuals.\nFission: asexual reproduction in which an organism divides into two or more individuals.\nBudding: formation of a new individual from a small outgrowth.\nPollination: transfer of pollen grains from anther to stigma.",
-    question: "What is the difference between sexual and asexual reproduction?"
-  },
-  8: {
-    name: "Heredity",
-    explanation: "Heredity is the transmission of traits from parents to offspring. Traits are controlled by genes, which are segments of DNA. Variations arise due to differences in genetic material and can help populations adapt over generations.",
-    topics: "Inherited traits, acquired traits, genes, chromosomes, dominant and recessive traits, Mendel's experiments, monohybrid cross, sex determination and variation.",
-    revision: "A dominant trait can appear in a heterozygous individual, while a recessive trait generally appears when both alleles are recessive. In humans, females usually have XX chromosomes and males usually have XY chromosomes.",
-    definitions: "Heredity: transmission of traits from parents to offspring.\nGene: unit of heredity made of a segment of DNA.\nDominant trait: trait expressed in the presence of a contrasting allele.\nRecessive trait: trait expressed when the dominant allele is absent.\nVariation: differences among individuals of a species.",
-    question: "What is the difference between inherited and acquired traits?"
-  },
-  9: {
-    name: "Light – Reflection and Refraction",
-    explanation: "Reflection is the bouncing back of light from a surface. Refraction is the change in direction of light when it passes from one transparent medium to another due to a change in its speed.",
-    topics: "Spherical mirrors, mirror formula, magnification, image formation, refraction, refractive index, lenses, lens formula, power of a lens and ray diagrams.",
-    revision: "The mirror formula is 1/f = 1/v + 1/u. The lens formula is 1/f = 1/v − 1/u. Magnification for a mirror is m = −v/u, and for a lens it is m = v/u. Use the Cartesian sign convention carefully.",
-    definitions: "Principal axis: straight line passing through the pole and centre of curvature of a spherical mirror.\nFocus: point where parallel rays meet or appear to meet after reflection or refraction.\nRefraction: bending of light when it passes between media.\nPower of lens: reciprocal of focal length in metres, measured in dioptres.",
-    question: "State the laws of reflection of light."
-  },
-  10: {
-    name: "The Human Eye and the Colourful World",
-    explanation: "The human eye forms images on the retina. The eye lens changes its focal length to focus objects at different distances. The colourful world around us is explained by phenomena such as dispersion and scattering of light.",
-    topics: "Human eye, accommodation, near point, far point, defects of vision, myopia, hypermetropia, presbyopia, prism, dispersion, atmospheric refraction and scattering.",
-    revision: "Myopia is corrected using a concave lens. Hypermetropia is corrected using a convex lens. A prism splits white light into its component colours. The sky appears blue due to scattering of shorter wavelengths of light.",
-    definitions: "Accommodation: ability of the eye lens to adjust its focal length.\nMyopia: defect in which distant objects appear blurred.\nHypermetropia: defect in which nearby objects appear blurred.\nDispersion: splitting of white light into its component colours.",
-    question: "How is myopia corrected?"
-  },
-  11: {
-    name: "Electricity",
-    explanation: "Electricity involves the flow of electric charge. Electric current is the rate of flow of charge. Potential difference causes charges to move through a conductor, and resistance opposes the flow of current.",
-    topics: "Electric current, potential difference, circuit diagrams, Ohm's law, resistance, resistivity, series and parallel combinations, heating effect and electric power.",
-    revision: "Ohm's law: V = IR. Resistance in series is R = R1 + R2 + R3. For parallel combination, 1/R = 1/R1 + 1/R2 + 1/R3. Electric power is P = VI = I²R = V²/R.",
-    definitions: "Electric current: rate of flow of electric charge.\nPotential difference: work done per unit charge.\nResistance: opposition offered to the flow of current.\nOhm's law: current through a conductor is directly proportional to potential difference at constant temperature.",
-    question: "State Ohm's law and write its mathematical expression."
-  },
-  12: {
-    name: "Magnetic Effects of Electric Current",
-    explanation: "An electric current produces a magnetic field around a conductor. The magnetic field can be represented by field lines. Electric motors use the magnetic effect of current to convert electrical energy into mechanical energy.",
-    topics: "Magnetic field, field lines, field around a straight conductor, circular loop, solenoid, electromagnet, force on a current-carrying conductor, Fleming's left-hand rule, motor, induction and generator.",
-    revision: "Magnetic field lines outside a magnet go from north pole to south pole. Fleming's left-hand rule gives the direction of force on a current-carrying conductor in a magnetic field. An electric generator converts mechanical energy into electrical energy.",
-    definitions: "Magnetic field: region around a magnet or current-carrying conductor where magnetic force can be experienced.\nSolenoid: coil of many circular turns of insulated wire.\nElectromagnetic induction: production of induced current due to changing magnetic field.\nFuse: safety device that melts when excessive current flows.",
-    question: "What is the principle of an electric motor?"
-  },
-  13: {
-    name: "Our Environment",
-    explanation: "The environment includes living organisms and their surroundings. Organisms interact with each other and with non-living components. Food chains and food webs show the transfer of energy between organisms in an ecosystem.",
-    topics: "Ecosystem, producers, consumers, decomposers, food chains, food webs, trophic levels, energy transfer, biological magnification, ozone layer and waste management.",
-    revision: "Only a small fraction of energy is transferred from one trophic level to the next. Decomposers break down dead organisms and return nutrients to the environment. Non-biodegradable substances may accumulate in food chains.",
-    definitions: "Ecosystem: system formed by living organisms and their physical environment.\nFood chain: sequence showing transfer of food and energy between organisms.\nTrophic level: position of an organism in a food chain.\nBiodegradable: substance that can be broken down by microorganisms.\nBiological magnification: increase in concentration of certain harmful substances at higher trophic levels.",
-    question: "What is biological magnification?"
-  }
+/* Built-in learning library. Content is concise starter material and can be expanded chapter by chapter. */
+const library={
+science:[
+{n:"Chemical Reactions and Equations",e:"A chemical reaction changes reactants into new substances called products. A chemical equation represents the reaction using symbols and formulae. A balanced equation has an equal number of atoms of each element on both sides, following the law of conservation of mass.",t:"Writing and balancing equations; combination, decomposition, displacement and double displacement reactions; oxidation and reduction; corrosion; rancidity.",r:"Balance equations by changing coefficients, not subscripts. Combination: two or more reactants form one product. Decomposition: one compound breaks down. Displacement: a more reactive element displaces a less reactive one. Oxidation is gain of oxygen or loss of hydrogen; reduction is loss of oxygen or gain of hydrogen.",d:"Reactants: substances that take part in a reaction.\nProducts: substances formed in a reaction.\nCorrosion: gradual damage of a metal due to its surroundings.\nRancidity: oxidation of fats and oils that changes their smell or taste.",q:"Why must a chemical equation be balanced?"},
+{n:"Acids, Bases and Salts",e:"Acids produce H⁺ ions in aqueous solution and bases produce OH⁻ ions in aqueous solution. Indicators help identify acidic and basic solutions. Neutralisation is the reaction of an acid with a base to form salt and water.",t:"Indicators; reactions of acids and bases; pH scale; importance of pH; common salt; baking soda; washing soda; bleaching powder; plaster of Paris.",r:"pH below 7 is acidic, 7 is neutral and above 7 is basic. Acid + metal may produce salt and hydrogen. Acid + base produces salt and water. Learn the preparation, formula and uses of the important salts in the chapter.",d:"Indicator: substance that shows a colour change in acidic or basic medium.\nNeutralisation: reaction between an acid and a base to form salt and water.\npH: scale used to express how acidic or basic a solution is.",q:"What happens when an acid reacts with a metal?"},
+{n:"Metals and Non-metals",e:"Metals are generally lustrous, malleable, ductile and good conductors. Non-metals are generally brittle in solid form and poor conductors, though there are exceptions. Metals and non-metals show different chemical behaviour because of their tendency to lose or gain electrons.",t:"Physical properties; reactions with oxygen, water and acids; reactivity series; ionic compounds; extraction of metals; refining; corrosion and prevention.",r:"A more reactive metal can displace a less reactive metal from its salt solution. Ionic compounds are formed by transfer of electrons and generally have high melting points. The method of extraction depends on the metal's position in the reactivity series.",d:"Malleability: ability to be beaten into sheets.\nDuctility: ability to be drawn into wires.\nOre: mineral from which a metal can be extracted conveniently and profitably.\nAlloy: homogeneous mixture of a metal with other element(s).",q:"Why do ionic compounds generally have high melting points?"},
+{n:"Carbon and its Compounds",e:"Carbon forms many compounds because it is tetravalent and shows catenation. It usually forms covalent bonds by sharing electrons. Carbon compounds are important in fuels, food, medicines and many everyday materials.",t:"Covalent bonds; tetravalency; catenation; saturated and unsaturated compounds; homologous series; functional groups; ethanol; ethanoic acid; soaps and detergents.",r:"Saturated hydrocarbons contain only single carbon-carbon bonds. Unsaturated hydrocarbons contain double or triple bonds. Members of a homologous series have the same functional group and a common general formula. Soap molecules form micelles to help remove oily dirt.",d:"Catenation: ability of an element to form bonds with atoms of the same element.\nTetravalency: ability of carbon to form four covalent bonds.\nCovalent bond: bond formed by sharing electrons.\nHomologous series: family of compounds with the same functional group and similar chemical properties.",q:"Why does carbon form a large number of compounds?"},
+{n:"Life Processes",e:"Life processes are activities that maintain life. The major processes studied here are nutrition, respiration, transportation and excretion. Organisms need energy and materials for growth, repair and maintenance.",t:"Autotrophic and heterotrophic nutrition; photosynthesis; human digestion; respiration; transportation in humans and plants; heart; blood vessels; xylem; phloem; excretion and nephron.",r:"Photosynthesis uses carbon dioxide and water in the presence of sunlight and chlorophyll to form carbohydrates and oxygen. Aerobic respiration uses oxygen. The heart pumps blood; xylem transports water and minerals, while phloem transports food. Kidneys filter blood.",d:"Nutrition: obtaining and using food.\nPhotosynthesis: process by which green plants prepare food using light energy.\nRespiration: process of releasing energy from food.\nExcretion: removal of metabolic wastes.",q:"Differentiate between aerobic and anaerobic respiration."},
+{n:"Control and Coordination",e:"Control and coordination help organisms respond to stimuli. Animals use the nervous system and hormones. Plants coordinate responses through chemical substances and growth movements.",t:"Neuron; nervous system; reflex action and reflex arc; brain; spinal cord; endocrine glands; hormones; plant hormones; tropic movements.",r:"A neuron carries nerve impulses. Reflex actions are quick and automatic. Hormones are chemical messengers transported to target organs. Phototropism is growth in response to light; geotropism is growth in response to gravity.",d:"Neuron: structural and functional unit of the nervous system.\nReflex action: quick, automatic response to a stimulus.\nHormone: chemical messenger produced by endocrine glands.\nTropism: directional growth response of a plant to a stimulus.",q:"What is a reflex arc?"},
+{n:"How do Organisms Reproduce?",e:"Reproduction is the process by which organisms produce new individuals of their own kind. It may be asexual or sexual. Reproduction ensures continuity of a species.",t:"Fission; budding; fragmentation; regeneration; vegetative propagation; spore formation; sexual reproduction; reproductive systems; fertilisation; pollination; reproductive health.",r:"Asexual reproduction generally involves one parent and no fusion of gametes. Sexual reproduction involves formation and fusion of male and female gametes. Pollination is transfer of pollen from anther to stigma; fertilisation is fusion of gametes.",d:"Reproduction: production of new individuals.\nBudding: formation of a new individual as an outgrowth.\nPollination: transfer of pollen grains from anther to stigma.\nFertilisation: fusion of male and female gametes.",q:"State two differences between sexual and asexual reproduction."},
+{n:"Heredity",e:"Heredity is the transmission of traits from parents to offspring. Genes are segments of DNA that influence inherited traits. Variations are differences among individuals and arise through genetic processes.",t:"Inherited and acquired traits; genes; chromosomes; dominant and recessive traits; Mendel's monohybrid cross; sex determination; variation.",r:"A dominant allele can express itself in a heterozygous condition. A recessive trait is expressed when no dominant allele is present. In humans, the usual sex chromosome combinations are XX in females and XY in males.",d:"Heredity: transmission of traits from parents to offspring.\nGene: segment of DNA that carries hereditary information.\nDominant trait: trait expressed in the presence of a contrasting allele.\nVariation: differences among individuals of a species.",q:"Differentiate between inherited and acquired traits."},
+{n:"Light – Reflection and Refraction",e:"Reflection is the bouncing back of light from a surface. Refraction is the change in direction of light when it passes from one transparent medium to another because its speed changes.",t:"Spherical mirrors; image formation; mirror formula; magnification; refraction; refractive index; lenses; lens formula; power of a lens; ray diagrams.",r:"Mirror formula: 1/f = 1/v + 1/u. Lens formula: 1/f = 1/v − 1/u. Mirror magnification: m = −v/u. Lens magnification: m = v/u. Apply the Cartesian sign convention carefully and write units.",d:"Principal axis: line passing through the pole and centre of curvature of a spherical mirror.\nFocus: point where parallel rays meet or appear to meet.\nRefraction: change in direction of light between media.\nPower of lens: reciprocal of focal length in metres; unit is dioptre.",q:"State the two laws of reflection."},
+{n:"The Human Eye and the Colourful World",e:"The human eye forms an image on the retina. The eye lens changes its focal length to focus on objects at different distances. Dispersion and scattering explain several colourful effects in nature.",t:"Human eye; accommodation; near and far points; myopia; hypermetropia; presbyopia; prism; dispersion; atmospheric refraction; scattering.",r:"Myopia is corrected using a concave lens. Hypermetropia is corrected using a convex lens. A prism disperses white light into its component colours. The sky appears blue mainly because shorter wavelengths are scattered more strongly.",d:"Accommodation: ability of the eye lens to adjust its focal length.\nMyopia: defect in which distant objects appear blurred.\nHypermetropia: defect in which nearby objects appear blurred.\nDispersion: splitting of white light into its component colours.",q:"How is myopia corrected?"},
+{n:"Electricity",e:"Electric current is the rate of flow of electric charge. Potential difference is the work done per unit charge. Resistance is the opposition offered to current by a conductor.",t:"Current; potential difference; circuit diagrams; Ohm's law; resistance; resistivity; series and parallel combinations; heating effect; electric power.",r:"I = Q/t. Ohm's law: V = IR. Series: R = R₁ + R₂ + R₃. Parallel: 1/R = 1/R₁ + 1/R₂ + 1/R₃. Power: P = VI = I²R = V²/R. Check units and show substitutions in numericals.",d:"Electric current: rate of flow of charge; SI unit ampere.\nPotential difference: work done per unit charge; SI unit volt.\nResistance: opposition to flow of current; SI unit ohm.\nOhm's law: at constant temperature, current is directly proportional to potential difference.",q:"State Ohm's law and write its mathematical expression."},
+{n:"Magnetic Effects of Electric Current",e:"An electric current produces a magnetic field around a conductor. Magnetic field lines represent the field. Electric motors use the magnetic effect of current to convert electrical energy into mechanical energy.",t:"Magnetic field and field lines; field around a straight conductor and a coil; solenoid; electromagnet; force on a current-carrying conductor; Fleming's left-hand rule; motor; induction; generator; domestic circuits.",r:"Outside a magnet, field lines go from north to south. A solenoid produces a field similar to a bar magnet. Fleming's left-hand rule gives the direction of force. A generator converts mechanical energy into electrical energy.",d:"Magnetic field: region where magnetic force can be experienced.\nSolenoid: coil of many circular turns of insulated wire.\nElectromagnetic induction: production of induced current due to a changing magnetic field.\nFuse: safety device that breaks a circuit when excessive current flows.",q:"State the principle of an electric motor."},
+{n:"Our Environment",e:"An ecosystem includes living organisms and their physical surroundings. Food chains show how energy passes from one organism to another. Decomposers break down dead matter and recycle nutrients.",t:"Ecosystem; producers; consumers; decomposers; food chains and food webs; trophic levels; energy transfer; biological magnification; ozone layer; waste management.",r:"Producers form the first trophic level. Only a small fraction of energy passes to the next trophic level. Non-biodegradable chemicals may accumulate along food chains. Decomposers recycle nutrients.",d:"Ecosystem: interaction of living organisms with their physical environment.\nFood chain: sequence showing transfer of food and energy.\nTrophic level: position in a food chain.\nBiological magnification: increase in concentration of certain harmful substances at higher trophic levels.",q:"What is biological magnification?"}
+],
+math:[
+{n:"Real Numbers",e:"Real numbers include rational and irrational numbers. The Fundamental Theorem of Arithmetic states that every composite number can be expressed as a product of primes, uniquely apart from the order of factors.",t:"Euclid's division algorithm; HCF and LCM; prime factorisation; irrational numbers; decimal expansions of rational numbers.",r:"For two positive integers a and b: a = bq + r, where 0 ≤ r < b. For two positive integers, HCF × LCM = product of the numbers. A rational number has a terminating decimal or a non-terminating recurring decimal.",d:"Rational number: number expressible as p/q where p and q are integers and q ≠ 0.\nIrrational number: number with a non-terminating, non-recurring decimal expansion.\nCo-prime numbers: pair of numbers whose HCF is 1.",q:"Find the HCF of 96 and 404 using Euclid's division algorithm."},
+{n:"Polynomials",e:"A polynomial in one variable is an algebraic expression whose powers of the variable are non-negative integers. Its zeroes are the values of the variable for which the polynomial becomes zero.",t:"Degree; zeroes of a polynomial; geometrical meaning of zeroes; relationship between zeroes and coefficients; division algorithm.",r:"For ax² + bx + c, if zeroes are α and β, then α + β = −b/a and αβ = c/a. For a linear polynomial ax + b, the zero is −b/a.",d:"Polynomial: algebraic expression with non-negative integer powers of variables.\nZero of a polynomial: value of the variable for which the polynomial equals zero.\nDegree: highest power of the variable with a non-zero coefficient.",q:"If α and β are zeroes of x² − 5x + 6, find their sum and product."},
+{n:"Pair of Linear Equations in Two Variables",e:"A pair of linear equations represents two straight lines. Their solution is the point where the lines intersect. A pair may have one solution, no solution or infinitely many solutions.",t:"Graphical method; substitution; elimination; cross-multiplication; consistency; word problems.",r:"For a₁x+b₁y+c₁=0 and a₂x+b₂y+c₂=0: unique solution if a₁/a₂ ≠ b₁/b₂; no solution if a₁/a₂ = b₁/b₂ ≠ c₁/c₂; infinitely many if all three ratios are equal.",d:"Consistent pair: pair having at least one solution.\nInconsistent pair: pair having no solution.\nDependent equations: equations representing the same line.",q:"Solve: x + y = 7 and x − y = 1."},
+{n:"Quadratic Equations",e:"A quadratic equation in one variable has the form ax² + bx + c = 0, where a ≠ 0. Its roots can be found by factorisation, completing the square or the quadratic formula.",t:"Standard form; factorisation; quadratic formula; discriminant; nature of roots; word problems.",r:"Quadratic formula: x = [−b ± √(b²−4ac)]/(2a). Discriminant D = b²−4ac. D>0 gives two distinct real roots; D=0 gives equal real roots; D<0 gives no real roots.",d:"Quadratic equation: equation of degree two in one variable.\nDiscriminant: expression b²−4ac that determines the nature of roots.",q:"Solve x² − 5x + 6 = 0 by factorisation."},
+{n:"Arithmetic Progressions",e:"An arithmetic progression is a sequence in which the difference between consecutive terms is constant. This constant is called the common difference.",t:"Common difference; nth term; sum of first n terms; word problems.",r:"nth term: aₙ = a + (n−1)d. Sum: Sₙ = n/2[2a+(n−1)d] or n/2(a+l), where a is first term, d common difference and l last term.",d:"Arithmetic progression: sequence with a constant difference between consecutive terms.\nCommon difference: difference between any term and its preceding term.",q:"Find the 20th term of the AP 3, 7, 11, 15, ..."},
+{n:"Triangles",e:"Triangles are similar when their corresponding angles are equal and corresponding sides are proportional. Similarity criteria help establish relationships between their sides.",t:"Basic Proportionality Theorem; converse; similarity criteria AA, SSS and SAS; areas of similar triangles; Pythagoras theorem and converse.",r:"If two triangles are similar, their corresponding sides are proportional and the ratio of their areas equals the square of the ratio of corresponding sides. Use a clear labelled diagram in geometry proofs.",d:"Similar triangles: triangles with equal corresponding angles and proportional corresponding sides.\nBasic Proportionality Theorem: a line parallel to one side of a triangle divides the other two sides in the same ratio.",q:"State the Basic Proportionality Theorem."},
+{n:"Coordinate Geometry",e:"Coordinate geometry uses ordered pairs to locate points on a plane and algebraic formulae to calculate distances, midpoints and areas.",t:"Distance formula; section formula; midpoint; area of a triangle; applications.",r:"Distance between (x₁,y₁) and (x₂,y₂): √[(x₂−x₁)²+(y₂−y₁)²]. Midpoint: ((x₁+x₂)/2,(y₁+y₂)/2). Write coordinates carefully before substitution.",d:"Coordinates: ordered pair (x,y) locating a point in a plane.\nAbscissa: x-coordinate.\nOrdinate: y-coordinate.",q:"Find the distance between points (2,3) and (6,6)."},
+{n:"Introduction to Trigonometry",e:"Trigonometry studies relationships between angles and sides of right-angled triangles. The trigonometric ratios of an acute angle are defined using the opposite, adjacent and hypotenuse sides.",t:"sin, cos and tan; cosec, sec and cot; standard angle values; complementary angles; trigonometric identities.",r:"sin θ = perpendicular/hypotenuse; cos θ = base/hypotenuse; tan θ = perpendicular/base. Identity: sin²θ + cos²θ = 1. Also 1 + tan²θ = sec²θ and 1 + cot²θ = cosec²θ.",d:"Hypotenuse: side opposite the right angle.\nTrigonometric ratio: ratio of two sides of a right-angled triangle with respect to an acute angle.",q:"Write the values of sin 30°, cos 60° and tan 45°."},
+{n:"Some Applications of Trigonometry",e:"Trigonometry can be used to calculate heights and distances that are difficult to measure directly. Problems often involve angles of elevation and depression.",t:"Line of sight; angle of elevation; angle of depression; height and distance problems; labelled diagrams.",r:"Draw a right-angled triangle, mark the known angle and sides, choose sin, cos or tan, then substitute. Angle of elevation is measured upward from the horizontal; angle of depression is measured downward.",d:"Line of sight: line from the observer's eye to the object.\nAngle of elevation: angle between horizontal and line of sight when looking upward.\nAngle of depression: angle between horizontal and line of sight when looking downward.",q:"Which trigonometric ratio would relate height and horizontal distance when the angle is known?"},
+{n:"Circles",e:"A tangent to a circle touches it at exactly one point. The radius drawn to the point of contact is perpendicular to the tangent.",t:"Tangent to a circle; number of tangents; tangent-radius theorem; lengths of tangents from an external point.",r:"The tangent at any point of a circle is perpendicular to the radius through the point of contact. Tangents drawn from an external point to a circle are equal in length.",d:"Tangent: line that touches a circle at exactly one point.\nPoint of contact: point where a tangent touches the circle.",q:"State the theorem about tangents drawn from an external point."},
+{n:"Areas Related to Circles",e:"This chapter applies circle formulae to calculate circumference, area and areas of sectors and segments.",t:"Circumference; area of circle; sector; arc length; segment; combinations of plane figures.",r:"Circumference = 2πr. Area = πr². Sector area = (θ/360°)πr². Arc length = (θ/360°)2πr. Keep units consistent and use the value of π instructed in the question.",d:"Sector: region bounded by two radii and the included arc.\nSegment: region bounded by a chord and its corresponding arc.",q:"Find the area of a circle of radius 7 cm using π = 22/7."},
+{n:"Surface Areas and Volumes",e:"Surface area measures the outer covering of a solid, while volume measures the space occupied by it. Composite solids are solved by adding or subtracting appropriate parts.",t:"Cube; cuboid; cylinder; cone; sphere; hemisphere; frustum where included; combination of solids; conversion of units.",r:"Write the correct formula before substituting. Surface area is in square units and volume in cubic units. For a combined solid, identify exposed surfaces only and avoid counting joined surfaces.",d:"Curved surface area: area of the curved outer surface.\nTotal surface area: area of all outer surfaces.\nVolume: space occupied by a solid.",q:"Write the curved surface area and volume formulae of a cylinder."},
+{n:"Statistics",e:"Statistics deals with collection, organisation, presentation and interpretation of data. Grouped data can be analysed using mean, median and mode.",t:"Class intervals; class marks; mean by direct, assumed mean and step-deviation methods; median; mode; cumulative frequency; ogives.",r:"Mean = Σfᵢxᵢ/Σfᵢ. For median, identify the median class using N/2. For mode, identify the modal class. Carefully make cumulative frequency tables and substitute values into the correct formula.",d:"Class mark: midpoint of a class interval.\nCumulative frequency: running total of frequencies.\nModal class: class interval with the highest frequency.\nMedian class: class interval containing the N/2th observation.",q:"What is a class mark and how is it calculated?"},
+{n:"Probability",e:"Theoretical probability of an event is the ratio of the number of favourable outcomes to the total number of equally likely outcomes.",t:"Random experiment; outcomes; sample space; event; probability; complementary events.",r:"P(E) = number of favourable outcomes / total equally likely outcomes. Probability lies between 0 and 1. P(not E) = 1 − P(E).",d:"Experiment: process that produces an outcome.\nSample space: set of all possible outcomes.\nEvent: collection of one or more outcomes.",q:"A fair die is thrown once. Find the probability of getting an even number."}
+],
+sst:[
+{n:"The Rise of Nationalism in Europe",e:"Nationalism in Europe developed through political, cultural and social changes. The French Revolution spread ideas of citizenship and nationhood. Unification movements later reshaped Italy and Germany.",t:"French Revolution; liberal nationalism; conservatism; unification of Germany and Italy; visualising the nation; Balkan nationalism.",r:"Remember the role of the French Revolution, the Congress of Vienna, Giuseppe Mazzini, Cavour, Garibaldi and Otto von Bismarck. Distinguish liberalism from conservatism.",d:"Nationalism: feeling of shared identity and belonging to a nation.\nLiberalism: political idea emphasising individual freedom and equality before law.\nConservatism: belief in preserving traditional institutions.",q:"Explain any three measures introduced by French revolutionaries to create a sense of collective identity."},
+{n:"Nationalism in India",e:"Indian nationalism grew through anti-colonial movements. The First World War, the Rowlatt Act, Jallianwala Bagh and the Non-Cooperation and Civil Disobedience Movements shaped mass participation.",t:"First World War; Satyagraha; Rowlatt Act; Jallianwala Bagh; Non-Cooperation; Civil Disobedience; Salt March; different social groups; sense of collective belonging.",r:"Prepare causes, programme, withdrawal and effects of major movements. Explain why different social groups joined with different expectations. Remember the Salt March began in 1930.",d:"Satyagraha: method of non-violent resistance based on truth.\nBoycott: refusal to buy or use particular goods or services.\nCivil disobedience: deliberate, non-violent refusal to obey unjust laws.",q:"Why did Mahatma Gandhi choose salt as a symbol for the Civil Disobedience Movement?"},
+{n:"The Making of a Global World",e:"The global world developed through trade, migration, movement of capital, technology and ideas. Colonialism and industrialisation created unequal relationships between regions.",t:"Pre-modern trade; Silk Routes; food travels; conquest and disease; nineteenth-century world economy; indentured labour; Great Depression; post-war reconstruction.",r:"Organise the chapter chronologically. Explain how technology, trade and migration connected the world, and how colonial rule shaped global economic relationships.",d:"Globalisation: growing connection and interdependence among countries.\nIndentured labour: labour under a contract for a specified period.\nTariff: tax on imported or exported goods.",q:"How did the Silk Routes link distant parts of the world?"},
+{n:"The Age of Industrialisation",e:"Industrialisation transformed production, labour and markets. Factories expanded, but hand production and small workshops continued alongside mechanised industry.",t:"Proto-industrialisation; factories; hand labour and steam power; industrial growth; industrialisation in colonies; advertisements and markets.",r:"Do not assume factories immediately replaced hand production. Explain why industrialists used hand labour in some situations and how advertisements shaped demand.",d:"Proto-industrialisation: phase of industrial production before the establishment of factories.\nIndustrialisation: growth of machine-based production and industry.",q:"What was proto-industrialisation?"},
+{n:"Print Culture and the Modern World",e:"The spread of printing changed the circulation of knowledge and ideas. Print encouraged debate, reading and reform movements, while authorities sometimes tried to control printed material.",t:"Early print in East Asia; Gutenberg; print revolution; reading mania; religious debates; print in India; reform and censorship.",r:"Trace the development of printing from East Asia to Europe and India. Explain effects on religion, reform, public debate and nationalism.",d:"Print revolution: major transformation in the production and circulation of printed material.\nCensorship: control or suppression of information considered objectionable by an authority.",q:"How did print culture help create conditions for public debate?"},
+{n:"Resources and Development",e:"Resources are materials and features that satisfy human needs and are technologically accessible, economically feasible and culturally acceptable. Planning helps use resources sustainably.",t:"Types of resources; resource planning; sustainable development; land resources; land degradation; soil types; soil erosion and conservation.",r:"Classify resources by origin, exhaustibility, ownership and status of development. Learn soil characteristics and conservation methods. Explain why resource planning is important in India.",d:"Resource: anything available in the environment that can satisfy human needs when technologically accessible, economically feasible and culturally acceptable.\nSustainable development: development that meets present needs without compromising future generations.",q:"Why is resource planning essential in India?"},
+{n:"Forest and Wildlife Resources",e:"Biodiversity is important for ecological balance and human well-being. Forest and wildlife conservation involves protecting habitats, species and community participation.",t:"Biodiversity; categories of species; causes of depletion; conservation; Project Tiger; reserved and protected forests; community conservation.",r:"Explain habitat loss, hunting, environmental changes and development projects as pressures on biodiversity. Include community-based examples when answering conservation questions.",d:"Biodiversity: variety of living organisms in an area.\nEndemic species: species naturally found in a particular geographical area and nowhere else.\nConservation: protection and careful management of natural resources.",q:"Why is biodiversity important for human life?"},
+{n:"Water Resources",e:"Water is a renewable resource but usable freshwater is limited and unevenly distributed. Multipurpose river projects and rainwater harvesting are ways of managing water, though large dams can create social and environmental concerns.",t:"Water scarcity; multipurpose projects; advantages and disadvantages of dams; rainwater harvesting; traditional methods; rooftop harvesting.",r:"Water scarcity can result from overuse, unequal access, population growth and changing demand. Explain both benefits and problems of dams. Learn traditional rainwater harvesting practices and rooftop systems.",d:"Water scarcity: shortage of sufficient usable water.\nRainwater harvesting: collecting and storing rainwater for future use or groundwater recharge.\nMultipurpose project: project designed to serve several purposes such as irrigation, power generation and flood control.",q:"Explain any three benefits of rainwater harvesting."},
+{n:"Agriculture",e:"Agriculture is a primary activity and an important source of livelihood. Farming patterns vary with climate, soil, relief, technology and socio-economic conditions.",t:"Types of farming; cropping seasons; major crops; technological and institutional reforms; contribution of agriculture; food security.",r:"Learn the conditions required for rice, wheat, millets, pulses, sugarcane, tea, coffee, cotton and jute. Distinguish Kharif, Rabi and Zaid crops. Connect farming patterns with climate and soil.",d:"Kharif crops: crops sown with the onset of the monsoon and harvested in autumn.\nRabi crops: crops sown in winter and harvested in spring.\nZaid crops: short-season crops grown between Rabi and Kharif seasons.",q:"Differentiate between Rabi and Kharif crops with examples."},
+{n:"Minerals and Energy Resources",e:"Minerals are naturally occurring substances with a definite chemical composition. Energy resources may be conventional or non-conventional, renewable or non-renewable.",t:"Occurrence of minerals; ferrous and non-ferrous minerals; non-metallic minerals; conservation; conventional and non-conventional energy; energy conservation.",r:"Learn major uses and distribution of iron ore, manganese, bauxite, copper and mica as required by the textbook. Explain why minerals and energy resources need careful conservation.",d:"Mineral: naturally occurring substance with a definite chemical composition.\nFerrous minerals: minerals containing iron.\nConventional energy: traditionally used sources such as coal, petroleum and natural gas.",q:"Why is it necessary to conserve minerals?"},
+{n:"Manufacturing Industries",e:"Manufacturing converts raw materials into more valuable finished products. Industries contribute to employment and economic development but can also cause pollution.",t:"Importance of manufacturing; industrial location; agro-based and mineral-based industries; industrial pollution; environmental degradation; control measures.",r:"Explain factors affecting industrial location: raw materials, labour, capital, power, market and transport. Link industries with air, water, land and noise pollution and their control.",d:"Manufacturing: production of goods in large quantities after processing raw materials.\nAgglomeration economies: benefits industries get by locating near one another.",q:"Why is manufacturing considered the backbone of economic development?"},
+{n:"Lifelines of National Economy",e:"Transport, communication and trade connect people, markets and regions. Roads, railways, pipelines, waterways, airways and communication networks support the national economy.",t:"Roadways; railways; pipelines; waterways; airways; communication; international trade; tourism as a trade.",r:"Compare modes of transport by suitability, cost and reach. Explain the importance of communication and international trade in connecting the country with the world.",d:"Infrastructure: basic facilities and systems needed for economic activity.\nInternational trade: exchange of goods and services between countries.",q:"Why are transport and communication called the lifelines of a national economy?"},
+{n:"Power Sharing",e:"Power sharing distributes power among different organs, levels and social groups. It reduces the possibility of conflict and is a key feature of democratic government.",t:"Belgium and Sri Lanka; majoritarianism; accommodation; forms of power sharing; prudential and moral reasons.",r:"Compare Belgium's accommodation with Sri Lanka's majoritarian policies. Learn horizontal, vertical, social-group and party-based power sharing.",d:"Majoritarianism: belief that the majority community should rule in ways that disregard minority interests.\nHorizontal distribution: power shared among organs of government at the same level.",q:"Give two prudential reasons for power sharing."},
+{n:"Federalism",e:"Federalism is a system in which power is divided between a central authority and constituent units. The Constitution defines the powers of different levels of government.",t:"Features of federalism; Union, State and Concurrent Lists; holding together and coming together federations; linguistic states; language policy; decentralisation.",r:"Explain the constitutional division of powers and the role of courts. Learn how linguistic states and language policy strengthened unity. Panchayats and municipalities are part of decentralisation.",d:"Federalism: system of government in which power is divided between different levels.\nDecentralisation: transfer of power from central and state governments to local governments.",q:"Explain any five key features of federalism."},
+{n:"Gender, Religion and Caste",e:"Social differences influence politics. Democracy should ensure equal rights and representation and prevent discrimination based on gender, religion or caste.",t:"Gender division; sexual division of labour; feminist movements; communalism; secular state; caste inequalities; caste in politics.",r:"Distinguish social divisions from political divisions. Explain how communalism can affect politics and why a secular state is important. Caste can influence politics, but politics can also reshape caste relations.",d:"Communalism: belief that religion is the principal basis of social community and political identity.\nSecular state: state that does not establish an official religion and treats religions equally under law.\nFeminist movement: movement seeking equality for women.",q:"What is communalism? Explain one way it can influence politics."},
+{n:"Political Parties",e:"Political parties are organised groups that seek to gain political power through elections and influence government policies. They perform several important functions in a democracy.",t:"Functions; necessity; party systems; national and state parties; challenges; reforms; role of opposition.",r:"Learn functions such as contesting elections, forming government, making laws, shaping public opinion and acting as opposition. Discuss challenges and reforms with examples.",d:"Political party: group of people who come together to contest elections and hold power in government.\nPartisan: strongly committed to a party or group.",q:"Explain any five functions of political parties."},
+{n:"Outcomes of Democracy",e:"Democracy is evaluated by its ability to produce accountable, responsive and legitimate government, promote development, reduce inequality and accommodate social diversity.",t:"Accountable government; responsive government; economic growth; inequality; social diversity; dignity and freedom.",r:"Democracy may not guarantee quick decisions or eliminate inequality, but it provides procedures for accountability, public participation and peaceful conflict resolution.",d:"Accountability: obligation of those in power to explain and justify their actions.\nLegitimacy: acceptance of a government's right to rule.",q:"How does democracy produce an accountable government?"},
+{n:"Development",e:"Different people can have different development goals. Income is important, but people also value security, equality, freedom, respect and a healthy environment.",t:"Development goals; income and other criteria; national development; per capita income; public facilities; sustainability.",r:"Average income is total income divided by total population. It does not show how income is distributed. Public facilities and sustainability are also important measures of development.",d:"Per capita income: average income calculated by dividing total income by population.\nPublic facilities: services such as schools, healthcare, sanitation and safe drinking water.",q:"Why is average income not a sufficient measure of development?"},
+{n:"Sectors of the Indian Economy",e:"Economic activities are grouped into primary, secondary and tertiary sectors. They can also be classified as organised or unorganised and public or private sectors.",t:"Primary, secondary and tertiary sectors; GDP; employment; underemployment; organised and unorganised sectors; public and private sectors; MGNREGA.",r:"Primary sector uses natural resources; secondary sector manufactures; tertiary sector provides services. Compare each sector's share in employment and GDP. Understand disguised unemployment.",d:"GDP: value of all final goods and services produced within a country during a given period.\nDisguised unemployment: situation where more people are working than required and some workers add little or no extra output.",q:"Why is the tertiary sector becoming important in India?"},
+{n:"Money and Credit",e:"Money acts as a medium of exchange and removes the need for double coincidence of wants. Credit can support economic activity, but its effects depend on terms and conditions.",t:"Barter; money; modern forms of money; banks; deposits; loans; formal and informal credit; Self-Help Groups.",r:"Banks accept deposits and provide loans. Formal credit is supervised by the Reserve Bank of India. Compare interest rates, collateral and accessibility of formal and informal sources. Explain SHGs.",d:"Double coincidence of wants: situation where each party wants what the other has.\nCollateral: asset used as a guarantee against a loan.\nCredit: an agreement in which a lender supplies money or goods and the borrower repays later.",q:"How does money solve the problem of double coincidence of wants?"},
+{n:"Globalisation and the Indian Economy",e:"Globalisation is the process of rapid integration or interconnection between countries through trade, investment, technology and movement of information.",t:"Production across countries; multinational corporations; foreign trade; foreign investment; liberalisation; WTO; impact of globalisation; fair globalisation.",r:"MNCs set up or control production in more than one country. Foreign trade connects markets. Explain both benefits and challenges of globalisation and the role of technology and liberalisation.",d:"MNC: company that owns or controls production in more than one country.\nForeign investment: investment made by a company or individual in another country.\nLiberalisation: removal or reduction of government restrictions on economic activity.",q:"Explain two ways in which multinational corporations spread production across countries."}
+],
+english:[
+{n:"Reading Skills",e:"Reading comprehension requires understanding the central idea, supporting details, tone, inference and meaning of words in context. Read the questions carefully and answer only from the passage unless asked for personal interpretation.",t:"Factual details; inference; vocabulary in context; title; tone; central idea; summary.",r:"Read the questions first if helpful, then locate evidence in the passage. Keep answers concise, use your own words and avoid adding unsupported information.",d:"Inference: conclusion drawn from clues in a text.\nTone: writer's attitude towards the subject.\nMain idea: central point the passage communicates.",q:"How is an inference different from a directly stated fact?"},
+{n:"Writing Skills",e:"Writing tasks are assessed for format, content, organisation and language. A clear response addresses every part of the prompt and uses an appropriate tone.",t:"Formal letter; analytical paragraph; coherent paragraphs; relevant evidence; grammar; editing and word limit.",r:"For a formal letter, use the correct format, clear subject, polite tone and organised paragraphs. For an analytical paragraph, introduce the main trend, compare key data and end with an overall observation without listing every figure.",d:"Coherence: logical connection between ideas.\nAnalytical paragraph: organised description and interpretation of given information.\nFormal tone: polite, objective and professional language.",q:"What should an analytical paragraph include when describing a chart?"},
+{n:"A Letter to God",e:"The story presents Lencho, a hardworking farmer whose crops are destroyed by hail. His faith leads him to write to God for help. The post office employees collect money, but Lencho misunderstands the situation.",t:"Lencho's faith; the hailstorm; postmaster's kindness; irony; title; character traits.",r:"For a character question, support each quality with an incident. The story uses irony because Lencho suspects the very people who helped him.",d:"Irony: contrast between what is expected and what actually happens.\nFaith: strong belief or trust.",q:"Why did Lencho call the post office employees a bunch of crooks?"},
+{n:"Nelson Mandela: Long Walk to Freedom",e:"Nelson Mandela reflects on the inauguration of democratic South Africa and the long struggle against apartheid. He discusses courage, freedom and the responsibilities that come with liberty.",t:"Apartheid; inauguration; sacrifices; courage; twin obligations; meaning of freedom.",r:"Explain that apartheid denied rights on the basis of race. Mandela presents courage as triumph over fear and says both the oppressed and oppressor are deprived of freedom.",d:"Apartheid: former system of racial segregation and discrimination in South Africa.\nOppression: cruel or unjust exercise of power.",q:"What does Mandela mean by the twin obligations?"},
+{n:"Two Stories about Flying",e:"The two stories explore fear, confidence and courage. In 'His First Flight', a young seagull overcomes fear and learns to fly. 'The Black Aeroplane' presents a mysterious experience during a pilot's flight.",t:"Young seagull's fear; family's encouragement; first flight; pilot's dilemma; mysterious aeroplane; suspense.",r:"In 'His First Flight', hunger and the mother's action encourage the seagull to dive and discover that he can fly. In 'The Black Aeroplane', focus on suspense and the unexplained help.",d:"Courage: ability to face fear or difficulty.\nSuspense: feeling of uncertainty about what may happen next.",q:"How did the young seagull finally overcome his fear of flying?"},
+{n:"From the Diary of Anne Frank",e:"Anne Frank writes about her thoughts, school life and need for a true friend. Her diary becomes a trusted companion in which she can express feelings honestly.",t:"Why Anne kept a diary; relationship with teachers; Mr Keesing; humour; self-expression.",r:"Anne is observant, thoughtful and expressive. The diary gives her a space to share thoughts she feels unable to discuss freely with others.",d:"Diary: personal record of experiences and thoughts written regularly.\nIntrospection: examination of one's own thoughts and feelings.",q:"Why did Anne decide to write a diary?"},
+{n:"Glimpses of India",e:"The pieces describe different aspects of India: the traditional baker of Goa, the Coorg region and tea gardens of Assam. Together they show cultural and geographical diversity.",t:"Goan baker; bread traditions; Coorg's landscape and people; tea gardens; Rajvir and Pranjol.",r:"Use specific details from each part. The chapter highlights local traditions, natural beauty and the importance of tea and baking in everyday life.",d:"Tradition: custom or belief passed from one generation to another.\nLandscape: visible features of an area of land.",q:"What role did the baker play in Goan village life?"},
+{n:"Mijbil the Otter",e:"The author describes adopting an otter named Mijbil and observing its playful habits. The account shows the bond that can develop between humans and animals.",t:"Mijbil's habits; relationship with the author; journey to England; observations and humour.",r:"Mention Mijbil's curiosity, playfulness and love of water. Use examples from the text rather than general statements about otters.",d:"Anecdote: short account of an interesting incident.\nCompanionship: friendly association and company.",q:"What activities showed that Mijbil was playful and curious?"},
+{n:"Madam Rides the Bus",e:"Valli, an eight-year-old girl, carefully plans a bus journey to the town. Her curiosity and independence are balanced by a growing understanding of life.",t:"Valli's planning; bus journey; conversations; the cow incident; return journey; maturity.",r:"Valli saves money and gathers information before travelling. The sight of the dead cow changes her mood and shows her developing sensitivity.",d:"Determination: firmness of purpose.\nMaturity: ability to respond thoughtfully and responsibly.",q:"How did Valli arrange the money for her bus journey?"},
+{n:"The Sermon at Benares",e:"The chapter explains the Buddha's teaching about death and the universality of human suffering. Kisa Gotami learns that death is common to all families.",t:"Kisa Gotami's grief; Buddha's condition; mustard seeds; acceptance of death; message.",r:"The mustard-seed task helps Kisa Gotami understand that no household is free from death. The lesson is about accepting the reality of life and death.",d:"Grief: deep sorrow, especially after a loss.\nAcceptance: recognising a situation as real.",q:"What did Kisa Gotami learn from the mustard-seed task?"},
+{n:"The Proposal",e:"This one-act play uses humour and arguments over trivial matters to show the behaviour of Lomov, Natalya and Chubukov as a marriage proposal turns into quarrels.",t:"Characters; proposal; Oxen Meadows dispute; dog argument; humour; satire.",r:"The comedy comes from the characters' pride, short tempers and repeated arguments. Explain how the quarrels interrupt the proposal.",d:"Satire: use of humour or exaggeration to expose faults.\nFarce: comedy involving exaggerated and unlikely situations.",q:"How do the arguments in the play create humour?"},
+{n:"Footprints Without Feet",e:"The story follows Griffin, a scientist who discovers how to make himself invisible. His misuse of the discovery creates trouble and shows the danger of knowledge without responsibility.",t:"Griffin's experiment; invisibility; misuse of science; character; title.",r:"Distinguish scientific discovery from ethical use. Griffin is intelligent but irresponsible because he uses his discovery to harm and frighten others.",d:"Invisibility: state of not being seen.\nResponsibility: duty to act carefully and accept consequences.",q:"Why can Griffin be described as a brilliant but lawless scientist?"},
+{n:"The Midnight Visitor",e:"Ausable, a secret agent, uses intelligence and calm thinking to outwit Max. The story shows that presence of mind can be more useful than physical appearance.",t:"Ausable's appearance; Max's plan; balcony story; Fowler's expectations; twist ending.",r:"Ausable remains calm and invents a believable story about a balcony. The knock at the door and Max's assumption lead to the twist.",d:"Presence of mind: ability to think clearly and act quickly in a difficult situation.\nDeception: act of misleading someone.",q:"How did Ausable get rid of Max without using physical force?"},
+{n:"A Question of Trust",e:"Horace Danby is a careful safe-cracker who is tricked by a woman pretending to be the owner of a house. The story explores deception and misplaced trust.",t:"Horace's habits; the woman; the safe; fingerprints; irony; title.",r:"Horace plans crimes carefully but fails to question the woman's identity. The ending is ironic because he is deceived by another criminal.",d:"Trust: belief in another person's honesty or reliability.\nIrony: contrast between expectation and reality.",q:"How was Horace Danby tricked?"},
+{n:"Footprints Without Feet – Other Stories",e:"The supplementary reader contains stories about human behaviour, values, cleverness and consequences. Answer literary questions with evidence from the specific story studied.",t:"Character traits; plot sequence; theme; title significance; irony; message; textual evidence.",r:"Mention the exact incident that supports your point. Avoid writing a general moral that is not connected to the story.",d:"Theme: central idea explored in a literary work.\nCharacterisation: way a writer presents a character.",q:"How can a character's actions reveal the central theme of a story?"},
+{n:"Grammar",e:"Grammar helps make sentences accurate and clear. In Class 10 practice, focus on applying rules in context rather than memorising isolated definitions.",t:"Tenses; modals; subject-verb agreement; determiners; reported speech; editing; omission; gap filling.",r:"Check the subject before choosing a verb. In reported speech, adjust pronouns, tense and time expressions according to context. Read the complete sentence before selecting an option.",d:"Subject-verb agreement: matching the verb form with its subject.\nReported speech: reporting what someone said without quoting the exact words.\nModal: auxiliary verb expressing ability, possibility, permission or obligation.",q:"Change into reported speech: He said, “I am tired.”"}
+],
+hindi:[
+{n:"अपठित बोध",e:"अपठित गद्यांश या काव्यांश को ध्यान से पढ़कर उसके आधार पर प्रश्नों के उत्तर दिए जाते हैं। उत्तर पाठ्यांश में उपलब्ध जानकारी पर आधारित, स्पष्ट और संक्षिप्त होने चाहिए।",t:"मुख्य भाव; शीर्षक; तथ्यात्मक प्रश्न; निष्कर्ष; शब्दार्थ; लेखक का उद्देश्य; काव्यांश का भाव।",r:"पहले पूरे गद्यांश को समझें। प्रश्न में मांगी गई बात का उत्तर अपने शब्दों में दें, लेकिन पाठ्यांश से बाहर की जानकारी न जोड़ें। शीर्षक छोटा और मुख्य विचार से जुड़ा होना चाहिए।",d:"मुख्य भाव: पाठ का केंद्रीय विचार।\nनिष्कर्ष: उपलब्ध तथ्यों के आधार पर निकाला गया परिणाम।\nशीर्षक: पाठ के विषय को बताने वाला नाम।",q:"अपठित गद्यांश के उत्तर लिखते समय किन बातों का ध्यान रखना चाहिए?"},
+{n:"रचनात्मक लेखन",e:"रचनात्मक लेखन में विषय के अनुसार विचारों को क्रमबद्ध, स्पष्ट और प्रभावशाली ढंग से प्रस्तुत किया जाता है। भाषा शुद्ध, सरल और प्रसंग के अनुकूल होनी चाहिए।",t:"अनुच्छेद लेखन; पत्र लेखन; सूचना; विज्ञापन; ई-मेल; विषय-वस्तु; प्रारूप; भाषा और शब्द-सीमा।",r:"दिए गए विषय से न भटकें। शुरुआत में विषय का परिचय दें, बीच में मुख्य विचार और उदाहरण लिखें तथा अंत में उपयुक्त निष्कर्ष दें। निर्धारित प्रारूप और शब्द-सीमा का पालन करें।",d:"प्रारूप: लेखन का निर्धारित ढाँचा।\nअनुच्छेद: किसी एक विषय पर क्रमबद्ध विचारों का समूह।\nऔपचारिक भाषा: शिष्ट, स्पष्ट और उद्देश्यपूर्ण भाषा।",q:"एक अच्छे अनुच्छेद की तीन विशेषताएँ लिखिए।"},
+{n:"व्याकरण",e:"हिंदी व्याकरण भाषा को शुद्ध और प्रभावशाली बनाने के नियमों का अध्ययन है। नियमों को उदाहरणों के साथ समझना और वाक्यों में उनका प्रयोग करना उपयोगी होता है।",t:"पदबंध; रचना के आधार पर वाक्य; समास; मुहावरे; वाक्य-रूपांतरण; पाठ्यक्रम में निर्धारित व्याकरणिक विषय।",r:"पहले प्रश्न में प्रयुक्त शब्द या वाक्य का संदर्भ समझें। समास-विग्रह, वाक्य-भेद और मुहावरों के अर्थ को उदाहरण सहित अभ्यास करें। अपने विद्यालय/बोर्ड के वर्तमान पाठ्यक्रम से विषयों का मिलान करें।",d:"समास: दो या दो से अधिक शब्दों के मेल से संक्षिप्त शब्द बनना।\nमुहावरा: ऐसा वाक्यांश जिसका अर्थ सामान्य शब्दार्थ से अलग होता है।\nपदबंध: पदों का ऐसा समूह जो वाक्य में एक पद का कार्य करे।",q:"समास किसे कहते हैं? एक उदाहरण देकर समझाइए।"},
+{n:"क्षितिज / स्पर्श – गद्य",e:"गद्य पाठों के अध्ययन में लेखक का उद्देश्य, मुख्य घटना, पात्रों के गुण और पाठ का संदेश समझना आवश्यक है। उत्तर में पाठ की घटनाओं का सही संदर्भ देना चाहिए।",t:"लेखक परिचय; पाठ का सार; पात्र-चित्रण; घटना-क्रम; शीर्षक की सार्थकता; संदेश; पाठ-आधारित प्रश्न।",r:"उत्तर लिखते समय प्रश्न के सभी भागों का जवाब दें। पात्र के गुण बताते समय पाठ की घटना का उदाहरण दें। केवल सामान्य नैतिक शिक्षा लिखने के बजाय पाठ से जुड़ी बात लिखें।",d:"गद्य: सामान्य बोलचाल के निकट, वाक्यात्मक रूप में लिखी साहित्यिक रचना।\nपात्र-चित्रण: कहानी या पाठ के पात्रों के स्वभाव और गुणों का वर्णन।\nसंदेश: रचना से मिलने वाली मुख्य सीख।",q:"किसी गद्य पाठ का सार लिखते समय किन बातों को शामिल करना चाहिए?"},
+{n:"क्षितिज / स्पर्श – काव्य",e:"कविता में भाव, कल्पना, भाषा और काव्य-सौंदर्य का महत्व होता है। कविता के प्रश्नों में पंक्तियों का भावार्थ और कवि का संदेश स्पष्ट करना चाहिए।",t:"कविता का केंद्रीय भाव; भावार्थ; प्रतीक; अलंकार; भाषा-शैली; कवि का संदेश; काव्य-पंक्तियों की व्याख्या।",r:"पहले पंक्तियों का सरल अर्थ समझें। फिर उनमें छिपे भाव, प्रतीक या संदेश को लिखें। अलंकार तभी बताएं जब पंक्तियों में उसका स्पष्ट आधार हो।",d:"भावार्थ: पंक्तियों का सरल अर्थ और उनमें निहित भाव।\nप्रतीक: किसी विचार या भावना को दर्शाने वाला संकेत।\nअलंकार: काव्य की सुंदरता बढ़ाने वाला भाषिक प्रयोग।",q:"कविता का भावार्थ लिखते समय किन बातों का ध्यान रखना चाहिए?"},
+{n:"साहित्यिक पुनरावृत्ति",e:"साहित्यिक प्रश्नों की तैयारी के लिए प्रत्येक निर्धारित पाठ का सार, प्रमुख पात्र, घटनाएँ, केंद्रीय भाव और महत्वपूर्ण पंक्तियों का अर्थ दोहराना चाहिए।",t:"पाठ-सार; लेखक/कवि; पात्र; घटना-क्रम; शीर्षक; संदेश; शब्दार्थ; संदर्भ सहित व्याख्या।",r:"अपनी पाठ्यपुस्तक के प्रत्येक निर्धारित पाठ से प्रश्नों का अभ्यास करें। Annu यहां सामान्य उत्तर-लेखन मार्गदर्शन दे सकता है; किसी विशेष पाठ का सटीक उत्तर पाने के लिए पाठ का नाम और प्रश्न लिखें।",d:"संदर्भ: वह प्रसंग जिसमें कोई पंक्ति या घटना कही गई है।\nव्याख्या: किसी कथन या पंक्ति का अर्थ विस्तार से समझाना।",q:"किसी कविता की पंक्तियों की संदर्भ सहित व्याख्या में क्या-क्या लिखना चाहिए?"}
+],
+it:[
+{n:"Communication Skills – II",e:"Communication is the process of exchanging information, ideas and feelings. Effective communication requires clarity, listening, suitable body language and feedback.",t:"Methods of communication; verbal and non-verbal communication; barriers; 7 Cs; active listening; feedback.",r:"The 7 Cs are commonly taught as clear, concise, concrete, correct, coherent, complete and courteous. Choose the communication method according to the audience and purpose.",d:"Communication: exchange of information, ideas or feelings.\nFeedback: response given by the receiver.\nCommunication barrier: anything that prevents a message from being understood.",q:"Explain any four characteristics of effective communication."},
+{n:"Self-management Skills – II",e:"Self-management means regulating one's emotions, behaviour and time to achieve goals. It includes self-awareness, responsibility, stress management and positive thinking.",t:"Stress management; self-awareness; self-motivation; goal setting; time management; personal hygiene; positive thinking.",r:"Set SMART goals: specific, measurable, achievable, realistic and time-bound. Break large tasks into smaller steps, prioritise them and review progress.",d:"Self-management: ability to manage one's behaviour, emotions and responsibilities.\nStress: mental or physical response to pressure.\nSMART goal: goal that is specific, measurable, achievable, realistic and time-bound.",q:"What are SMART goals? Explain each feature."},
+{n:"ICT Skills – II",e:"ICT skills involve using digital devices and applications safely and effectively. A user should understand basic computer operations, file management and online safety.",t:"Computer components; operating systems; files and folders; internet; email; cyber safety; passwords; troubleshooting.",r:"Use strong unique passwords, keep software updated, avoid suspicious links and protect personal information. Organise files with meaningful names and folders.",d:"Operating system: software that manages computer hardware and applications.\nCyber safety: practices that protect users and information online.\nBackup: extra copy of data kept for recovery.",q:"Write four safe practices for using the internet."},
+{n:"Entrepreneurial Skills – II",e:"Entrepreneurship involves identifying an opportunity, organising resources and taking calculated risks to create value. Entrepreneurs solve problems and contribute to employment and economic development.",t:"Entrepreneur; qualities; functions; role in society; myths; entrepreneurship as a career; business ideas.",r:"An entrepreneur is innovative, confident, persistent and willing to take calculated risks. A business idea should address a need and be practical.",d:"Entrepreneur: person who organises and manages an enterprise while taking calculated risks.\nInnovation: introduction of a new idea, method or product.\nEnterprise: business or undertaking.",q:"Explain any four qualities of a successful entrepreneur."},
+{n:"Green Skills – II",e:"Green skills help people protect the environment and use resources sustainably. Green growth aims to improve well-being while reducing environmental risks.",t:"Sustainable development; environment; conservation; green economy; green jobs; resource efficiency; waste management.",r:"Follow the 3Rs: reduce, reuse and recycle. Save water and energy, minimise waste and choose sustainable practices. Green jobs contribute to preserving or restoring the environment.",d:"Sustainable development: meeting present needs without compromising future generations.\nGreen economy: economy that improves well-being while reducing environmental risks.\nGreen job: work that contributes to environmental protection or restoration.",q:"What are green skills and why are they important?"},
+{n:"Digital Documentation (Advanced)",e:"Word-processing software is used to create, edit, format and print documents. Advanced features help manage styles, images, tables, templates and page layouts.",t:"Styles; images; tables; templates; table of contents; headers and footers; mail merge; document review.",r:"Use styles for consistent headings and automatic table of contents. Preview page layout before printing. Mail merge combines a main document with a data source to create personalised copies.",d:"Style: saved set of formatting properties.\nTemplate: pre-designed document layout.\nMail merge: feature that creates multiple personalised documents using a data source.",q:"What is mail merge? Name its main components."},
+{n:"Electronic Spreadsheet (Advanced)",e:"A spreadsheet organises data in rows and columns and performs calculations using formulas and functions. It can also analyse and present data through charts.",t:"Formulas; functions; cell references; sorting; filtering; charts; what-if analysis; data validation; linking sheets.",r:"A formula begins with =. Relative references change when copied; absolute references remain fixed using dollar signs, such as $A$1. Choose charts that clearly communicate the data.",d:"Cell: intersection of a row and a column.\nFormula: expression used to calculate a result.\nAbsolute reference: cell reference that does not change when copied.\nFunction: predefined formula.",q:"Differentiate between relative and absolute cell references."},
+{n:"Database Management System",e:"A database stores organised information. A DBMS helps create, update, retrieve and manage data. Tables contain records (rows) and fields (columns).",t:"Database; DBMS; tables; fields; records; primary key; data types; queries; forms; reports; relationships.",r:"A primary key uniquely identifies each record and should not contain duplicate or null values. Queries retrieve data according to conditions. Forms help enter data and reports present it.",d:"Database: organised collection of related data.\nDBMS: software used to create and manage databases.\nField: category of information in a table.\nRecord: complete set of field values for one entry.\nPrimary key: field that uniquely identifies a record.",q:"What is a primary key? Why is it important?"},
+{n:"Maintain Healthy, Safe and Secure Working Environment",e:"A safe workplace reduces accidents and supports health and productivity. Employees should follow safety rules, maintain cleanliness and report hazards.",t:"Workplace hazards; ergonomics; safety signs; emergency procedures; fire safety awareness; cleanliness; first aid awareness; reporting incidents.",r:"Keep walkways clear, use equipment correctly, maintain good posture and follow workplace instructions. Know emergency exits and report unsafe conditions to the responsible person.",d:"Hazard: source or situation that can cause harm.\nErgonomics: designing work and equipment to fit people's needs.\nIncident: event that caused or could have caused harm.",q:"What is a workplace hazard? Give two examples."}
+]
 };
 
-const quizQuestions = [
-  {c:1,q:"Which gas is generally evolved when a metal reacts with a dilute acid?",o:["Oxygen","Hydrogen","Nitrogen","Carbon dioxide"],a:1,e:"Many metals react with dilute acids to form a salt and hydrogen gas."},
-  {c:1,q:"Which type of reaction is CaO + H2O → Ca(OH)2?",o:["Combination","Decomposition","Displacement","Neutralisation"],a:0,e:"Two reactants combine to form one product, so it is a combination reaction."},
-  {c:2,q:"A solution with pH 2 is:",o:["Basic","Neutral","Acidic","Always a salt"],a:2,e:"A pH below 7 indicates an acidic solution."},
-  {c:2,q:"Which indicator turns red in an acidic solution?",o:["Blue litmus","Red litmus","Turmeric only","Phenolphthalein"],a:0,e:"Blue litmus turns red in acidic solutions."},
-  {c:3,q:"Which property allows metals to be drawn into wires?",o:["Malleability","Ductility","Sonority","Brittleness"],a:1,e:"Ductility is the ability to draw a material into wires."},
-  {c:3,q:"Which metal is stored under kerosene?",o:["Copper","Iron","Sodium","Silver"],a:2,e:"Sodium is highly reactive and is stored under kerosene."},
-  {c:4,q:"Carbon has how many valence electrons?",o:["2","3","4","6"],a:2,e:"Carbon has four valence electrons and is tetravalent."},
-  {c:4,q:"The functional group of alcohols is:",o:["–COOH","–OH","–CHO","–CO–"],a:1,e:"Alcohols contain the hydroxyl functional group –OH."},
-  {c:5,q:"Which organ removes nitrogenous wastes from human blood?",o:["Lungs","Kidneys","Stomach","Pancreas"],a:1,e:"Kidneys filter blood and help remove nitrogenous wastes."},
-  {c:5,q:"The green pigment needed for photosynthesis is:",o:["Haemoglobin","Chlorophyll","Melanin","Insulin"],a:1,e:"Chlorophyll absorbs light energy for photosynthesis."},
-  {c:6,q:"The structural and functional unit of the nervous system is:",o:["Neuron","Nephron","Alveolus","Villus"],a:0,e:"A neuron is the basic unit of the nervous system."},
-  {c:6,q:"Which plant hormone promotes cell elongation?",o:["Auxin","Insulin","Thyroxine","Adrenaline"],a:0,e:"Auxin helps promote cell elongation in plants."},
-  {c:7,q:"Budding is commonly seen in:",o:["Hydra","Human","Mango","Earthworm"],a:0,e:"Hydra can reproduce asexually by budding."},
-  {c:7,q:"The transfer of pollen from anther to stigma is:",o:["Fertilisation","Pollination","Germination","Fragmentation"],a:1,e:"Pollination is the transfer of pollen grains from anther to stigma."},
-  {c:8,q:"The basic unit of heredity is:",o:["Cell","Tissue","Gene","Organ"],a:2,e:"Genes are units of heredity made of DNA."},
-  {c:8,q:"In humans, the usual sex chromosome combination in females is:",o:["XY","XX","YY","XO"],a:1,e:"Human females usually have XX sex chromosomes."},
-  {c:9,q:"Which mirror is used as a rear-view mirror in vehicles?",o:["Concave","Convex","Plane only","Cylindrical"],a:1,e:"A convex mirror gives a wide field of view and erect, diminished images."},
-  {c:9,q:"The SI unit of power of a lens is:",o:["Watt","Dioptre","Metre","Joule"],a:1,e:"Power of a lens is measured in dioptres."},
-  {c:10,q:"Myopia is corrected using a:",o:["Convex lens","Concave lens","Plane mirror","Prism only"],a:1,e:"A concave lens diverges light and helps focus distant images on the retina."},
-  {c:10,q:"The splitting of white light into colours is called:",o:["Reflection","Dispersion","Conduction","Diffusion"],a:1,e:"Dispersion is the splitting of white light into its component colours."},
-  {c:11,q:"The SI unit of electric current is:",o:["Volt","Ohm","Ampere","Watt"],a:2,e:"Electric current is measured in amperes."},
-  {c:11,q:"Ohm's law is expressed as:",o:["V = IR","P = mgh","F = ma","Q = mcT"],a:0,e:"Ohm's law states that V is directly proportional to I at constant temperature."},
-  {c:12,q:"Which device converts electrical energy into mechanical energy?",o:["Generator","Electric motor","Fuse","Voltmeter"],a:1,e:"An electric motor converts electrical energy into mechanical energy."},
-  {c:12,q:"Magnetic field lines outside a magnet travel from:",o:["South to north","North to south","East to west","No fixed direction"],a:1,e:"Outside a magnet, field lines go from north pole to south pole."},
-  {c:13,q:"Organisms that break down dead matter are called:",o:["Producers","Decomposers","Herbivores","Carnivores"],a:1,e:"Decomposers break down dead organisms and recycle nutrients."},
-  {c:13,q:"The first trophic level in a food chain is usually occupied by:",o:["Producers","Carnivores","Decomposers only","Top predators"],a:0,e:"Producers capture energy and form the first trophic level."}
-];
-
-function addMessage(text, type) {
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.textContent = text;
-  chatMessages.appendChild(div);
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-function getSelectedChapter() {
-  const value = chapterSelect.value;
-  return value === "all" ? null : chapterData[value];
-}
-
-function getChapterNumber() {
-  return chapterSelect.value === "all" ? null : Number(chapterSelect.value);
-}
-
-function findQuestion(question) {
-  const q = question.toLowerCase();
-  const chapter = getSelectedChapter();
-  const number = getChapterNumber();
-
-  if (q.includes("practice") || q.includes("quiz") || q.includes("mcq")) {
-    return getPracticeQuestion(number);
-  }
-
-  if (q.includes("important topic") || q.includes("topics")) {
-    if (!chapter) {
-      return "Select a chapter first to see its important topics.";
-    }
-    return "Important topics of " + chapter.name + ":\n\n" + chapter.topics;
-  }
-
-  if (q.includes("revision") || q.includes("revise") || q.includes("quick")) {
-    if (!chapter) {
-      return "Select a chapter first for a focused quick revision.";
-    }
-    return "Quick revision – " + chapter.name + ":\n\n" + chapter.revision;
-  }
-
-  if (q.includes("definition") || q.includes("define")) {
-    if (!chapter) {
-      return "Select a chapter first to see its important definitions.";
-    }
-    return "Important definitions – " + chapter.name + ":\n\n" + chapter.definitions;
-  }
-
-  if (q.includes("explain") || q.includes("chapter summary") || q.includes("chapter")) {
-    if (!chapter) {
-      return "Please select a chapter from the chapter menu first.";
-    }
-    return chapter.name + "\n\n" + chapter.explanation + "\n\nImportant topics:\n" + chapter.topics;
-  }
-
-  if (q.includes("ohm")) {
-    return "Ohm's law: At constant temperature, the current flowing through a conductor is directly proportional to the potential difference across its ends.\n\nMathematically: V = IR\nV = potential difference, I = current, R = resistance.";
-  }
-
-  if (q.includes("photosynthesis")) {
-    return "Photosynthesis is the process by which green plants prepare food using sunlight, carbon dioxide and water in the presence of chlorophyll.\n\nWord equation:\nCarbon dioxide + Water → Glucose + Oxygen\n\nLight energy is converted into chemical energy.";
-  }
-
-  if (q.includes("respiration")) {
-    return "Respiration is the process of releasing energy from food.\n\nAerobic respiration uses oxygen and releases more energy. Anaerobic respiration takes place without oxygen and releases less energy.";
-  }
-
-  if (q.includes("reflex")) {
-    return "A reflex action is a quick and automatic response to a stimulus.\n\nExample: pulling your hand away from a hot object.\n\nThe pathway followed by nerve impulses during a reflex action is called a reflex arc.";
-  }
-
-  if (q.includes("myopia")) {
-    return "Myopia, or near-sightedness, is a defect in which nearby objects are seen clearly but distant objects appear blurred.\n\nIt is corrected using a concave lens.";
-  }
-
-  if (q.includes("hypermetropia")) {
-    return "Hypermetropia, or far-sightedness, is a defect in which distant objects are seen clearly but nearby objects appear blurred.\n\nIt is corrected using a convex lens.";
-  }
-
-  if (q.includes("heredity") || q.includes("gene")) {
-    return "Heredity is the transmission of traits from parents to offspring. Genes are segments of DNA that control inherited traits. Variations are differences among individuals of a species.";
-  }
-
-  if (q.includes("food chain") || q.includes("trophic")) {
-    return "A food chain is a sequence showing how food and energy pass from one organism to another.\n\nExample:\nGrass → Grasshopper → Frog → Snake\n\nProducers form the first trophic level.";
-  }
-
-  if (q.includes("acid") || q.includes("base") || q.includes("ph")) {
-    return "Acids produce H+ ions in aqueous solution, while bases produce OH− ions.\n\npH below 7: acidic\npH 7: neutral\npH above 7: basic\n\nAcid + Base → Salt + Water";
-  }
-
-  if (q.includes("carbon")) {
-    return "Carbon forms many compounds because of tetravalency and catenation. It forms covalent bonds by sharing electrons. Carbon compounds are important in fuels, food and many materials.";
-  }
-
-  if (q.includes("electric") || q.includes("current")) {
-    return "Electric current is the rate of flow of electric charge.\n\nFormula: I = Q/t\n\nSI unit: ampere (A)\n\nOhm's law: V = IR";
-  }
-
-  if (q.includes("magnetic") || q.includes("motor")) {
-    return "An electric current produces a magnetic field around a conductor. An electric motor uses the magnetic effect of current to convert electrical energy into mechanical energy.";
-  }
-
-  if (q.includes("environment") || q.includes("decomposer")) {
-    return "An ecosystem includes living organisms and their physical environment. Producers prepare food, consumers obtain food from other organisms, and decomposers break down dead matter and recycle nutrients.";
-  }
-
-  if (chapter) {
-    return "Here is a useful starting point for " + chapter.name + ":\n\n" +
-      chapter.explanation + "\n\nYou can also ask for:\n• Important topics\n• Quick revision\n• Important definitions\n• Practice question";
-  }
-
-  return "I have prepared answers for common Class 10 Science topics, but I do not understand every possible question like a live AI model.\n\nTry selecting a chapter and asking:\n• Explain this chapter\n• Important topics\n• Quick revision\n• Important definitions\n• Practice question\n\nYou can also ask about photosynthesis, Ohm's law, reflex action, myopia, acids and bases, heredity or food chains.";
-}
-
-function getPracticeQuestion(chapterNumber) {
-  let available = quizQuestions;
-
-  if (chapterNumber) {
-    available = quizQuestions.filter(q => q.c === chapterNumber);
-  }
-
-  if (!available.length) {
-    return "No practice question is available for this selection yet.";
-  }
-
-  const item = available[Math.floor(Math.random() * available.length)];
-
-  return "Practice MCQ – Chapter " + item.c + "\n\n" +
-    item.q + "\n\n" +
-    item.o.map((option, index) => String.fromCharCode(65 + index) + ") " + option).join("\n") +
-    "\n\nAnswer: " + String.fromCharCode(65 + item.a) + ") " + item.o[item.a] +
-    "\n\nExplanation: " + item.e;
-}
-
-function sendQuestion(questionText) {
-  const question = questionText.trim();
-
-  if (!question) return;
-
-  addMessage(question, "user");
-  questionInput.value = "";
-
-  const answer = findQuestion(question);
-
-  setTimeout(() => {
-    addMessage(answer, "bot");
-  }, 150);
-}
-
-sendButton.addEventListener("click", () => {
-  sendQuestion(questionInput.value);
-});
-
-questionInput.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    sendQuestion(questionInput.value);
-  }
-});
-
-document.querySelectorAll(".quick-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    sendQuestion(button.dataset.question);
+function fillChapters(){
+  const items=library[subjectSelect.value]||[];
+  chapterSelect.innerHTML='<option value="all">All topics</option>';
+  items.forEach((item,index)=>{
+    const option=document.createElement("option");
+    option.value=String(index);
+    option.textContent=(index+1)+". "+item.n;
+    chapterSelect.appendChild(option);
   });
-});
-</script>
+}
+function selectedItem(){
+  if(chapterSelect.value==="all")return null;
+  return (library[subjectSelect.value]||[])[Number(chapterSelect.value)]||null;
+}
+function subjectName(){
+  return subjectSelect.options[subjectSelect.selectedIndex].text;
+}
+function addMessage(text,type){
+  const div=document.createElement("div");
+  div.className="message "+type;
+  div.textContent=text;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop=chatMessages.scrollHeight;
+}
+function helpText(){
+ return "I can help with these subjects:\n• Science – concepts, definitions and revision\n• Mathematics – formulas, methods and examples\n• Social Science – chapter themes and key terms\n• English – literature, reading and writing skills\n• Hindi – साहित्य, लेखन और व्याकरण\n• IT – employability and subject-specific skills\n\nChoose a chapter for a focused answer. You can ask: explain, important topics, quick revision, definitions or practice question.";
+}
+function answerAction(action){
+ const item=selectedItem();
+ if(action==="help")return helpText();
+ if(!item){
+   if(action==="practice")return "Choose a chapter first so I can give you a relevant practice prompt.";
+   return "Please select a chapter or topic first. Then I can provide its explanation, important topics, quick revision and key definitions.";
+ }
+ const prefix=subjectName()+" — "+item.n+"\n\n";
+ if(action==="explain")return prefix+item.e+"\n\nImportant areas:\n"+item.t;
+ if(action==="topics")return "Important topics — "+item.n+":\n\n"+item.t;
+ if(action==="revision")return "Quick revision — "+item.n+":\n\n"+item.r;
+ if(action==="definitions")return "Key terms — "+item.n+":\n\n"+item.d;
+ if(action==="practice")return "Practice prompt — "+item.n+":\n\n"+item.q+"\n\nTry answering in your notebook. Send your answer here and I can give general writing guidance, but this offline version does not yet have a complete marking scheme for every question.";
+ return "";
+}
+function normalize(s){return s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();}
+function findAnswer(raw){
+ const q=normalize(raw);
+ const item=selectedItem();
+ const subject=subjectSelect.value;
+ if(/^(hi|hello|hey|namaste|नमस्ते|हेलो)$/.test(q))return "Hello! 😊 Choose a subject and chapter, then tell me what you want to understand.";
+ if(q.includes("help")||q.includes("what can you do")||q.includes("kya kar sakte"))return helpText();
+ if(q.includes("explain this chapter")||q.includes("chapter explain")||q==="explain"||q.includes("samjhao")||q.includes("समझाओ"))return answerAction("explain");
+ if(q.includes("important topic")||q.includes("topics")||q.includes("महत्वपूर्ण विषय"))return answerAction("topics");
+ if(q.includes("quick revision")||q.includes("revision")||q.includes("revise")||q.includes("दोहराओ"))return answerAction("revision");
+ if(q.includes("definition")||q.includes("define")||q.includes("परिभाषा")||q.includes("अर्थ बताओ"))return answerAction("definitions");
+ if(q.includes("practice")||q.includes("quiz")||q.includes("question")||q.includes("प्रश्न")||q.includes("अभ्यास"))return answerAction("practice");
 
+ const all=library[subject]||[];
+ const keywords={
+ science:[["photosynthesis","life processes"],["ohm","electricity"],["myopia","human eye"],["hypermetropia","human eye"],["reflex","control and coordination"],["heredity","heredity"],["food chain","our environment"],["acid","acids, bases and salts"],["carbon","carbon and its compounds"],["magnetic field","magnetic effects"],["respiration","life processes"],["catenation","carbon and its compounds"]],
+ math:[["quadratic","quadratic equations"],["polynomial","polynomials"],["ap","arithmetic progressions"],["trigonometry","introduction to trigonometry"],["probability","probability"],["mean","statistics"],["median","statistics"],["mode","statistics"],["hcf","real numbers"],["lcm","real numbers"],["distance formula","coordinate geometry"],["tangent","circles"],["surface area","surface areas and volumes"],["volume","surface areas and volumes"],["linear equation","pair of linear equations"]],
+ sst:[["federalism","Federalism"],["power sharing","Power Sharing"],["gandhi","Nationalism in India"],["salt march","Nationalism in India"],["rainwater","Water Resources"],["water harvesting","Water Resources"],["agriculture","Agriculture"],["rabi","Agriculture"],["kharif","Agriculture"],["money","Money and Credit"],["credit","Money and Credit"],["globalisation","Globalisation and the Indian Economy"],["political party","Political Parties"],["democracy","Outcomes of Democracy"],["resource planning","Resources and Development"],["biodiversity","Forest and Wildlife Resources"]],
+ english:[["lencho","A Letter to God"],["mandela","Nelson Mandela: Long Walk to Freedom"],["seagull","Two Stories about Flying"],["anne frank","From the Diary of Anne Frank"],["mijbil","Mijbil the Otter"],["valli","Madam Rides the Bus"],["kisa gotami","The Sermon at Benares"],["ausable","The Midnight Visitor"],["horace","A Question of Trust"],["griffin","Footprints Without Feet"],["analytical paragraph","Writing Skills"],["reported speech","Grammar"]],
+ hindi:[["समास","व्याकरण"],["मुहावरा","व्याकरण"],["पदबंध","व्याकरण"],["अनुच्छेद","रचनात्मक लेखन"],["पत्र","रचनात्मक लेखन"],["भावार्थ","क्षितिज / स्पर्श – काव्य"],["अपठित","अपठित बोध"]],
+ it:[["mail merge","Digital Documentation (Advanced)"],["spreadsheet","Electronic Spreadsheet (Advanced)"],["primary key","Database Management System"],["database","Database Management System"],["smart goal","Self-management Skills – II"],["communication","Communication Skills – II"],["green skills","Green Skills – II"],["entrepreneur","Entrepreneurial Skills – II"],["hazard","Maintain Healthy, Safe and Secure Working Environment"]]
+ };
+ let matched=null;
+ for(const pair of (keywords[subject]||[])){
+   if(q.includes(normalize(pair[0]))){matched=all.find(x=>normalize(x.n)===normalize(pair[1]));if(matched)break;}
+ }
+ if(matched){
+   const fields=[["explain",matched.e],["topic",matched.t],["revision",matched.r],["definition",matched.d]];
+   if(q.includes("formula")||q.includes("सूत्र"))return matched.r;
+   if(q.includes("definition")||q.includes("परिभाषा"))return matched.d;
+   if(q.includes("important")||q.includes("topic"))return matched.t;
+   return matched.n+"\n\n"+matched.e+"\n\nImportant topics:\n"+matched.t;
+ }
+ if(item){
+   const terms=normalize(item.n).split(" ").filter(w=>w.length>3);
+   if(terms.some(w=>q.includes(w)))return item.n+"\n\n"+item.e+"\n\nQuick revision:\n"+item.r;
+   return "I’m not fully sure what you mean yet. For "+item.n+", I can explain the chapter, list important topics, give a quick revision, define key terms or provide a practice prompt.\n\nTry asking your question in a simpler way, or use the Quick Study Tools.";
+ }
+ return "I couldn't match that question to my offline study library yet.\n\nPlease select the relevant chapter and try a shorter question. You can also use Explain, Important topics, Quick revision, Definitions or Practice question.\n\nNote: I am an offline study helper, not a live AI model, so I may not know every question.";
+}
+function sendQuestion(text){
+ const question=text.trim();if(!question)return;
+ addMessage(question,"user");questionInput.value="";
+ const answer=findAnswer(question);
+ window.setTimeout(()=>addMessage(answer,"bot"),120);
+}
+subjectSelect.addEventListener("change",()=>{
+ fillChapters();
+ addMessage("Subject changed to "+subjectName()+". Select a chapter or choose “All topics” to continue.","bot");
+});
+sendButton.addEventListener("click",()=>sendQuestion(questionInput.value));
+questionInput.addEventListener("keydown",event=>{if(event.key==="Enter")sendQuestion(questionInput.value)});
+document.querySelectorAll(".quick-btn").forEach(button=>button.addEventListener("click",()=>sendQuestion(button.dataset.action)));
+fillChapters();
+</script>
 </body>
 </html>
